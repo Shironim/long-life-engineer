@@ -1,0 +1,13 @@
+{
+  "id": "appendix--references",
+  "order": 58,
+  "chapterIndex": 6,
+  "chapterTitle": "Appendix",
+  "chapterSlug": "appendix",
+  "title": "References",
+  "slug": "references",
+  "readingTime": 1,
+  "headings": [],
+  "preview": "References Here are the resources that were referenced while creating this course. - Cloudflare learning center - IBM Blogs - Fastly Blogs - NS1 Blogs - [Grokki...",
+  "markdown": "# References\n\nHere are the resources that were referenced while creating this course.\n\n- [Cloudflare learning center](https://www.cloudflare.com/learning)\n- [IBM Blogs](https://www.ibm.com/blogs)\n- [Fastly Blogs](https://www.fastly.com/blog)\n- [NS1 Blogs](https://ns1.com/blog)\n- [Grokking the System Design Interview](https://www.designgurus.io/course/grokking-the-system-design-interview)\n- [Grokking Microservices Design Patterns](https://www.designgurus.io/course/grokking-microservices-design-patterns)\n- [System Design Primer](https://github.com/donnemartin/system-design-primer)\n- [AWS Blogs](https://aws.amazon.com/blogs)\n- [Architecture Patterns by Microsoft](https://learn.microsoft.com/en-us/azure/architecture/patterns)\n- [Martin Fowler](https://martinfowler.com)\n- [PagerDuty resources](https://www.pagerduty.com/resources)\n- [VMWare Blogs](https://blogs.vmware.com/learning)\n\n_All the diagrams were made using [Excalidraw](https://excalidraw.com) and are available [here](https://github.com/karanpratapsingh/system-design/tree/main/diagrams)._"
+}

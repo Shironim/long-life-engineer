@@ -1,0 +1,29 @@
+{
+  "id": "chapter-ii--database-federation",
+  "order": 27,
+  "chapterIndex": 2,
+  "chapterTitle": "Chapter II",
+  "chapterSlug": "chapter-ii",
+  "title": "Database Federation",
+  "slug": "database-federation",
+  "readingTime": 2,
+  "headings": [
+    {
+      "level": 2,
+      "text": "Characteristics",
+      "anchor": "characteristics"
+    },
+    {
+      "level": 2,
+      "text": "Advantages",
+      "anchor": "advantages"
+    },
+    {
+      "level": 2,
+      "text": "Disadvantages",
+      "anchor": "disadvantages"
+    }
+  ],
+  "preview": "Database Federation Federation (or functional partitioning) splits up databases by function. The federation architecture makes several distinct physical databas...",
+  "markdown": "# Database Federation\n\nFederation (or functional partitioning) splits up databases by function. The federation architecture makes several distinct physical databases appear as one logical database to end-users.\n\nAll of the components in a federation are tied together by one or more federal schemas that express the commonality of data throughout the federation. These federated schemas are used to specify the information that can be shared by the federation components and to provide a common basis for communication among them.\n\n![database-federation](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-II/database-federation/database-federation.png)\n\nFederation also provides a cohesive, unified view of data derived from multiple sources. The data sources for federated systems can include databases and various other forms of structured and unstructured data.\n\n## Characteristics\n\nLet's look at some key characteristics of a federated database:\n\n- **Transparency**: Federated database masks user differences and implementations of underlying data sources. Therefore, the users do not need to be aware of where the data is stored.\n- **Heterogeneity**: Data sources can differ in many ways. A federated database system can handle different hardware, network protocols, data models, etc.\n- **Extensibility**: New sources may be needed to meet the changing needs of the business. A good federated database system needs to make it easy to add new sources.\n- **Autonomy**: A Federated database does not change existing data sources, interfaces should remain the same.\n- **Data integration**: A federated database can integrate data from different protocols, database management systems, etc.\n\n## Advantages\n\nHere are some advantages of federated databases:\n\n- Flexible data sharing.\n- Autonomy among the database components.\n- Access heterogeneous data in a unified way.\n- No tight coupling of applications with legacy databases.\n\n## Disadvantages\n\nBelow are some disadvantages of federated databases:\n\n- Adds more hardware and additional complexity.\n- Joining data from two databases is complex.\n- Dependence on autonomous data sources.\n- Query performance and scalability."
+}

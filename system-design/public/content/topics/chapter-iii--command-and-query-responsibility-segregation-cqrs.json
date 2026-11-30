@@ -1,0 +1,34 @@
+{
+  "id": "chapter-iii--command-and-query-responsibility-segregation-cqrs",
+  "order": 36,
+  "chapterIndex": 3,
+  "chapterTitle": "Chapter III",
+  "chapterSlug": "chapter-iii",
+  "title": "Command and Query Responsibility Segregation (CQRS)",
+  "slug": "command-and-query-responsibility-segregation-cqrs",
+  "readingTime": 3,
+  "headings": [
+    {
+      "level": 2,
+      "text": "CQRS with Event Sourcing",
+      "anchor": "cqrs-with-event-sourcing"
+    },
+    {
+      "level": 2,
+      "text": "Advantages",
+      "anchor": "advantages"
+    },
+    {
+      "level": 2,
+      "text": "Disadvantages",
+      "anchor": "disadvantages"
+    },
+    {
+      "level": 2,
+      "text": "Use cases",
+      "anchor": "use-cases"
+    }
+  ],
+  "preview": "Command and Query Responsibility Segregation (CQRS) Command Query Responsibility Segregation (CQRS) is an architectural pattern that divides a system's actions ...",
+  "markdown": "# Command and Query Responsibility Segregation (CQRS)\n\nCommand Query Responsibility Segregation (CQRS) is an architectural pattern that divides a system's actions into commands and queries. It was first described by [Greg Young](https://twitter.com/gregyoung).\n\nIn CQRS, a _command_ is an instruction, a directive to perform a specific task. It is an intention to change something and doesn't return a value, only an indication of success or failure. And, a _query_ is a request for information that doesn't change the system's state or cause any side effects.\n\n![command-and-query-responsibility-segregation](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-III/command-and-query-responsibility-segregation/command-and-query-responsibility-segregation.png)\n\nThe core principle of CQRS is the separation of commands and queries. They perform fundamentally different roles within a system, and separating them means that each can be optimized as needed, which distributed systems can really benefit from.\n\n## CQRS with Event Sourcing\n\nThe CQRS pattern is often used along with the Event Sourcing pattern. CQRS-based systems use separate read and write data models, each tailored to relevant tasks and often located in physically separate stores.\n\nWhen used with the Event Sourcing pattern, the store of events is the write model and is the official source of information. The read model of a CQRS-based system provides materialized views of the data, typically as highly denormalized views.\n\n## Advantages\n\nLet's discuss some advantages of CQRS:\n\n- Allows independent scaling of read and write workloads.\n- Easier scaling, optimizations, and architectural changes.\n- Closer to business logic with loose coupling.\n- The application can avoid complex joins when querying.\n- Clear boundaries between the system behavior.\n\n## Disadvantages\n\nBelow are some disadvantages of CQRS:\n\n- More complex application design.\n- Message failures or duplicate messages can occur.\n- Dealing with eventual consistency is a challenge.\n- Increased system maintenance efforts.\n\n## Use cases\n\nHere are some scenarios where CQRS will be helpful:\n\n- The performance of data reads must be fine-tuned separately from the performance of data writes.\n- The system is expected to evolve over time and might contain multiple versions of the model, or where business rules change regularly.\n- Integration with other systems, especially in combination with event sourcing, where the temporal failure of one subsystem shouldn't affect the availability of the others.\n- Better security to ensure that only the right domain entities are performing writes on the data."
+}

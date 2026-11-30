@@ -1,0 +1,164 @@
+{
+  "id": "chapter-v--uber",
+  "order": 56,
+  "chapterIndex": 5,
+  "chapterTitle": "Chapter V",
+  "chapterSlug": "chapter-v",
+  "title": "Uber",
+  "slug": "uber",
+  "readingTime": 16,
+  "headings": [
+    {
+      "level": 2,
+      "text": "What is Uber?",
+      "anchor": "what-is-uber"
+    },
+    {
+      "level": 2,
+      "text": "Requirements",
+      "anchor": "requirements"
+    },
+    {
+      "level": 3,
+      "text": "Functional requirements",
+      "anchor": "functional-requirements"
+    },
+    {
+      "level": 3,
+      "text": "Non-functional requirements",
+      "anchor": "non-functional-requirements"
+    },
+    {
+      "level": 3,
+      "text": "Extended requirements",
+      "anchor": "extended-requirements"
+    },
+    {
+      "level": 2,
+      "text": "Estimation and Constraints",
+      "anchor": "estimation-and-constraints"
+    },
+    {
+      "level": 3,
+      "text": "Traffic",
+      "anchor": "traffic"
+    },
+    {
+      "level": 3,
+      "text": "Storage",
+      "anchor": "storage"
+    },
+    {
+      "level": 3,
+      "text": "Bandwidth",
+      "anchor": "bandwidth"
+    },
+    {
+      "level": 3,
+      "text": "High-level estimate",
+      "anchor": "high-level-estimate"
+    },
+    {
+      "level": 2,
+      "text": "Data model design",
+      "anchor": "data-model-design"
+    },
+    {
+      "level": 3,
+      "text": "What kind of database should we use?",
+      "anchor": "what-kind-of-database-should-we-use"
+    },
+    {
+      "level": 2,
+      "text": "API design",
+      "anchor": "api-design"
+    },
+    {
+      "level": 3,
+      "text": "Request a Ride",
+      "anchor": "request-a-ride"
+    },
+    {
+      "level": 3,
+      "text": "Cancel the Ride",
+      "anchor": "cancel-the-ride"
+    },
+    {
+      "level": 3,
+      "text": "Accept or Deny the Ride",
+      "anchor": "accept-or-deny-the-ride"
+    },
+    {
+      "level": 3,
+      "text": "Start or End the Trip",
+      "anchor": "start-or-end-the-trip"
+    },
+    {
+      "level": 3,
+      "text": "Rate the Trip",
+      "anchor": "rate-the-trip"
+    },
+    {
+      "level": 2,
+      "text": "High-level design",
+      "anchor": "high-level-design"
+    },
+    {
+      "level": 3,
+      "text": "Architecture",
+      "anchor": "architecture"
+    },
+    {
+      "level": 3,
+      "text": "How is the service expected to work?",
+      "anchor": "how-is-the-service-expected-to-work"
+    },
+    {
+      "level": 3,
+      "text": "Location Tracking",
+      "anchor": "location-tracking"
+    },
+    {
+      "level": 3,
+      "text": "Ride Matching",
+      "anchor": "ride-matching"
+    },
+    {
+      "level": 3,
+      "text": "Payments",
+      "anchor": "payments"
+    },
+    {
+      "level": 3,
+      "text": "Notifications",
+      "anchor": "notifications"
+    },
+    {
+      "level": 2,
+      "text": "Detailed design",
+      "anchor": "detailed-design"
+    },
+    {
+      "level": 3,
+      "text": "Data Partitioning",
+      "anchor": "data-partitioning"
+    },
+    {
+      "level": 3,
+      "text": "Metrics and Analytics",
+      "anchor": "metrics-and-analytics"
+    },
+    {
+      "level": 3,
+      "text": "Caching",
+      "anchor": "caching"
+    },
+    {
+      "level": 2,
+      "text": "Identify and resolve bottlenecks",
+      "anchor": "identify-and-resolve-bottlenecks"
+    }
+  ],
+  "preview": "Uber Let's design an Uber like ride-hailing service, similar to services like Lyft, OLA Cabs, etc. What is Uber? Uber is a mobility service provider, allowing u...",
+  "markdown": "# Uber\n\nLet's design an [Uber](https://uber.com) like ride-hailing service, similar to services like [Lyft](https://www.lyft.com), [OLA Cabs](https://www.olacabs.com), etc.\n\n## What is Uber?\n\nUber is a mobility service provider, allowing users to book rides and a driver to transport them in a way similar to a taxi. It is available on the web and mobile platforms such as Android and iOS.\n\n## Requirements\n\nOur system should meet the following requirements:\n\n### Functional requirements\n\nWe will design our system for two types of users: Customers and Drivers.\n\n**Customers**\n\n- Customers should be able to see all the cabs in the vicinity with an ETA and pricing information.\n- Customers should be able to book a cab to a destination.\n- Customers should be able to see the location of the driver.\n\n**Drivers**\n\n- Drivers should be able to accept or deny the customer-requested ride.\n- Once a driver accepts the ride, they should see the pickup location of the customer.\n- Drivers should be able to mark the trip as complete on reaching the destination.\n\n### Non-functional requirements\n\n- High reliability.\n- High availability with minimal latency.\n- The system should be scalable and efficient.\n\n### Extended requirements\n\n- Customers can rate the trip after it's completed.\n- Payment processing.\n- Metrics and analytics.\n\n## Estimation and Constraints\n\nLet's start with the estimation and constraints.\n\n_Note: Make sure to check any scale or traffic-related assumptions with your interviewer._\n\n### Traffic\n\nLet us assume we have 100 million daily active users (DAU) with 1 million drivers and on average our platform enables 10 million rides daily.\n\nIf on average each user performs 10 actions (such as request a check available rides, fares, book rides, etc.) we will have to handle 1 billion requests daily.\n\n$$\n100 \\space million \\times 10 \\space actions = 1 \\space billion/day\n$$\n\n**What would be Requests Per Second (RPS) for our system?**\n\n1 billion requests per day translate into 12K requests per second.\n\n$$\n\\frac{1 \\space billion}{(24 \\space hrs \\times 3600 \\space seconds)} = \\sim 12K \\space requests/second\n$$\n\n### Storage\n\nIf we assume each message on average is 400 bytes, we will require about 400 GB of database storage every day.\n\n$$\n1 \\space billion \\times 400 \\space bytes = \\sim 400 \\space GB/day\n$$\n\nAnd for 10 years, we will require about 1.4 PB of storage.\n\n$$\n400 \\space GB \\times 10 \\space years \\times 365 \\space days = \\sim 1.4 \\space PB\n$$\n\n### Bandwidth\n\nAs our system is handling 400 GB of ingress every day, we will require a minimum bandwidth of around 5 MB per second.\n\n$$\n\\frac{400 \\space GB}{(24 \\space hrs \\times 3600 \\space seconds)} = \\sim 5 \\space MB/second\n$$\n\n### High-level estimate\n\nHere is our high-level estimate:\n\n| Type                      | Estimate    |\n| ------------------------- | ----------- |\n| Daily active users (DAU)  | 100 million |\n| Requests per second (RPS) | 12K/s       |\n| Storage (per day)         | ~400 GB     |\n| Storage (10 years)        | ~1.4 PB     |\n| Bandwidth                 | ~5 MB/s     |\n\n## Data model design\n\nThis is the general data model which reflects our requirements.\n\n![uber-datamodel](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-V/uber/uber-datamodel.png)\n\nWe have the following tables:\n\n**customers**\n\nThis table will contain a customer's information such as `name`, `email`, and other details.\n\n**drivers**\n\nThis table will contain a driver's information such as `name`, `email`, `dob` and other details.\n\n**trips**\n\nThis table represents the trip taken by the customer and stores data such as `source`, `destination`, and `status` of the trip.\n\n**cabs**\n\nThis table stores data such as the registration number, and type (like Uber Go, Uber XL, etc.) of the cab that the driver will be driving.\n\n**ratings**\n\nAs the name suggests, this table stores the `rating` and `feedback` for the trip.\n\n**payments**\n\nThe payments table contains the payment-related data with the corresponding `tripID`.\n\n### What kind of database should we use?\n\nWhile our data model seems quite relational, we don't necessarily need to store everything in a single database, as this can limit our scalability and quickly become a bottleneck.\n\nWe will split the data between different services each having ownership over a particular table. Then we can use a relational database such as [PostgreSQL](https://www.postgresql.org) or a distributed NoSQL database such as [Apache Cassandra](https://cassandra.apache.org/_/index.html) for our use case.\n\n## API design\n\nLet us do a basic API design for our services:\n\n### Request a Ride\n\nThrough this API, customers will be able to request a ride.\n\n```tsx\nrequestRide(customerID: UUID, source: Tuple<float>, destination: Tuple<float>, cabType: Enum<string>, paymentMethod: Enum<string>): Ride\n```\n\n**Parameters**\n\nCustomer ID (`UUID`): ID of the customer.\n\nSource (`Tuple<float>`): Tuple containing the latitude and longitude of the trip's starting location.\n\nDestination (`Tuple<float>`): Tuple containing the latitude and longitude of the trip's destination.\n\n**Returns**\n\nResult (`Ride`): Associated ride information of the trip.\n\n### Cancel the Ride\n\nThis API will allow customers to cancel the ride.\n\n```tsx\ncancelRide(customerID: UUID, reason?: string): boolean\n```\n\n**Parameters**\n\nCustomer ID (`UUID`): ID of the customer.\n\nReason (`string`): Reason for canceling the ride _(optional)_.\n\n**Returns**\n\nResult (`boolean`): Represents whether the operation was successful or not.\n\n### Accept or Deny the Ride\n\nThis API will allow the driver to accept or deny the trip.\n\n```tsx\nacceptRide(driverID: UUID, rideID: UUID): boolean\ndenyRide(driverID: UUID, rideID: UUID): boolean\n```\n\n**Parameters**\n\nDriver ID (`UUID`): ID of the driver.\n\nRide ID (`UUID`): ID of the customer requested ride.\n\n**Returns**\n\nResult (`boolean`): Represents whether the operation was successful or not.\n\n### Start or End the Trip\n\nUsing this API, a driver will be able to start and end the trip.\n\n```tsx\nstartTrip(driverID: UUID, tripID: UUID): boolean\nendTrip(driverID: UUID, tripID: UUID): boolean\n```\n\n**Parameters**\n\nDriver ID (`UUID`): ID of the driver.\n\nTrip ID (`UUID`): ID of the requested trip.\n\n**Returns**\n\nResult (`boolean`): Represents whether the operation was successful or not.\n\n### Rate the Trip\n\nThis API will enable customers to rate the trip.\n\n```tsx\nrateTrip(customerID: UUID, tripID: UUID, rating: int, feedback?: string): boolean\n```\n\n**Parameters**\n\nCustomer ID (`UUID`): ID of the customer.\n\nTrip ID (`UUID`): ID of the completed trip.\n\nRating (`int`): Rating of the trip.\n\nFeedback (`string`): Feedback about the trip by the customer _(optional)_.\n\n**Returns**\n\nResult (`boolean`): Represents whether the operation was successful or not.\n\n## High-level design\n\nNow let us do a high-level design of our system.\n\n### Architecture\n\nWe will be using [microservices architecture](https://karanpratapsingh.com/courses/system-design/monoliths-microservices#microservices) since it will make it easier to horizontally scale and decouple our services. Each service will have ownership of its own data model. Let's try to divide our system into some core services.\n\n**Customer Service**\n\nThis service handles customer-related concerns such as authentication and customer information.\n\n**Driver Service**\n\nThis service handles driver-related concerns such as authentication and driver information.\n\n**Ride Service**\n\nThis service will be responsible for ride matching and quadtree aggregation. It will be discussed in detail separately.\n\n**Trip Service**\n\nThis service handles trip-related functionality in our system.\n\n**Payment Service**\n\nThis service will be responsible for handling payments in our system.\n\n**Notification Service**\n\nThis service will simply send push notifications to the users. It will be discussed in detail separately.\n\n**Analytics Service**\n\nThis service will be used for metrics and analytics use cases.\n\n**What about inter-service communication and service discovery?**\n\nSince our architecture is microservices-based, services will be communicating with each other as well. Generally, REST or HTTP performs well but we can further improve the performance using [gRPC](https://karanpratapsingh.com/courses/system-design/rest-graphql-grpc#grpc) which is more lightweight and efficient.\n\n[Service discovery](https://karanpratapsingh.com/courses/system-design/service-discovery) is another thing we will have to take into account. We can also use a service mesh that enables managed, observable, and secure communication between individual services.\n\n_Note: Learn more about [REST, GraphQL, gRPC](https://karanpratapsingh.com/courses/system-design/rest-graphql-grpc) and how they compare with each other._\n\n### How is the service expected to work?\n\nHere's how our service is expected to work:\n\n![uber-working](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-V/uber/uber-working.png)\n\n1. Customer requests a ride by specifying the source, destination, cab type, payment method, etc.\n2. Ride service registers this request, finds nearby drivers, and calculates the estimated time of arrival (ETA).\n3. The request is then broadcasted to the nearby drivers for them to accept or deny.\n4. If the driver accepts, the customer is notified about the live location of the driver with the estimated time of arrival (ETA) while they wait for pickup.\n5. The customer is picked up and the driver can start the trip.\n6. Once the destination is reached, the driver will mark the ride as complete and collect payment.\n7. After the payment is complete, the customer can leave a rating and feedback for the trip if they like.\n\n### Location Tracking\n\nHow do we efficiently send and receive live location data from the client (customers and drivers) to our backend? We have two different options:\n\n**Pull model**\n\nThe client can periodically send an HTTP request to servers to report its current location and receive ETA and pricing information. This can be achieved via something like [Long polling](https://karanpratapsingh.com/courses/system-design/long-polling-websockets-server-sent-events#long-polling).\n\n**Push model**\n\nThe client opens a long-lived connection with the server and once new data is available it will be pushed to the client. We can use [WebSockets](https://karanpratapsingh.com/courses/system-design/long-polling-websockets-server-sent-events#websockets) or [Server-Sent Events (SSE)](https://karanpratapsingh.com/courses/system-design/long-polling-websockets-server-sent-events#server-sent-events-sse) for this.\n\nThe pull model approach is not scalable as it will create unnecessary request overhead on our servers and most of the time the response will be empty, thus wasting our resources. To minimize latency, using the push model with [WebSockets](https://karanpratapsingh.com/courses/system-design/long-polling-websockets-server-sent-events#websockets) is a better choice because then we can push data to the client once it's available without any delay, given that the connection is open with the client. Also, WebSockets provide full-duplex communication, unlike [Server-Sent Events (SSE)](https://karanpratapsingh.com/courses/system-design/long-polling-websockets-server-sent-events#server-sent-events-sse) which are only unidirectional.\n\nAdditionally, the client application should have some sort of background job mechanism to ping GPS location while the application is in the background.\n\n_Note: Learn more about [Long polling, WebSockets, Server-Sent Events (SSE)](https://karanpratapsingh.com/courses/system-design/long-polling-websockets-server-sent-events)._\n\n### Ride Matching\n\nWe need a way to efficiently store and query nearby drivers. Let's explore different solutions we can incorporate into our design.\n\n**SQL**\n\nWe already have access to the latitude and longitude of our customers, and with databases like [PostgreSQL](https://www.postgresql.org) and [MySQL](https://www.mysql.com) we can perform a query to find nearby driver locations given a latitude and longitude (X, Y) within a radius (R).\n\n```sql\nSELECT * FROM locations WHERE lat BETWEEN X-R AND X+R AND long BETWEEN Y-R AND Y+R\n```\n\nHowever, this is not scalable, and performing this query on large datasets will be quite slow.\n\n**Geohashing**\n\n[Geohashing](https://karanpratapsingh.com/courses/system-design/geohashing-and-quadtrees#geohashing) is a [geocoding](https://en.wikipedia.org/wiki/Address_geocoding) method used to encode geographic coordinates such as latitude and longitude into short alphanumeric strings. It was created by [Gustavo Niemeyer](https://twitter.com/gniemeyer) in 2008.\n\nGeohash is a hierarchical spatial index that uses Base-32 alphabet encoding, the first character in a geohash identifies the initial location as one of the 32 cells. This cell will also contain 32 cells. This means that to represent a point, the world is recursively divided into smaller and smaller cells with each additional bit until the desired precision is attained. The precision factor also determines the size of the cell.\n\n![geohashing](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-IV/geohashing-and-quadtrees/geohashing.png)\n\nFor example, San Francisco with coordinates `37.7564, -122.4016` can be represented in geohash as `9q8yy9mf`.\n\nNow, using the customer's geohash we can determine the nearest available driver by simply comparing it with the driver's geohash. For better performance, we will index and store the geohash of the driver in memory for faster retrieval.\n\n**Quadtrees**\n\nA [Quadtree](https://karanpratapsingh.com/courses/system-design/geohashing-and-quadtrees#quadtrees) is a tree data structure in which each internal node has exactly four children. They are often used to partition a two-dimensional space by recursively subdividing it into four quadrants or regions. Each child or leaf node stores spatial information. Quadtrees are the two-dimensional analog of [Octrees](https://en.wikipedia.org/wiki/Octree) which are used to partition three-dimensional space.\n\n![quadtree](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-IV/geohashing-and-quadtrees/quadtree.png)\n\nQuadtrees enable us to search points within a two-dimensional range efficiently, where those points are defined as latitude/longitude coordinates or as cartesian (x, y) coordinates.\n\nWe can save further computation by only subdividing a node after a certain threshold.\n\n![quadtree-subdivision](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-IV/geohashing-and-quadtrees/quadtree-subdivision.png)\n\n[Quadtree](https://karanpratapsingh.com/courses/system-design/geohashing-and-quadtrees#quadtrees) seems perfect for our use case, we can update the Quadtree every time we receive a new location update from the driver. To reduce the load on the quadtree servers we can use an in-memory datastore such as [Redis](https://redis.io) to cache the latest updates. And with the application of mapping algorithms such as the [Hilbert curve](https://en.wikipedia.org/wiki/Hilbert_curve), we can perform efficient range queries to find nearby drivers for the customer.\n\n**What about race conditions?**\n\nRace conditions can easily occur when a large number of customers will be requesting rides simultaneously. To avoid this, we can wrap our ride matching logic in a [Mutex](<https://en.wikipedia.org/wiki/Lock_(computer_science)>) to avoid any race conditions. Furthermore, every action should be transactional in nature.\n\n_For more details, refer to [Transactions](https://karanpratapsingh.com/courses/system-design/transactions) and [Distributed Transactions](https://karanpratapsingh.com/courses/system-design/distributed-transactions)._\n\n**How to find the best drivers nearby?**\n\nOnce we have a list of nearby drivers from the Quadtree servers, we can perform some sort of ranking based on parameters like average ratings, relevance, past customer feedback, etc. This will allow us to broadcast notifications to the best available drivers first.\n\n**Dealing with high demand**\n\nIn cases of high demand, we can use the concept of Surge Pricing. Surge pricing is a dynamic pricing method where prices are temporarily increased as a reaction to increased demand and mostly limited supply. This surge price can be added to the base price of the trip.\n\n_For more details, learn how [surge pricing works](https://www.uber.com/us/en/drive/driver-app/how-surge-works) with Uber._\n\n### Payments\n\nHandling payments at scale is challenging, to simplify our system we can use a third-party payment processor like [Stripe](https://stripe.com) or [PayPal](https://www.paypal.com). Once the payment is complete, the payment processor will redirect the user back to our application and we can set up a [webhook](https://en.wikipedia.org/wiki/Webhook) to capture all the payment-related data.\n\n### Notifications\n\nPush notifications will be an integral part of our platform. We can use a message queue or a message broker such as [Apache Kafka](https://kafka.apache.org) with the notification service to dispatch requests to [Firebase Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging) or [Apple Push Notification Service (APNS)](https://developer.apple.com/documentation/usernotifications) which will handle the delivery of the push notifications to user devices.\n\n_For more details, refer to the [WhatsApp](https://karanpratapsingh.com/courses/system-design/whatsapp#notifications) system design where we discuss push notifications in detail._\n\n## Detailed design\n\nIt's time to discuss our design decisions in detail.\n\n### Data Partitioning\n\nTo scale out our databases we will need to partition our data. Horizontal partitioning (aka [Sharding](https://karanpratapsingh.com/courses/system-design/sharding)) can be a good first step. We can shard our database either based on existing [partition schemes](https://karanpratapsingh.com/courses/system-design/sharding#partitioning-criteria) or regions. If we divide the locations into regions using let's say zip codes, we can effectively store all the data in a given region on a fixed node. But this can still cause uneven data and load distribution, we can solve this using [Consistent hashing](https://karanpratapsingh.com/courses/system-design/consistent-hashing).\n\n_For more details, refer to [Sharding](https://karanpratapsingh.com/courses/system-design/sharding) and [Consistent Hashing](https://karanpratapsingh.com/courses/system-design/consistent-hashing)._\n\n### Metrics and Analytics\n\nRecording analytics and metrics is one of our extended requirements. We can capture the data from different services and run analytics on the data using [Apache Spark](https://spark.apache.org) which is an open-source unified analytics engine for large-scale data processing. Additionally, we can store critical metadata in the views table to increase data points within our data.\n\n### Caching\n\nIn a location services-based platform, caching is important. We have to be able to cache the recent locations of the customers and drivers for fast retrieval. We can use solutions like [Redis](https://redis.io) or [Memcached](https://memcached.org) but what kind of cache eviction policy would best fit our needs?\n\n**Which cache eviction policy to use?**\n\n[Least Recently Used (LRU)](<https://en.wikipedia.org/wiki/Cache_replacement_policies#Least_recently_used_(LRU)>) can be a good policy for our system. In this policy, we discard the least recently used key first.\n\n**How to handle cache miss?**\n\nWhenever there is a cache miss, our servers can hit the database directly and update the cache with the new entries.\n\n_For more details, refer to [Caching](https://karanpratapsingh.com/courses/system-design/caching)._\n\n## Identify and resolve bottlenecks\n\n![uber-advanced-design](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-V/uber/uber-advanced-design.png)\n\nLet us identify and resolve bottlenecks such as single points of failure in our design:\n\n- \"What if one of our services crashes?\"\n- \"How will we distribute our traffic between our components?\"\n- \"How can we reduce the load on our database?\"\n- \"How to improve the availability of our cache?\"\n- \"How can we make our notification system more robust?\"\n\nTo make our system more resilient we can do the following:\n\n- Running multiple instances of each of our services.\n- Introducing [load balancers](https://karanpratapsingh.com/courses/system-design/load-balancing) between clients, servers, databases, and cache servers.\n- Using multiple read replicas for our databases.\n- Multiple instances and replicas for our distributed cache.\n- Exactly once delivery and message ordering is challenging in a distributed system, we can use a dedicated [message broker](https://karanpratapsingh.com/courses/system-design/message-brokers) such as [Apache Kafka](https://kafka.apache.org) or [NATS](https://nats.io) to make our notification system more robust."
+}

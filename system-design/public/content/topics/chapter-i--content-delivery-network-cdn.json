@@ -1,0 +1,49 @@
+{
+  "id": "chapter-i--content-delivery-network-cdn",
+  "order": 8,
+  "chapterIndex": 1,
+  "chapterTitle": "Chapter I",
+  "chapterSlug": "chapter-i",
+  "title": "Content Delivery Network (CDN)",
+  "slug": "content-delivery-network-cdn",
+  "readingTime": 4,
+  "headings": [
+    {
+      "level": 2,
+      "text": "Why use a CDN?",
+      "anchor": "why-use-a-cdn"
+    },
+    {
+      "level": 2,
+      "text": "How does a CDN work?",
+      "anchor": "how-does-a-cdn-work"
+    },
+    {
+      "level": 2,
+      "text": "Types",
+      "anchor": "types"
+    },
+    {
+      "level": 3,
+      "text": "Push CDNs",
+      "anchor": "push-cdns"
+    },
+    {
+      "level": 3,
+      "text": "Pull CDNs",
+      "anchor": "pull-cdns"
+    },
+    {
+      "level": 2,
+      "text": "Disadvantages",
+      "anchor": "disadvantages"
+    },
+    {
+      "level": 2,
+      "text": "Examples",
+      "anchor": "examples"
+    }
+  ],
+  "preview": "Content Delivery Network (CDN) A content delivery network (CDN) is a geographically distributed group of servers that work together to provide fast delivery of ...",
+  "markdown": "# Content Delivery Network (CDN)\n\nA content delivery network (CDN) is a geographically distributed group of servers that work together to provide fast delivery of internet content. Generally, static files such as HTML/CSS/JS, photos, and videos are served from CDN.\n\n![cdn-map](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-I/content-delivery-network/cdn-map.png)\n\n## Why use a CDN?\n\nContent Delivery Network (CDN) increases content availability and redundancy while reducing bandwidth costs and improving security. Serving content from CDNs can significantly improve performance as users receive content from data centers close to them and our servers do not have to serve requests that the CDN fulfills.\n\n## How does a CDN work?\n\n![cdn](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-I/content-delivery-network/cdn.png)\n\nIn a CDN, the origin server contains the original versions of the content while the edge servers are numerous and distributed across various locations around the world.\n\nTo minimize the distance between the visitors and the website's server, a CDN stores a cached version of its content in multiple geographical locations known as edge locations. Each edge location contains several caching servers responsible for content delivery to visitors within its proximity.\n\nOnce the static assets are cached on all the CDN servers for a particular location, all subsequent website visitor requests for static assets will be delivered from these edge servers instead of the origin, thus reducing the origin load and improving scalability.\n\nFor example, when someone in the UK requests our website which might be hosted in the USA, they will be served from the closest edge location such as the London edge location. This is much quicker than having the visitor make a complete request to the origin server which will increase the latency.\n\n## Types\n\nCDNs are generally divided into two types:\n\n### Push CDNs\n\nPush CDNs receive new content whenever changes occur on the server. We take full responsibility for providing content, uploading directly to the CDN, and rewriting URLs to point to the CDN. We can configure when content expires and when it is updated. Content is uploaded only when it is new or changed, minimizing traffic, but maximizing storage.\n\nSites with a small amount of traffic or sites with content that isn't often updated work well with push CDNs. Content is placed on the CDNs once, instead of being re-pulled at regular intervals.\n\n### Pull CDNs\n\nIn a Pull CDN situation, the cache is updated based on request. When the client sends a request that requires static assets to be fetched from the CDN if the CDN doesn't have it, then it will fetch the newly updated assets from the origin server and populate its cache with this new asset, and then send this new cached asset to the user.\n\nContrary to the Push CDN, this requires less maintenance because cache updates on CDN nodes are performed based on requests from the client to the origin server. Sites with heavy traffic work well with pull CDNs, as traffic is spread out more evenly with only recently-requested content remaining on the CDN.\n\n## Disadvantages\n\nAs we all know good things come with extra costs, so let's discuss some disadvantages of CDNs:\n\n- **Extra charges**: It can be expensive to use a CDN, especially for high-traffic services.\n- **Restrictions**: Some organizations and countries have blocked the domains or IP addresses of popular CDNs.\n- **Location**: If most of our audience is located in a country where the CDN has no servers, the data on our website may have to travel further than without using any CDN.\n\n## Examples\n\nHere are some widely used CDNs:\n\n- [Amazon CloudFront](https://aws.amazon.com/cloudfront)\n- [Google Cloud CDN](https://cloud.google.com/cdn)\n- [Cloudflare CDN](https://www.cloudflare.com/cdn)\n- [Fastly](https://www.fastly.com/products/cdn)"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "chapter-iv--idempotency",
+  "order": 43,
+  "chapterIndex": 4,
+  "chapterTitle": "Chapter IV",
+  "chapterSlug": "chapter-iv",
+  "title": "Idempotency",
+  "slug": "idempotency",
+  "readingTime": 5,
+  "headings": [
+    {
+      "level": 2,
+      "text": "Why do we need Idempotency?",
+      "anchor": "why-do-we-need-idempotency"
+    },
+    {
+      "level": 2,
+      "text": "Idempotency in HTTP",
+      "anchor": "idempotency-in-http"
+    },
+    {
+      "level": 2,
+      "text": "Idempotency keys",
+      "anchor": "idempotency-keys"
+    },
+    {
+      "level": 2,
+      "text": "Idempotent consumers",
+      "anchor": "idempotent-consumers"
+    },
+    {
+      "level": 2,
+      "text": "Tradeoffs",
+      "anchor": "tradeoffs"
+    }
+  ],
+  "preview": "Idempotency An operation is idempotent if performing it multiple times has the same effect as performing it once. Setting a user's email to a@example.com is ide...",
+  "markdown": "# Idempotency\n\nAn operation is idempotent if performing it multiple times has the same effect as performing it once. Setting a user's email to `a@example.com` is idempotent, while _\"add $10 to the balance\"_ is not, because every repeat changes the result.\n\nIn distributed systems, networks drop responses, clients time out, and load balancers retry. As a result, the same request often reaches a server more than once. Idempotency is what makes it safe to retry.\n\n## Why do we need Idempotency?\n\nConsider a client that sends a payment request and the connection times out. The client cannot know whether the server never received the request, processed it but the response was lost, or is still processing it. The only safe way to recover is to retry, but without idempotency a retry can charge the customer twice.\n\nIdempotency is important because:\n\n- It makes retries safe, which is what allows us to build reliable systems on top of unreliable networks.\n- Most message brokers offer _at-least-once_ delivery, so consumers will eventually see duplicates.\n- It protects against duplicate submissions caused by users double-clicking or refreshing a page.\n- It simplifies client logic, as clients can retry aggressively without reasoning about the server's state.\n\n## Idempotency in HTTP\n\nSome HTTP methods are idempotent by definition:\n\n| Method   | Idempotent | Notes                                             |\n| -------- | ---------- | ------------------------------------------------- |\n| `GET`    | Yes        | Reads data and should not change state.           |\n| `PUT`    | Yes        | Replaces a resource with the same representation. |\n| `DELETE` | Yes        | Deleting an already deleted resource is a no-op.  |\n| `POST`   | No         | Typically creates a new resource on every call.   |\n| `PATCH`  | No         | Depends on the patch semantics, e.g. increments.  |\n\nNote that idempotent means the server state is the same after one or many calls, not that the response is identical. For example, a repeated `DELETE` may return `404` instead of `200`.\n\n## Idempotency keys\n\nFor operations that are not naturally idempotent, such as `POST /payments`, we can use an _idempotency key_. The client generates a unique value (usually a UUID) and sends it with the request, for example in an `Idempotency-Key` header. The server uses it to detect duplicates.\n\nThe flow looks like this:\n\n1. The client generates a unique key and sends it along with the request.\n2. The server looks up the key in a datastore.\n3. If the key is not found, the server stores it, processes the request, and saves the response against the key.\n4. If the key is found, the server skips the processing and returns the saved response.\n\nSome important details to consider:\n\n- **Atomicity**: Checking for the key and recording it must be atomic, otherwise two concurrent retries can both pass the check. A unique constraint in a database or a `SET NX` in [Redis](https://redis.io) can be used for this.\n- **Request fingerprint**: We should also store a hash of the request payload. If the same key arrives with a different payload, the server should reject it rather than return an unrelated saved response.\n- **In-flight requests**: A retry can arrive while the original is still being processed. The server can return a `409 Conflict` or make the retry wait.\n- **Expiry**: Keys don't need to live forever. A retention period of a few hours to a few days is common, and it keeps the storage cost bounded.\n\n## Idempotent consumers\n\nThe same idea applies to asynchronous systems. Since message brokers usually guarantee _at-least-once_ delivery, a consumer must handle duplicates. Common approaches are:\n\n- **Deduplication table**: Store the ID of each processed message and skip the message if its ID is already present. The ID should be written in the same transaction as the side effect.\n- **Natural idempotency**: Design the operation so that repeating it is harmless, for example _\"set status to shipped\"_ instead of _\"advance status\"_.\n- **Versioning**: Attach a version or sequence number to updates and ignore any update that is not newer than the current state.\n\n## Tradeoffs\n\nIdempotency is not free. We need extra storage and lookups for keys, and additional logic to handle concurrent and in-flight requests. It is also worth remembering that _exactly-once_ processing is generally not achievable across a network, but _at-least-once_ delivery combined with idempotent processing gives us the same observable result, which is called _effectively-once_ processing."
+}

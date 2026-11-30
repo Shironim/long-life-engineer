@@ -1,0 +1,74 @@
+{
+  "id": "chapter-ii--normalization-and-denormalization",
+  "order": 19,
+  "chapterIndex": 2,
+  "chapterTitle": "Chapter II",
+  "chapterSlug": "chapter-ii",
+  "title": "Normalization and Denormalization",
+  "slug": "normalization-and-denormalization",
+  "readingTime": 6,
+  "headings": [
+    {
+      "level": 2,
+      "text": "Terms",
+      "anchor": "terms"
+    },
+    {
+      "level": 3,
+      "text": "Keys",
+      "anchor": "keys"
+    },
+    {
+      "level": 3,
+      "text": "Dependencies",
+      "anchor": "dependencies"
+    },
+    {
+      "level": 3,
+      "text": "Anomalies",
+      "anchor": "anomalies"
+    },
+    {
+      "level": 2,
+      "text": "Normalization",
+      "anchor": "normalization"
+    },
+    {
+      "level": 3,
+      "text": "Why do we need normalization?",
+      "anchor": "why-do-we-need-normalization"
+    },
+    {
+      "level": 3,
+      "text": "Normal forms",
+      "anchor": "normal-forms"
+    },
+    {
+      "level": 3,
+      "text": "Advantages",
+      "anchor": "advantages"
+    },
+    {
+      "level": 3,
+      "text": "Disadvantages",
+      "anchor": "disadvantages"
+    },
+    {
+      "level": 2,
+      "text": "Denormalization",
+      "anchor": "denormalization"
+    },
+    {
+      "level": 3,
+      "text": "Advantages",
+      "anchor": "advantages"
+    },
+    {
+      "level": 3,
+      "text": "Disadvantages",
+      "anchor": "disadvantages"
+    }
+  ],
+  "preview": "Normalization and Denormalization Terms Before we go any further, let's look at some commonly used terms in normalization and denormalization. Keys Primary key:...",
+  "markdown": "# Normalization and Denormalization\n\n## Terms\n\nBefore we go any further, let's look at some commonly used terms in normalization and denormalization.\n\n### Keys\n\n**Primary key**: Column or group of columns that can be used to uniquely identify every row of the table.\n\n**Composite key**: A primary key made up of multiple columns.\n\n**Super key**: Set of all keys that can uniquely identify all the rows present in a table.\n\n**Candidate key**: Attributes that identify rows uniquely in a table.\n\n**Foreign key**: It is a reference to a primary key of another table.\n\n**Alternate key**: Keys that are not primary keys are known as alternate keys.\n\n**Surrogate key**: A system-generated value that uniquely identifies each entry in a table when no other column was able to hold properties of a primary key.\n\n### Dependencies\n\n**Partial dependency**: Occurs when the primary key determines some other attributes.\n\n**Functional dependency**: It is a relationship that exists between two attributes, typically between the primary key and non-key attribute within a table.\n\n**Transitive functional dependency**: Occurs when some non-key attribute determines some other attribute.\n\n### Anomalies\n\nDatabase anomaly happens when there is a flaw in the database due to incorrect planning or storing everything in a flat database. This is generally addressed by the process of normalization.\n\nThere are three types of database anomalies:\n\n**Insertion anomaly**: Occurs when we are not able to insert certain attributes in the database without the presence of other attributes.\n\n**Update anomaly**: Occurs in case of data redundancy and partial update. In other words, a correct update of the database needs other actions such as addition, deletion, or both.\n\n**Deletion anomaly**: Occurs where deletion of some data requires deletion of other data.\n\n**Example**\n\nLet's consider the following table which is not normalized:\n\n| ID  | Name   | Role              | Team |\n| --- | ------ | ----------------- | ---- |\n| 1   | Peter  | Software Engineer | A    |\n| 2   | Brian  | DevOps Engineer   | B    |\n| 3   | Hailey | Product Manager   | C    |\n| 4   | Hailey | Product Manager   | C    |\n| 5   | Steve  | Frontend Engineer | D    |\n\nLet's imagine, we hired a new person \"John\" but they might not be assigned a team immediately. This will cause an _insertion anomaly_ as the team attribute is not yet present.\n\nNext, let's say Hailey from Team C got promoted, to reflect that change in the database, we will need to update 2 rows to maintain consistency which can cause an _update anomaly_.\n\nFinally, we would like to remove Team B but to do that we will also need to remove additional information such as name and role, this is an example of a _deletion anomaly_.\n\n## Normalization\n\nNormalization is the process of organizing data in a database. This includes creating tables and establishing relationships between those tables according to rules designed both to protect the data and to make the database more flexible by eliminating redundancy and inconsistent dependency.\n\n### Why do we need normalization?\n\nThe goal of normalization is to eliminate redundant data and ensure data is consistent. A fully normalized database allows its structure to be extended to accommodate new types of data without changing the existing structure too much. As a result, applications interacting with the database are minimally affected.\n\n### Normal forms\n\nNormal forms are a series of guidelines to ensure that the database is normalized. Let's discuss some essential normal forms:\n\n**1NF**\n\nFor a table to be in the first normal form (1NF), it should follow the following rules:\n\n- Repeating groups are not permitted.\n- Identify each set of related data with a primary key.\n- Set of related data should have a separate table.\n- Mixing data types in the same column is not permitted.\n\n**2NF**\n\nFor a table to be in the second normal form (2NF), it should follow the following rules:\n\n- Satisfies the first normal form (1NF).\n- Should not have any partial dependency.\n\n**3NF**\n\nFor a table to be in the third normal form (3NF), it should follow the following rules:\n\n- Satisfies the second normal form (2NF).\n- Transitive functional dependencies are not permitted.\n\n**BCNF**\n\nBoyce-Codd normal form (or BCNF) is a slightly stronger version of the third normal form (3NF) used to address certain types of anomalies not dealt with by 3NF as originally defined. Sometimes it is also known as the 3.5 normal form (3.5NF).\n\nFor a table to be in the Boyce-Codd normal form (BCNF), it should follow the following rules:\n\n- Satisfies the third normal form (3NF).\n- For every functional dependency X → Y, X should be the super key.\n\n_There are more normal forms such as 4NF, 5NF, and 6NF but we won't discuss them here. Check out this [amazing video](https://www.youtube.com/watch?v=GFQaEYEc8_8) that goes into detail._\n\nIn a relational database, a relation is often described as _\"normalized\"_ if it meets the third normal form. Most 3NF relations are free of insertion, update, and deletion anomalies.\n\nAs with many formal rules and specifications, real-world scenarios do not always allow for perfect compliance. If you decide to violate one of the first three rules of normalization, make sure that your application anticipates any problems that could occur, such as redundant data and inconsistent dependencies.\n\n### Advantages\n\nHere are some advantages of normalization:\n\n- Reduces data redundancy.\n- Better data design.\n- Increases data consistency.\n- Enforces referential integrity.\n\n### Disadvantages\n\nLet's look at some disadvantages of normalization:\n\n- Data design is complex.\n- Slower performance.\n- Maintenance overhead.\n- Require more joins.\n\n## Denormalization\n\nDenormalization is a database optimization technique in which we add redundant data to one or more tables. This can help us avoid costly joins in a relational database. It attempts to improve read performance at the expense of some write performance. Redundant copies of the data are written in multiple tables to avoid expensive joins.\n\nOnce data becomes distributed with techniques such as federation and sharding, managing joins across the network further increases complexity. Denormalization might circumvent the need for such complex joins.\n\n_Note: Denormalization does not mean reversing normalization._\n\n### Advantages\n\nLet's look at some advantages of denormalization:\n\n- Retrieving data is faster.\n- Writing queries is easier.\n- Reduction in number of tables.\n- Convenient to manage.\n\n### Disadvantages\n\nBelow are some disadvantages of denormalization:\n\n- Expensive inserts and updates.\n- Increases complexity of database design.\n- Increases data redundancy.\n- More chances of data inconsistency."
+}

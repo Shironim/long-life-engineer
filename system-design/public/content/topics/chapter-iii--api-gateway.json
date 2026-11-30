@@ -1,0 +1,49 @@
+{
+  "id": "chapter-iii--api-gateway",
+  "order": 37,
+  "chapterIndex": 3,
+  "chapterTitle": "Chapter III",
+  "chapterSlug": "chapter-iii",
+  "title": "API Gateway",
+  "slug": "api-gateway",
+  "readingTime": 3,
+  "headings": [
+    {
+      "level": 2,
+      "text": "Why do we need an API Gateway?",
+      "anchor": "why-do-we-need-an-api-gateway"
+    },
+    {
+      "level": 2,
+      "text": "Features",
+      "anchor": "features"
+    },
+    {
+      "level": 2,
+      "text": "Advantages",
+      "anchor": "advantages"
+    },
+    {
+      "level": 2,
+      "text": "Disadvantages",
+      "anchor": "disadvantages"
+    },
+    {
+      "level": 2,
+      "text": "Backend For Frontend (BFF) pattern",
+      "anchor": "backend-for-frontend-bff-pattern"
+    },
+    {
+      "level": 3,
+      "text": "When to use this pattern?",
+      "anchor": "when-to-use-this-pattern"
+    },
+    {
+      "level": 2,
+      "text": "Examples",
+      "anchor": "examples"
+    }
+  ],
+  "preview": "API Gateway The API Gateway is an API management tool that sits between a client and a collection of backend services. It is a single entry point into a system ...",
+  "markdown": "# API Gateway\n\nThe API Gateway is an API management tool that sits between a client and a collection of backend services. It is a single entry point into a system that encapsulates the internal system architecture and provides an API that is tailored to each client. It also has other responsibilities such as authentication, monitoring, load balancing, caching, throttling, logging, etc.\n\n![api-gateway](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-III/api-gateway/api-gateway.png)\n\n## Why do we need an API Gateway?\n\nThe granularity of APIs provided by microservices is often different than what a client needs. Microservices typically provide fine-grained APIs, which means that clients need to interact with multiple services. Hence, an API gateway can provide a single entry point for all clients with some additional features and better management.\n\n## Features\n\nBelow are some desired features of an API Gateway:\n\n- Authentication and Authorization\n- [Service discovery](https://karanpratapsingh.com/courses/system-design/service-discovery)\n- [Reverse Proxy](https://karanpratapsingh.com/courses/system-design/proxy#reverse-proxy)\n- [Caching](https://karanpratapsingh.com/courses/system-design/caching)\n- Security\n- Retry and [Circuit breaking](https://karanpratapsingh.com/courses/system-design/circuit-breaker)\n- [Load balancing](https://karanpratapsingh.com/courses/system-design/load-balancing)\n- Logging, Tracing\n- API composition\n- [Rate limiting](https://karanpratapsingh.com/courses/system-design/rate-limiting) and throttling\n- Versioning\n- Routing\n- IP whitelisting or blacklisting\n\n## Advantages\n\nLet's look at some advantages of using an API Gateway:\n\n- Encapsulates the internal structure of an API.\n- Provides a centralized view of the API.\n- Simplifies the client code.\n- Monitoring, analytics, tracing, and other such features.\n\n## Disadvantages\n\nHere are some possible disadvantages of an API Gateway:\n\n- Possible single point of failure.\n- Might impact performance.\n- Can become a bottleneck if not scaled properly.\n- Configuration can be challenging.\n\n## Backend For Frontend (BFF) pattern\n\nIn the Backend For Frontend (BFF) pattern, we create separate backend services to be consumed by specific frontend applications or interfaces. This pattern is useful when we want to avoid customizing a single backend for multiple interfaces. This pattern was first described by [Sam Newman](https://samnewman.io).\n\nAlso, sometimes the output of data returned by the microservices to the front end is not in the exact format or filtered as needed by the front end. To solve this issue, the frontend should have some logic to reformat the data, and therefore, we can use BFF to shift some of this logic to the intermediate layer.\n\n![backend-for-frontend](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-III/api-gateway/backend-for-frontend.png)\n\nThe primary function of the backend for the frontend pattern is to get the required data from the appropriate service, format the data, and sent it to the frontend.\n\n_[GraphQL](https://karanpratapsingh.com/courses/system-design/rest-graphql-grpc#graphql) performs really well as a backend for frontend (BFF)._\n\n### When to use this pattern?\n\nWe should consider using a Backend For Frontend (BFF) pattern when:\n\n- A shared or general purpose backend service must be maintained with significant development overhead.\n- We want to optimize the backend for the requirements of a specific client.\n- Customizations are made to a general-purpose backend to accommodate multiple interfaces.\n\n## Examples\n\nFollowing are some widely used gateways technologies:\n\n- [Amazon API Gateway](https://aws.amazon.com/api-gateway)\n- [Apigee API Gateway](https://cloud.google.com/apigee)\n- [Azure API Gateway](https://azure.microsoft.com/en-in/services/api-management)\n- [Kong API Gateway](https://konghq.com/kong)"
+}

@@ -1,0 +1,169 @@
+{
+  "id": "chapter-v--twitter",
+  "order": 54,
+  "chapterIndex": 5,
+  "chapterTitle": "Chapter V",
+  "chapterSlug": "chapter-v",
+  "title": "Twitter",
+  "slug": "twitter",
+  "readingTime": 16,
+  "headings": [
+    {
+      "level": 2,
+      "text": "What is Twitter?",
+      "anchor": "what-is-twitter"
+    },
+    {
+      "level": 2,
+      "text": "Requirements",
+      "anchor": "requirements"
+    },
+    {
+      "level": 3,
+      "text": "Functional requirements",
+      "anchor": "functional-requirements"
+    },
+    {
+      "level": 3,
+      "text": "Non-functional requirements",
+      "anchor": "non-functional-requirements"
+    },
+    {
+      "level": 3,
+      "text": "Extended requirements",
+      "anchor": "extended-requirements"
+    },
+    {
+      "level": 2,
+      "text": "Estimation and Constraints",
+      "anchor": "estimation-and-constraints"
+    },
+    {
+      "level": 3,
+      "text": "Traffic",
+      "anchor": "traffic"
+    },
+    {
+      "level": 3,
+      "text": "Storage",
+      "anchor": "storage"
+    },
+    {
+      "level": 3,
+      "text": "Bandwidth",
+      "anchor": "bandwidth"
+    },
+    {
+      "level": 3,
+      "text": "High-level estimate",
+      "anchor": "high-level-estimate"
+    },
+    {
+      "level": 2,
+      "text": "Data model design",
+      "anchor": "data-model-design"
+    },
+    {
+      "level": 3,
+      "text": "What kind of database should we use?",
+      "anchor": "what-kind-of-database-should-we-use"
+    },
+    {
+      "level": 2,
+      "text": "API design",
+      "anchor": "api-design"
+    },
+    {
+      "level": 3,
+      "text": "Post a tweet",
+      "anchor": "post-a-tweet"
+    },
+    {
+      "level": 3,
+      "text": "Follow or unfollow a user",
+      "anchor": "follow-or-unfollow-a-user"
+    },
+    {
+      "level": 3,
+      "text": "Get newsfeed",
+      "anchor": "get-newsfeed"
+    },
+    {
+      "level": 2,
+      "text": "High-level design",
+      "anchor": "high-level-design"
+    },
+    {
+      "level": 3,
+      "text": "Architecture",
+      "anchor": "architecture"
+    },
+    {
+      "level": 3,
+      "text": "Newsfeed",
+      "anchor": "newsfeed"
+    },
+    {
+      "level": 3,
+      "text": "Ranking Algorithm",
+      "anchor": "ranking-algorithm"
+    },
+    {
+      "level": 3,
+      "text": "Retweets",
+      "anchor": "retweets"
+    },
+    {
+      "level": 3,
+      "text": "Search",
+      "anchor": "search"
+    },
+    {
+      "level": 3,
+      "text": "Notifications",
+      "anchor": "notifications"
+    },
+    {
+      "level": 2,
+      "text": "Detailed design",
+      "anchor": "detailed-design"
+    },
+    {
+      "level": 3,
+      "text": "Data Partitioning",
+      "anchor": "data-partitioning"
+    },
+    {
+      "level": 3,
+      "text": "Mutual friends",
+      "anchor": "mutual-friends"
+    },
+    {
+      "level": 3,
+      "text": "Metrics and Analytics",
+      "anchor": "metrics-and-analytics"
+    },
+    {
+      "level": 3,
+      "text": "Caching",
+      "anchor": "caching"
+    },
+    {
+      "level": 3,
+      "text": "Media access and storage",
+      "anchor": "media-access-and-storage"
+    },
+    {
+      "level": 3,
+      "text": "Content Delivery Network (CDN)",
+      "anchor": "content-delivery-network-cdn"
+    },
+    {
+      "level": 2,
+      "text": "Identify and resolve bottlenecks",
+      "anchor": "identify-and-resolve-bottlenecks"
+    }
+  ],
+  "preview": "Twitter Let's design a Twitter like social media service, similar to services like Facebook, Instagram, etc. What is Twitter? Twitter is a social media service ...",
+  "markdown": "# Twitter\n\nLet's design a [Twitter](https://twitter.com) like social media service, similar to services like [Facebook](https://facebook.com), [Instagram](https://instagram.com), etc.\n\n## What is Twitter?\n\nTwitter is a social media service where users can read or post short messages (up to 280 characters) called tweets. It is available on the web and mobile platforms such as Android and iOS.\n\n## Requirements\n\nOur system should meet the following requirements:\n\n### Functional requirements\n\n- Should be able to post new tweets (can be text, image, video, etc.).\n- Should be able to follow other users.\n- Should have a newsfeed feature consisting of tweets from the people the user is following.\n- Should be able to search tweets.\n\n### Non-functional requirements\n\n- High availability with minimal latency.\n- The system should be scalable and efficient.\n\n### Extended requirements\n\n- Metrics and analytics.\n- Retweet functionality.\n- Favorite tweets.\n\n## Estimation and Constraints\n\nLet's start with the estimation and constraints.\n\n_Note: Make sure to check any scale or traffic-related assumptions with your interviewer._\n\n### Traffic\n\nThis will be a read-heavy system, let us assume we have 1 billion total users with 200 million daily active users (DAU), and on average each user tweets 5 times a day. This gives us 1 billion tweets per day.\n\n$$\n200 \\space million \\times 5 \\space tweets = 1 \\space billion/day\n$$\n\nTweets can also contain media such as images, or videos. We can assume that 10 percent of tweets are media files shared by the users, which gives us additional 100 million files we would need to store.\n\n$$\n10 \\space percent \\times 1 \\space billion = 100 \\space million/day\n$$\n\n**What would be Requests Per Second (RPS) for our system?**\n\n1 billion requests per day translate into 12K requests per second.\n\n$$\n\\frac{1 \\space billion}{(24 \\space hrs \\times 3600 \\space seconds)} = \\sim 12K \\space requests/second\n$$\n\n### Storage\n\nIf we assume each message on average is 100 bytes, we will require about 100 GB of database storage every day.\n\n$$\n1 \\space billion \\times 100 \\space bytes = \\sim 100 \\space GB/day\n$$\n\nWe also know that around 10 percent of our daily messages (100 million) are media files per our requirements. If we assume each file is 50 KB on average, we will require 5 TB of storage every day.\n\n$$\n100 \\space million \\times 50 \\space KB = 5 \\space TB/day\n$$\n\nAnd for 10 years, we will require about 19 PB of storage.\n\n$$\n(5 \\space TB + 0.1 \\space TB) \\times 365 \\space days \\times 10 \\space years = \\sim 19 \\space PB\n$$\n\n### Bandwidth\n\nAs our system is handling 5.1 TB of ingress every day, we will require a minimum bandwidth of around 60 MB per second.\n\n$$\n\\frac{5.1 \\space TB}{(24 \\space hrs \\times 3600 \\space seconds)} = \\sim 60 \\space MB/second\n$$\n\n### High-level estimate\n\nHere is our high-level estimate:\n\n| Type                      | Estimate    |\n| ------------------------- | ----------- |\n| Daily active users (DAU)  | 100 million |\n| Requests per second (RPS) | 12K/s       |\n| Storage (per day)         | ~5.1 TB     |\n| Storage (10 years)        | ~19 PB      |\n| Bandwidth                 | ~60 MB/s    |\n\n## Data model design\n\nThis is the general data model which reflects our requirements.\n\n![twitter-datamodel](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-V/twitter/twitter-datamodel.png)\n\nWe have the following tables:\n\n**users**\n\nThis table will contain a user's information such as `name`, `email`, `dob`, and other details.\n\n**tweets**\n\nAs the name suggests, this table will store tweets and their properties such as `type` (text, image, video, etc.), `content`, etc. We will also store the corresponding `userID`.\n\n**favorites**\n\nThis table maps tweets with users for the favorite tweets functionality in our application.\n\n**followers**\n\nThis table maps the followers and [followees](https://en.wiktionary.org/wiki/followee) as users can follow each other (N:M relationship).\n\n**feeds**\n\nThis table stores feed properties with the corresponding `userID`.\n\n**feeds_tweets**\n\nThis table maps tweets and feed (N:M relationship).\n\n### What kind of database should we use?\n\nWhile our data model seems quite relational, we don't necessarily need to store everything in a single database, as this can limit our scalability and quickly become a bottleneck.\n\nWe will split the data between different services each having ownership over a particular table. Then we can use a relational database such as [PostgreSQL](https://www.postgresql.org) or a distributed NoSQL database such as [Apache Cassandra](https://cassandra.apache.org/_/index.html) for our use case.\n\n## API design\n\nLet us do a basic API design for our services:\n\n### Post a tweet\n\nThis API will allow the user to post a tweet on the platform.\n\n```tsx\npostTweet(userID: UUID, content: string, mediaURL?: string): boolean\n```\n\n**Parameters**\n\nUser ID (`UUID`): ID of the user.\n\nContent (`string`): Contents of the tweet.\n\nMedia URL (`string`): URL of the attached media _(optional)_.\n\n**Returns**\n\nResult (`boolean`): Represents whether the operation was successful or not.\n\n### Follow or unfollow a user\n\nThis API will allow the user to follow or unfollow another user.\n\n```tsx\nfollow(followerID: UUID, followeeID: UUID): boolean\nunfollow(followerID: UUID, followeeID: UUID): boolean\n```\n\n**Parameters**\n\nFollower ID (`UUID`): ID of the current user.\n\nFollowee ID (`UUID`): ID of the user we want to follow or unfollow.\n\n**Returns**\n\nResult (`boolean`): Represents whether the operation was successful or not.\n\n### Get newsfeed\n\nThis API will return all the tweets to be shown within a given newsfeed.\n\n```tsx\ngetNewsfeed(userID: UUID): Tweet[]\n```\n\n**Parameters**\n\nUser ID (`UUID`): ID of the user.\n\n**Returns**\n\nTweets (`Tweet[]`): All the tweets to be shown within a given newsfeed.\n\n## High-level design\n\nNow let us do a high-level design of our system.\n\n### Architecture\n\nWe will be using [microservices architecture](https://karanpratapsingh.com/courses/system-design/monoliths-microservices#microservices) since it will make it easier to horizontally scale and decouple our services. Each service will have ownership of its own data model. Let's try to divide our system into some core services.\n\n**User Service**\n\nThis service handles user-related concerns such as authentication and user information.\n\n**Newsfeed Service**\n\nThis service will handle the generation and publishing of user newsfeeds. It will be discussed in detail separately.\n\n**Tweet Service**\n\nThe tweet service will handle tweet-related use cases such as posting a tweet, favorites, etc.\n\n**Search Service**\n\nThe service is responsible for handling search-related functionality. It will be discussed in detail separately.\n\n**Media service**\n\nThis service will handle the media (images, videos, files, etc.) uploads. It will be discussed in detail separately.\n\n**Notification Service**\n\nThis service will simply send push notifications to the users.\n\n**Analytics Service**\n\nThis service will be used for metrics and analytics use cases.\n\n**What about inter-service communication and service discovery?**\n\nSince our architecture is microservices-based, services will be communicating with each other as well. Generally, REST or HTTP performs well but we can further improve the performance using [gRPC](https://karanpratapsingh.com/courses/system-design/rest-graphql-grpc#grpc) which is more lightweight and efficient.\n\n[Service discovery](https://karanpratapsingh.com/courses/system-design/service-discovery) is another thing we will have to take into account. We can also use a service mesh that enables managed, observable, and secure communication between individual services.\n\n_Note: Learn more about [REST, GraphQL, gRPC](https://karanpratapsingh.com/courses/system-design/rest-graphql-grpc) and how they compare with each other._\n\n### Newsfeed\n\nWhen it comes to the newsfeed, it seems easy enough to implement, but there are a lot of things that can make or break this feature. So, let's divide our problem into two parts:\n\n**Generation**\n\nLet's assume we want to generate the feed for user A, we will perform the following steps:\n\n1. Retrieve the IDs of all the users and entities (hashtags, topics, etc.) user A follows.\n2. Fetch the relevant tweets for each of the retrieved IDs.\n3. Use a ranking algorithm to rank the tweets based on parameters such as relevance, time, engagement, etc.\n4. Return the ranked tweets data to the client in a paginated manner.\n\nFeed generation is an intensive process and can take quite a lot of time, especially for users following a lot of people. To improve the performance, the feed can be pre-generated and stored in the cache, then we can have a mechanism to periodically update the feed and apply our ranking algorithm to the new tweets.\n\n**Publishing**\n\nPublishing is the step where the feed data is pushed according to each specific user. This can be a quite heavy operation, as a user may have millions of friends or followers. To deal with this, we have three different approaches:\n\n- Pull Model (or Fan-out on load)\n\n![newsfeed-pull-model](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-V/twitter/newsfeed-pull-model.png)\n\nWhen a user creates a tweet, and a follower reloads their newsfeed, the feed is created and stored in memory. The most recent feed is only loaded when the user requests it. This approach reduces the number of write operations on our database.\n\nThe downside of this approach is that the users will not be able to view recent feeds unless they \"pull\" the data from the server, which will increase the number of read operations on the server.\n\n- Push Model (or Fan-out on write)\n\n![newsfeed-push-model](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-V/twitter/newsfeed-push-model.png)\n\nIn this model, once a user creates a tweet, it is \"pushed\" to all the follower's feeds immediately. This prevents the system from having to go through a user's entire followers list to check for updates.\n\nHowever, the downside of this approach is that it would increase the number of write operations on the database.\n\n- Hybrid Model\n\nA third approach is a hybrid model between the pull and push model. It combines the beneficial features of the above two models and tries to provide a balanced approach between the two.\n\nThe hybrid model allows only users with a lesser number of followers to use the push model. For users with a higher number of followers such as celebrities, the pull model is used.\n\n### Ranking Algorithm\n\nAs we discussed, we will need a ranking algorithm to rank each tweet according to its relevance to each specific user.\n\nFor example, Facebook used to utilize an [EdgeRank](https://en.wikipedia.org/wiki/EdgeRank) algorithm. Here, the rank of each feed item is described by:\n\n$$\nRank = Affinity \\times Weight \\times Decay\n$$\n\nWhere,\n\n`Affinity`: is the \"closeness\" of the user to the creator of the edge. If a user frequently likes, comments, or messages the edge creator, then the value of affinity will be higher, resulting in a higher rank for the post.\n\n`Weight`: is the value assigned according to each edge. A comment can have a higher weightage than likes, and thus a post with more comments is more likely to get a higher rank.\n\n`Decay`: is the measure of the creation of the edge. The older the edge, the lesser will be the value of decay and eventually the rank.\n\nNowadays, algorithms are much more complex and ranking is done using machine learning models which can take thousands of factors into consideration.\n\n### Retweets\n\nRetweets are one of our extended requirements. To implement this feature, we can simply create a new tweet with the user id of the user retweeting the original tweet and then modify the `type` enum and `content` property of the new tweet to link it with the original tweet.\n\nFor example, the `type` enum property can be of type tweet, similar to text, video, etc and `content` can be the id of the original tweet. Here the first row indicates the original tweet while the second row is how we can represent a retweet.\n\n| id                  | userID              | type  | content                      | createdAt     |\n| ------------------- | ------------------- | ----- | ---------------------------- | ------------- |\n| ad34-291a-45f6-b36c | 7a2c-62c4-4dc8-b1bb | text  | Hey, this is my first tweet… | 1658905644054 |\n| f064-49ad-9aa2-84a6 | 6aa2-2bc9-4331-879f | tweet | ad34-291a-45f6-b36c          | 1658906165427 |\n\nThis is a very basic implementation. To improve this we can create a separate table itself to store retweets.\n\n### Search\n\nSometimes traditional DBMS are not performant enough, we need something which allows us to store, search, and analyze huge volumes of data quickly and in near real-time and give results within milliseconds. [Elasticsearch](https://www.elastic.co) can help us with this use case.\n\n[Elasticsearch](https://www.elastic.co) is a distributed, free and open search and analytics engine for all types of data, including textual, numerical, geospatial, structured, and unstructured. It is built on top of [Apache Lucene](https://lucene.apache.org).\n\n**How do we identify trending topics?**\n\nTrending functionality will be based on top of the search functionality. We can cache the most frequently searched queries, hashtags, and topics in the last `N` seconds and update them every `M` seconds using some sort of batch job mechanism. Our ranking algorithm can also be applied to the trending topics to give them more weight and personalize them for the user.\n\n### Notifications\n\nPush notifications are an integral part of any social media platform. We can use a message queue or a message broker such as [Apache Kafka](https://kafka.apache.org) with the notification service to dispatch requests to [Firebase Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging) or [Apple Push Notification Service (APNS)](https://developer.apple.com/documentation/usernotifications) which will handle the delivery of the push notifications to user devices.\n\n_For more details, refer to the [WhatsApp](https://karanpratapsingh.com/courses/system-design/whatsapp#notifications) system design where we discuss push notifications in detail._\n\n## Detailed design\n\nIt's time to discuss our design decisions in detail.\n\n### Data Partitioning\n\nTo scale out our databases we will need to partition our data. Horizontal partitioning (aka [Sharding](https://karanpratapsingh.com/courses/system-design/sharding)) can be a good first step. We can use partitions schemes such as:\n\n- Hash-Based Partitioning\n- List-Based Partitioning\n- Range Based Partitioning\n- Composite Partitioning\n\nThe above approaches can still cause uneven data and load distribution, we can solve this using [Consistent hashing](https://karanpratapsingh.com/courses/system-design/consistent-hashing).\n\n_For more details, refer to [Sharding](https://karanpratapsingh.com/courses/system-design/sharding) and [Consistent Hashing](https://karanpratapsingh.com/courses/system-design/consistent-hashing)._\n\n### Mutual friends\n\nFor mutual friends, we can build a social graph for every user. Each node in the graph will represent a user and a directional edge will represent followers and followees. After that, we can traverse the followers of a user to find and suggest a mutual friend. This would require a graph database such as [Neo4j](https://neo4j.com) or [ArangoDB](https://www.arangodb.com).\n\nThis is a pretty simple algorithm, to improve our suggestion accuracy, we will need to incorporate a recommendation model which uses machine learning as part of our algorithm.\n\n### Metrics and Analytics\n\nRecording analytics and metrics is one of our extended requirements. As we will be using [Apache Kafka](https://kafka.apache.org) to publish all sorts of events, we can process these events and run analytics on the data using [Apache Spark](https://spark.apache.org) which is an open-source unified analytics engine for large-scale data processing.\n\n### Caching\n\nIn a social media application, we have to be careful about using cache as our users expect the latest data. So, to prevent usage spikes from our resources we can cache the top 20% of the tweets.\n\nTo further improve efficiency we can add pagination to our system APIs. This decision will be helpful for users with limited network bandwidth as they won't have to retrieve old messages unless requested.\n\n**Which cache eviction policy to use?**\n\nWe can use solutions like [Redis](https://redis.io) or [Memcached](https://memcached.org) and cache 20% of the daily traffic but what kind of cache eviction policy would best fit our needs?\n\n[Least Recently Used (LRU)](<https://en.wikipedia.org/wiki/Cache_replacement_policies#Least_recently_used_(LRU)>) can be a good policy for our system. In this policy, we discard the least recently used key first.\n\n**How to handle cache miss?**\n\nWhenever there is a cache miss, our servers can hit the database directly and update the cache with the new entries.\n\n_For more details, refer to [Caching](https://karanpratapsingh.com/courses/system-design/caching)._\n\n### Media access and storage\n\nAs we know, most of our storage space will be used for storing media files such as images, videos, or other files. Our media service will be handling both access and storage of the user media files.\n\nBut where can we store files at scale? Well, [object storage](https://karanpratapsingh.com/courses/system-design/storage#object-storage) is what we're looking for. Object stores break data files up into pieces called objects. It then stores those objects in a single repository, which can be spread out across multiple networked systems. We can also use distributed file storage such as [HDFS](https://karanpratapsingh.com/courses/system-design/storage#hdfs) or [GlusterFS](https://www.gluster.org).\n\n### Content Delivery Network (CDN)\n\n[Content Delivery Network (CDN)](https://karanpratapsingh.com/courses/system-design/content-delivery-network) increases content availability and redundancy while reducing bandwidth costs. Generally, static files such as images, and videos are served from CDN. We can use services like [Amazon CloudFront](https://aws.amazon.com/cloudfront) or [Cloudflare CDN](https://www.cloudflare.com/cdn) for this use case.\n\n## Identify and resolve bottlenecks\n\n![twitter-advanced-design](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-V/twitter/twitter-advanced-design.png)\n\nLet us identify and resolve bottlenecks such as single points of failure in our design:\n\n- \"What if one of our services crashes?\"\n- \"How will we distribute our traffic between our components?\"\n- \"How can we reduce the load on our database?\"\n- \"How to improve the availability of our cache?\"\n- \"How can we make our notification system more robust?\"\n- \"How can we reduce media storage costs\"?\n\nTo make our system more resilient we can do the following:\n\n- Running multiple instances of each of our services.\n- Introducing [load balancers](https://karanpratapsingh.com/courses/system-design/load-balancing) between clients, servers, databases, and cache servers.\n- Using multiple read replicas for our databases.\n- Multiple instances and replicas for our distributed cache.\n- Exactly once delivery and message ordering is challenging in a distributed system, we can use a dedicated [message broker](https://karanpratapsingh.com/courses/system-design/message-brokers) such as [Apache Kafka](https://kafka.apache.org) or [NATS](https://nats.io) to make our notification system more robust.\n- We can add media processing and compression capabilities to the media service to compress large files which will save a lot of storage space and reduce cost."
+}

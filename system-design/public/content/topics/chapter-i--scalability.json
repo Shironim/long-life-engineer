@@ -1,0 +1,44 @@
+{
+  "id": "chapter-i--scalability",
+  "order": 11,
+  "chapterIndex": 1,
+  "chapterTitle": "Chapter I",
+  "chapterSlug": "chapter-i",
+  "title": "Scalability",
+  "slug": "scalability",
+  "readingTime": 1,
+  "headings": [
+    {
+      "level": 2,
+      "text": "Vertical scaling",
+      "anchor": "vertical-scaling"
+    },
+    {
+      "level": 3,
+      "text": "Advantages",
+      "anchor": "advantages"
+    },
+    {
+      "level": 3,
+      "text": "Disadvantages",
+      "anchor": "disadvantages"
+    },
+    {
+      "level": 2,
+      "text": "Horizontal scaling",
+      "anchor": "horizontal-scaling"
+    },
+    {
+      "level": 3,
+      "text": "Advantages",
+      "anchor": "advantages"
+    },
+    {
+      "level": 3,
+      "text": "Disadvantages",
+      "anchor": "disadvantages"
+    }
+  ],
+  "preview": "Scalability Scalability is the measure of how well a system responds to changes by adding or removing resources to meet demands. Let's di...",
+  "markdown": "# Scalability\n\nScalability is the measure of how well a system responds to changes by adding or removing resources to meet demands.\n\n![scalability](https://raw.githubusercontent.com/karanpratapsingh/portfolio/master/public/static/courses/system-design/chapter-I/scalability/scalability.png)\n\nLet's discuss different types of scaling:\n\n## Vertical scaling\n\nVertical scaling (also known as scaling up) expands a system's scalability by adding more power to an existing machine. In other words, vertical scaling refers to improving an application's capability via increasing hardware capacity.\n\n### Advantages\n\n- Simple to implement\n- Easier to manage\n- Data consistent\n\n### Disadvantages\n\n- Risk of high downtime\n- Harder to upgrade\n- Can be a single point of failure\n\n## Horizontal scaling\n\nHorizontal scaling (also known as scaling out) expands a system's scale by adding more machines. It improves the performance of the server by adding more instances to the existing pool of servers, allowing the load to be distributed more evenly.\n\n### Advantages\n\n- Increased redundancy\n- Better fault tolerance\n- Flexible and efficient\n- Easier to upgrade\n\n### Disadvantages\n\n- Increased complexity\n- Data inconsistency\n- Increased load on downstream services"
+}

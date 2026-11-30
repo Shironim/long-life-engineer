@@ -1,0 +1,13 @@
+{
+  "id": "appendix--next-steps",
+  "order": 57,
+  "chapterIndex": 6,
+  "chapterTitle": "Appendix",
+  "chapterSlug": "appendix",
+  "title": "Next Steps",
+  "slug": "next-steps",
+  "readingTime": 1,
+  "headings": [],
+  "preview": "Next Steps Congratulations, you've finished the course! Now that you know the fundamentals of System Design, here are some additional resources: - Distributed S...",
+  "markdown": "# Next Steps\n\nCongratulations, you've finished the course!\n\nNow that you know the fundamentals of System Design, here are some additional resources:\n\n- [Distributed Systems](https://www.youtube.com/watch?v=UEAMfLPZZhE&list=PLeKd45zvjcDFUEv_ohr_HdUFe97RItdiB) (by Dr. Martin Kleppmann)\n- [System Design Interview: An Insider's Guide](https://www.amazon.in/System-Design-Interview-insiders-Second/dp/B08CMF2CQF)\n- [Microservices](https://microservices.io) (by Chris Richardson)\n- [Serverless computing](https://en.wikipedia.org/wiki/Serverless_computing)\n- [Kubernetes](https://kubernetes.io)\n\nIt is also recommended to actively follow engineering blogs of companies putting what we learned in the course into practice at scale:\n\n- [Microsoft Engineering](https://engineering.microsoft.com)\n- [Google Research Blog](http://googleresearch.blogspot.com)\n- [Netflix Tech Blog](http://techblog.netflix.com)\n- [AWS Blog](https://aws.amazon.com/blogs/aws)\n- [Facebook Engineering](https://www.facebook.com/Engineering)\n- [Uber Engineering Blog](http://eng.uber.com)\n- [Airbnb Engineering](http://nerds.airbnb.com)\n- [GitHub Engineering Blog](https://github.blog/category/engineering)\n- [Intel Software Blog](https://software.intel.com/en-us/blogs)\n- [LinkedIn Engineering](http://engineering.linkedin.com/blog)\n- [Paypal Developer Blog](https://medium.com/paypal-engineering)\n- [Twitter Engineering](https://blog.twitter.com/engineering)\n\nLast but not least, volunteer for new projects at your company, and learn from senior engineers and architects to further improve your system design skills.\n\nI hope this course was a great learning experience. I would love to hear feedback from you.\n\nWishing you all the best for further learning!"
+}
