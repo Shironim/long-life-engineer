@@ -96,8 +96,10 @@ a { color: inherit; }
 .path-card:hover { transform: translateY(-3px); border-color: var(--accent); }
 .path-icon { display: grid; place-items: center; width: 49px; height: 49px; border-radius: 13px; background: #e9edff; color: #535ad2; }
 .tone-violet .path-icon { background: #f1eafe; color: #8153c2; }
+.tone-rose .path-icon { background: #ffe4e6; color: #be123c; }
 .tone-amber .path-icon { background: #fef3c7; color: #b45309; }
 .tone-teal .path-icon { background: #e3f7f5; color: #168e88; }
+.tone-emerald .path-icon { background: #dcfce7; color: #15803d; }
 .path-card h3 { margin: 22px 0 8px; font-size: 19px; letter-spacing: -.025em; }
 .path-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
 .path-action { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 22px; color: var(--accent); font-size: 14px; font-weight: 700; }

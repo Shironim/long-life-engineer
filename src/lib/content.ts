@@ -1,4 +1,4 @@
-export type Section = 'Mulai' | 'Data Structure' | 'Algorithm' | 'Design Pattern' | 'System Design'
+export type Section = 'Mulai' | 'Data Structure' | 'Algorithm' | 'Math' | 'Design Pattern' | 'System Design' | 'Study Case'
 
 export interface DocumentPage {
   id: string
@@ -14,16 +14,20 @@ const sourceFiles = {
   ...import.meta.glob('../../README.md', { query: '?raw', import: 'default', eager: true }),
   ...import.meta.glob('../../data-structure/**/*.md', { query: '?raw', import: 'default', eager: true }),
   ...import.meta.glob('../../algorithm/**/*.md', { query: '?raw', import: 'default', eager: true }),
+  ...import.meta.glob('../../math/**/*.md', { query: '?raw', import: 'default', eager: true }),
   ...import.meta.glob('../../design-pattern/**/*.md', { query: '?raw', import: 'default', eager: true }),
   ...import.meta.glob('../../system-design/**/*.md', { query: '?raw', import: 'default', eager: true }),
+  ...import.meta.glob('../../study-case/**/*.md', { query: '?raw', import: 'default', eager: true }),
 } as Record<string, string>
 
 function sectionFor(path: string): Section {
   if (path === 'README.md') return 'Mulai'
   if (path.startsWith('data-structure/')) return 'Data Structure'
   if (path.startsWith('algorithm/')) return 'Algorithm'
+  if (path.startsWith('math/')) return 'Math'
   if (path.startsWith('design-pattern/')) return 'Design Pattern'
-  return 'System Design'
+  if (path.startsWith('system-design/')) return 'System Design'
+  return 'Study Case'
 }
 
 function titleFrom(markdown: string, path: string): string {
@@ -47,7 +51,7 @@ function idFrom(path: string): string {
   return path.toLowerCase().replace(/\.md$/, '').replace(/[^a-z0-9]+/g, '-')
 }
 
-const sectionOrder: Section[] = ['Mulai', 'Data Structure', 'Algorithm', 'Design Pattern', 'System Design']
+const sectionOrder: Section[] = ['Mulai', 'Data Structure', 'Algorithm', 'Math', 'Design Pattern', 'System Design', 'Study Case']
 
 export const documents: DocumentPage[] = Object.entries(sourceFiles)
   .map(([key, markdown]) => {
@@ -86,7 +90,7 @@ export function resolveDocumentLink(current: DocumentPage, href: string): { doc:
     if (href.startsWith('file://')) {
       const url = new URL(href)
       const absolute = decodeURIComponent(url.pathname)
-      const marker = ['data-structure/', 'algorithm/', 'design-pattern/', 'system-design/'].find(part => absolute.includes(part))
+      const marker = ['data-structure/', 'algorithm/', 'math/', 'design-pattern/', 'system-design/', 'study-case/'].find(part => absolute.includes(part))
       if (!marker) return null
       path = absolute.slice(absolute.indexOf(marker))
       heading = url.hash ? decodeURIComponent(url.hash.slice(1)) : undefined

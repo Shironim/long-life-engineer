@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowRight, Boxes, Cpu, Layers, Network } from 'lucide-vue-next'
+import { ArrowRight, Boxes, Building2, Calculator, Cpu, Layers, Network } from 'lucide-vue-next'
 import { documentByPath, documentById, documentUrl, documents } from '../lib/content'
 import { useReaderState } from '../lib/reader-state'
 
@@ -11,9 +11,11 @@ const done = computed(() => documents.filter(doc => completed.value.has(doc.id))
 const resume = computed(() => lastRead.value ? documentById.get(lastRead.value) : null)
 const paths = [
   { title: 'Data Structure', description: 'Array, hash map, stack, queue, tree, heap, dan graph beserta studi kasus nyatanya.', icon: Boxes, page: documentByPath.get('data-structure/README.md'), tone: 'blue' },
-  { title: 'Algorithm', description: 'Big-O, binary search, two pointers, sliding window, BFS/DFS, greedy, dan DP dasar.', icon: Cpu, page: documentByPath.get('algorithm/README.md'), tone: 'violet' },
+  { title: 'Algorithm', description: 'Big-O, search, two pointers, sliding window, graph, DP, hingga algoritma industri.', icon: Cpu, page: documentByPath.get('algorithm/README.md'), tone: 'violet' },
+  { title: 'Math for SWE', description: 'Modulo, logaritma, kombinatorik, statistik, vektor, geometri, dan floating-point.', icon: Calculator, page: documentByPath.get('math/README.md'), tone: 'rose' },
   { title: 'Design Pattern', description: 'SOLID, factory, builder, DI, adapter, decorator, strategy, observer, dan state machine.', icon: Layers, page: documentByPath.get('design-pattern/README.md'), tone: 'amber' },
   { title: 'System Design', description: 'Alur HTTP, indexing SQL, ACID, caching, load balancing, queue, dan observability.', icon: Network, page: documentByPath.get('system-design/README.md'), tone: 'teal' },
+  { title: 'Study Case', description: 'Bedah arsitektur WhatsApp, Discord, Gmail, Uber/Gojek, dan Stripe di skala industri.', icon: Building2, page: documentByPath.get('study-case/README.md'), tone: 'emerald' },
 ]
 </script>
 
@@ -35,7 +37,7 @@ const paths = [
     <div class="home-stats" aria-label="Progres belajar">
       <div><strong>{{ total }}</strong><span>materi tersedia</span></div>
       <div><strong>{{ done }}</strong><span>selesai dibaca</span></div>
-      <div><strong>4</strong><span>pilar fundamental</span></div>
+      <div><strong>6</strong><span>jalur & studi kasus</span></div>
     </div>
 
     <section class="home-section" aria-labelledby="choose-title">
