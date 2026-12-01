@@ -91,11 +91,12 @@ a { color: inherit; }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 22px; }
 .section-heading h2 { margin: 7px 0 0; font-size: 30px; letter-spacing: -.04em; }
 .section-heading p { max-width: 285px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
-.path-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.path-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
 .path-card { display: flex; flex-direction: column; min-height: 250px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); text-decoration: none; transition: transform .2s, border-color .2s; }
 .path-card:hover { transform: translateY(-3px); border-color: var(--accent); }
 .path-icon { display: grid; place-items: center; width: 49px; height: 49px; border-radius: 13px; background: #e9edff; color: #535ad2; }
 .tone-violet .path-icon { background: #f1eafe; color: #8153c2; }
+.tone-amber .path-icon { background: #fef3c7; color: #b45309; }
 .tone-teal .path-icon { background: #e3f7f5; color: #168e88; }
 .path-card h3 { margin: 22px 0 8px; font-size: 19px; letter-spacing: -.025em; }
 .path-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }

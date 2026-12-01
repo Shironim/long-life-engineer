@@ -1,4 +1,4 @@
-export type Section = 'Mulai' | 'DSA' | 'Jalur belajar' | 'System Design'
+export type Section = 'Mulai' | 'Data Structure' | 'Algorithm' | 'Design Pattern' | 'System Design'
 
 export interface DocumentPage {
   id: string
@@ -12,17 +12,17 @@ export interface DocumentPage {
 
 const sourceFiles = {
   ...import.meta.glob('../../README.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../DSA/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../belajar/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../System Design/panduan-belajar/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../System Design/studi-kasus/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../System Design/system-design-github-noted.md', { query: '?raw', import: 'default', eager: true }),
+  ...import.meta.glob('../../data-structure/**/*.md', { query: '?raw', import: 'default', eager: true }),
+  ...import.meta.glob('../../algorithm/**/*.md', { query: '?raw', import: 'default', eager: true }),
+  ...import.meta.glob('../../design-pattern/**/*.md', { query: '?raw', import: 'default', eager: true }),
+  ...import.meta.glob('../../system-design/**/*.md', { query: '?raw', import: 'default', eager: true }),
 } as Record<string, string>
 
 function sectionFor(path: string): Section {
   if (path === 'README.md') return 'Mulai'
-  if (path.startsWith('DSA/')) return 'DSA'
-  if (path.startsWith('belajar/')) return 'Jalur belajar'
+  if (path.startsWith('data-structure/')) return 'Data Structure'
+  if (path.startsWith('algorithm/')) return 'Algorithm'
+  if (path.startsWith('design-pattern/')) return 'Design Pattern'
   return 'System Design'
 }
 
@@ -47,7 +47,7 @@ function idFrom(path: string): string {
   return path.toLowerCase().replace(/\.md$/, '').replace(/[^a-z0-9]+/g, '-')
 }
 
-const sectionOrder: Section[] = ['Mulai', 'DSA', 'Jalur belajar', 'System Design']
+const sectionOrder: Section[] = ['Mulai', 'Data Structure', 'Algorithm', 'Design Pattern', 'System Design']
 
 export const documents: DocumentPage[] = Object.entries(sourceFiles)
   .map(([key, markdown]) => {
@@ -86,7 +86,7 @@ export function resolveDocumentLink(current: DocumentPage, href: string): { doc:
     if (href.startsWith('file://')) {
       const url = new URL(href)
       const absolute = decodeURIComponent(url.pathname)
-      const marker = ['System Design/', 'belajar/', 'DSA/'].find(part => absolute.includes(part))
+      const marker = ['data-structure/', 'algorithm/', 'design-pattern/', 'system-design/'].find(part => absolute.includes(part))
       if (!marker) return null
       path = absolute.slice(absolute.indexOf(marker))
       heading = url.hash ? decodeURIComponent(url.hash.slice(1)) : undefined

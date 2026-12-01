@@ -1,9 +1,19 @@
-# Belajar DSA dan System Design dari awal
+# Fundamental Software Engineering
 
-Mulai dari [DSA per materi](DSA/README.md) jika ingin mempelajari satu konsep setiap kali, atau [panduan DSA + System Design 4 minggu](belajar/README.md) untuk melihat hubungan keduanya. Setiap jalur memakai kasus toko online dengan variasi contoh. Kamu tidak perlu sudah bisa mengerjakan soal *medium* atau merancang sistem terdistribusi.
+Catatan belajar terstruktur untuk memperkuat fondasi Software Engineering dari teori, cara kerja di balik layar, contoh sederhana hingga kompleks, serta studi kasus nyata di pekerjaan sehari-hari.
 
-Materi [System Design yang sudah ada](System%20Design/panduan-belajar/README.md) dipakai sebagai bacaan lanjutan. Kerjakan jalur pengantar lebih dulu jika istilah seperti Big-O, index, cache, dan transaksi masih terasa asing.
+## Struktur Materi
 
-## Viewer web
+1. **[Data Structure](data-structure/README.md)** — Array, String, Hash Map, Hash Set, Linked List, Stack, Queue & Deque, Tree & BST, Heap, Graph.
+2. **[Algorithm](algorithm/README.md)** — Big-O, Linear & Binary Search, Two Pointers, Sliding Window, Recursion, Sorting, BFS & DFS, Greedy, Backtracking, Dynamic Programming.
+3. **[Design Pattern](design-pattern/README.md)** — Prinsip OOP & SOLID, Factory, Builder, Singleton vs DI, Adapter & Facade, Decorator, Strategy, Observer/Pub-Sub, State Machine.
+4. **[System Design](system-design/README.md)** — Client-Server & HTTP, SQL & Indexing, Transaksi & Locking, Caching, Load Balancing & Scaling, Async Queue & Worker, Rate Limiting, Object Storage & CDN, Observability & Failure Handling.
 
-Viewer Vue di folder `src/` menampilkan Markdown dari `DSA/`, `belajar/`, dan `System Design/` dalam satu aplikasi responsif. Jalankan `npm install` lalu `npm run dev` untuk membaca di browser lokal. Petunjuk build dan Cloudflare Pages ada di [DEPLOY.md](DEPLOY.md).
+## Cara Membaca di Browser (Viewer Web)
+
+Viewer Vue di folder `src/` merender seluruh materi Markdown di atas (termasuk diagram Mermaid dan *syntax highlighting*).
+
+```bash
+npm install
+npm run dev
+```

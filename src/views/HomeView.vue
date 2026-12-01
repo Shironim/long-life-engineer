@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowRight, BookMarked, Boxes, Network } from 'lucide-vue-next'
+import { ArrowRight, Boxes, Cpu, Layers, Network } from 'lucide-vue-next'
 import { documentByPath, documentById, documentUrl, documents } from '../lib/content'
 import { useReaderState } from '../lib/reader-state'
 
@@ -10,21 +10,22 @@ const total = computed(() => documents.length)
 const done = computed(() => documents.filter(doc => completed.value.has(doc.id)).length)
 const resume = computed(() => lastRead.value ? documentById.get(lastRead.value) : null)
 const paths = [
-  { title: 'DSA per materi', description: 'Mulai dari kompleksitas, lanjut ke struktur data dan pola algoritma.', icon: Boxes, page: documentByPath.get('DSA/README.md'), tone: 'blue' },
-  { title: 'Jalur empat minggu', description: 'Hubungkan DSA dengan alur request, database, dan transaksi.', icon: BookMarked, page: documentByPath.get('belajar/README.md'), tone: 'violet' },
-  { title: 'System Design', description: 'Pelajari fondasi jaringan, database, dan latihan studi kasus.', icon: Network, page: documentByPath.get('System Design/panduan-belajar/README.md'), tone: 'teal' },
+  { title: 'Data Structure', description: 'Array, hash map, stack, queue, tree, heap, dan graph beserta studi kasus nyatanya.', icon: Boxes, page: documentByPath.get('data-structure/README.md'), tone: 'blue' },
+  { title: 'Algorithm', description: 'Big-O, binary search, two pointers, sliding window, BFS/DFS, greedy, dan DP dasar.', icon: Cpu, page: documentByPath.get('algorithm/README.md'), tone: 'violet' },
+  { title: 'Design Pattern', description: 'SOLID, factory, builder, DI, adapter, decorator, strategy, observer, dan state machine.', icon: Layers, page: documentByPath.get('design-pattern/README.md'), tone: 'amber' },
+  { title: 'System Design', description: 'Alur HTTP, indexing SQL, ACID, caching, load balancing, queue, dan observability.', icon: Network, page: documentByPath.get('system-design/README.md'), tone: 'teal' },
 ]
 </script>
 
 <template>
   <main class="home-page">
     <div class="hero-mark">RUANG BELAJAR</div>
-    <h1>Belajar pelan-pelan,<br /><span>pahami sampai akar.</span></h1>
-    <p class="hero-copy">Materi DSA dan System Design dalam satu tempat. Baca konsepnya, ikuti contoh yang berubah, lalu uji pemahamanmu dengan latihan.</p>
+    <h1>Belajar pelan-pelan,<br /><span>kuatkan fundamental SWE.</span></h1>
+    <p class="hero-copy">Teori, mekanisme di balik layar, contoh pseudocode hingga kode nyata, dan studi kasus produksi untuk 4 pilar fundamental Software Engineering.</p>
 
     <div class="hero-actions">
       <RouterLink v-if="paths[0].page" :to="documentUrl(paths[0].page)" class="primary-button">
-        Mulai dari DSA <ArrowRight :size="18" aria-hidden="true" />
+        Mulai dari Data Structure <ArrowRight :size="18" aria-hidden="true" />
       </RouterLink>
       <RouterLink v-if="resume" :to="documentUrl(resume)" class="secondary-button">
         Lanjutkan bacaan
@@ -34,7 +35,7 @@ const paths = [
     <div class="home-stats" aria-label="Progres belajar">
       <div><strong>{{ total }}</strong><span>materi tersedia</span></div>
       <div><strong>{{ done }}</strong><span>selesai dibaca</span></div>
-      <div><strong>3</strong><span>jalur belajar</span></div>
+      <div><strong>4</strong><span>pilar fundamental</span></div>
     </div>
 
     <section class="home-section" aria-labelledby="choose-title">
