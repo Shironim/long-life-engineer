@@ -111,9 +111,24 @@ class SafeEventBus:
 1. **Audit Log Otomatis di Backend:** Setiap aksi domain penting (`invoice.approved`, `role.changed`) menerbitkan event ke bus internal. Satu `AuditTrailSubscriber` mendengarkan semua event relevan dan mencatat `actor`, `timestamp`, dan `diff` secara terpusat tanpa mengotori kode bisnis tiap modul.
 2. **UI State / Store Reactivity:** Di frontend (seperti `ref`/`watch` di Vue atau Store subscription), perubahan satu sumber data otomatis memperbarui banyak komponen UI yang berlangganan tanpa komponen-komponen tersebut saling mengenal.
 
+**Case umum lainnya di SWE:**
+- Memicu email, push notification, atau webhook saat event bisnis terjadi (`order.paid`, `user.registered`).
+- *Cache invalidation listener* saat entitas master di-update.
+
 ---
 
-## 5. Cek Pemahaman
+## 5. Kombinasi dengan Pattern Lain
+
+1. **Observer + [State Machine](08-state.md) *(Event-Driven Lifecycle)*:**
+   - **Kenapa digabungkan:** **State Machine** memastikan hanya transisi status yang sah yang terjadi (`PENDING -> PAID`), dan tepat saat transisi sukses, ia menerbitkan event (`order.paid`) lewat **Observer**.
+   - **Masalah yang diselesaikan:** Menjamin notifikasi atau efek samping hilir **tidak pernah terkirim** untuk transisi yang gagal/ilegal, sekaligus memisahkan logika validasi status dari modul pengirim notifikasi.
+2. **Observer + [Facade](04-adapter-facade.md) *(Batas Transaksi vs Efek Samping)*:**
+   - **Kenapa digabungkan:** `CheckoutFacade` menjalankan langkah inti yang harus atomik (simpan order & potong stok), lalu menerbitkan event domain melalui **Observer** untuk hal-hal yang bisa berjalan terpisah (analitik, email, loyalty points).
+   - **Masalah yang diselesaikan:** Mengurangi coupling dan mencegah kegagalan layanan analitik menggagalkan transaksi utama.
+
+---
+
+## 6. Cek Pemahaman
 
 1. Apa bahayanya jika sebuah event memiliki listener yang gagal di tengah loop `emit` tanpa `try/catch` per listener?
 2. Mengapa lupa memanggil `unsubscribe()` pada komponen UI atau objek berumur pendek bisa menyebabkan *memory leak*?

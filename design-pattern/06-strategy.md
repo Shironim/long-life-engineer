@@ -122,9 +122,24 @@ Dengan **Strategy Pattern**:
 - Setiap metode pembayaran punya `FeeCalculator` masing-masing yang bisa diuji dengan *edge case* pembulatan mata uangnya sendiri.
 - Ketika regulasi biaya QRIS berubah, developer hanya menyentuh `QrisFeeStrategy` tanpa risiko merusak perhitungan Virtual Account atau Kartu Kredit.
 
+**Case umum lainnya di SWE:**
+- Aturan diskon/promo (*percentage, fixed, tiered*), aturan ongkir, atau *tax engine* per negara.
+- Algoritma kompresi, format ekspor laporan (`CSV/JSON/PDF`), atau strategi autentikasi (`JWT/APIKey/OAuth`).
+
 ---
 
-## 5. Cek Pemahaman
+## 5. Kombinasi dengan Pattern Lain
+
+1. **Strategy + [Factory](01-factory.md) *(Pemilihan & Eksekusi Aturan Bersih)*:**
+   - **Kenapa digabungkan:** Strategy memisahkan berbagai varian algoritma, tetapi pemanggil tetap butuh cara memilih strategi yang tepat dari kode kanal/negara/tipe input. **Factory** memetakan key tersebut (`channel -> Strategy`) di satu tempat.
+   - **Masalah yang diselesaikan:** Menghilangkan duplikasi blok `if/switch` pemilihan algoritma di banyak endpoint, sekaligus menjaga setiap algoritma terisolasi untuk unit test.
+2. **Strategy + [State Machine](08-state.md) *(Perilaku Berbeda di Setiap Status)*:**
+   - **Kenapa digabungkan:** **State Machine** menentukan transisi status apa yang sah (`PENDING -> PAID -> SHIPPED`), sedangkan **Strategy** menentukan aturan perhitungan/aksi yang dijalankan pada fase tertentu (misal strategi perhitungan *refund penalty* berbeda saat status masih `PENDING` vs sudah `SHIPPED`).
+   - **Masalah yang diselesaikan:** Mencegah class State membengkak dengan logika kalkulasi bisnis yang sering berubah.
+
+---
+
+## 6. Cek Pemahaman
 
 1. Kapan kamu **tidak** perlu memakai Strategy Pattern? (Saat hanya ada 1 aturan dan belum ada indikasi variasi).
 2. Bagaimana cara menghindari penyebaran `if/switch` pemilihan Strategy di banyak file? (Pusatkan di satu registry/map atau Factory).

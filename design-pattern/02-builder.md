@@ -170,9 +170,25 @@ Dalam integration test, membuat objek `Order` yang valid sering membutuhkan pulu
 
 Dengan **OrderTestBuilder**, setiap test hanya menimpa field yang relevan dengan skenario yang diuji (misalnya `new OrderBuilder().withStatus('EXPIRED').withTotal(0).build()`), sementara field lain diisi default yang konsisten dan valid di satu tempat.
 
+**Case umum lainnya di SWE:**
+- *Dynamic SQL / Elasticsearch Query Builder* (menambah filter `WHERE` secara kondisional).
+- *HTTP Request / SDK Client Config Builder* (menambahkan header, timeout, retry policy bertahap).
+- *PDF / Email / Notification Payload Builder* dengan banyak blok opsional.
+
 ---
 
-## 5. Cek Pemahaman
+## 5. Kombinasi dengan Pattern Lain
+
+1. **Builder + [Decorator](05-decorator.md) *(Merakit Pipeline Client/Middleware)*:**
+   - **Kenapa digabungkan:** Membungkus objek secara manual (`new Logging(new Retry(new Cache(new Client())))`) sulit dibaca. Builder menyediakan API fluent seperti `new HttpClientBuilder().withCache(60).withRetry(3).withLogging().build()` yang di dalamnya membungkus decorator sesuai urutan yang benar.
+   - **Masalah yang diselesaikan:** Mencegah kesalahan urutan pembungkusan decorator dan menyembunyikan kompleksitas *nested constructor* dari developer lain.
+2. **Builder + [Factory](01-factory.md) *(Preset + Kustomisasi)*:**
+   - **Kenapa digabungkan:** Factory menyediakan titik awal preset yang sudah terkonfigurasi untuk skenario umum (misal `ReportBuilderFactory.monthlySales()`), lalu pemanggil memakai **Builder** untuk menyesuaikan filter tambahan (`.forRegion('ID').limit(50).build()`).
+   - **Masalah yang diselesaikan:** Menghindari duplikasi setup default berulang sambil tetap memberi fleksibilitas penuh pada caller.
+
+---
+
+## 6. Cek Pemahaman
 
 1. Kapan kamu cukup memakai *options object* (`fn({ a, b })`) dibanding membuat class Builder penuh?
 2. Mengapa validasi lintas-field lebih aman ditaruh di method `.build()` daripada di setiap setter?

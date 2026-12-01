@@ -143,9 +143,24 @@ Di hampir semua web framework (Express, Hono, Go `net/http`, FastAPI), setiap HT
 
 Setiap lapisan memiliki kontrak yang sama (`(req, next) => res`), tidak tahu apa yang dilakukan lapisan di dalamnya, dan bisa dipasang atau dilepas per-route tanpa mengubah kode bisnis handler sama sekali.
 
+**Case umum lainnya di SWE:**
+- Menambahkan *Caching*, *Retry + Exponential Backoff*, *Circuit Breaker*, atau *Metrics Timing* pada Repository / External HTTP Client.
+- Membungkus *Stream I/O* (misal `BufferedReader(GzipReader(FileReader))`).
+
 ---
 
-## 5. Cek Pemahaman
+## 5. Kombinasi dengan Pattern Lain
+
+1. **Decorator + [Adapter](04-adapter-facade.md) *(Resilient External Integration)*:**
+   - **Kenapa digabungkan:** **Adapter** menerjemahkan kontrak API luar menjadi interface internal (misal `ShippingQuote`), lalu **Decorator** membungkus Adapter tersebut untuk menambahkan *timeout*, *retry*, dan *caching* tanpa mengotori kode penerjemahan API di dalam Adapter.
+   - **Masalah yang diselesaikan:** Kode translasi SDK tetap bersih (Single Responsibility), dan kebijakan resiliensi (retry/cache) bisa dipakai ulang untuk semua Adapter vendor yang berbeda.
+2. **Decorator + [Dependency Injection](03-singleton-dependency-injection.md) / [Builder](02-builder.md) *(Perakitan Lapisan Terpusat)*:**
+   - **Kenapa digabungkan:** Di Composition Root (atau via `ClientBuilder`), objek dasar dibungkus berlapis dengan Decorator sebelum disuntikkan ke service.
+   - **Masalah yang diselesaikan:** Service pemanggil tetap hanya melihat interface `ProductRepo` dan tidak pernah tahu atau peduli apakah caching/logging sedang aktif di lingkungan tersebut.
+
+---
+
+## 6. Cek Pemahaman
 
 1. Mengapa Decorator wajib mengimplementasikan interface/kontrak yang sama dengan objek yang dibungkusnya?
 2. Mengapa urutan pembungkusan `Cached(Retrying(Client))` berbeda perilakunya dengan `Retrying(Cached(Client))`?

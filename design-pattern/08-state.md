@@ -127,9 +127,23 @@ Tanpa **State Machine** yang ketat di domain + *conditional update* di database:
 - Webhook `payment.expired` yang datang terlambat (setelah user berhasil membayar) bisa menimpa status `PAID` menjadi `EXPIRED`!
 - Dengan State Machine, transisi `PAID + EXPIRE` **ditolak secara eksplisit**, dicatat sebagai anomali di log, dan status `PAID` tetap aman.
 
+**Case umum lainnya di SWE:**
+- Siklus hidup *Order / Invoice*, *Background Job / Retry*, *KYC / Document Approval Workflow*, dan *UI Multi-Step Form / Checkout Wizard*.
+
 ---
 
-## 5. Cek Pemahaman
+## 5. Kombinasi dengan Pattern Lain
+
+1. **State Machine + [Observer](07-observer-pubsub.md) *(Reaksi Otomatis Saat Status Berubah)*:**
+   - **Kenapa digabungkan:** Setelah State Machine memvalidasi dan menyimpan transisi (misal `SHIPPED`), ia mengeluarkan event `order.shipped` ke **Observer / Event Bus** agar modul email, tracking kurir, dan analitik bereaksi secara terpisah.
+   - **Masalah yang diselesaikan:** Kode transisi status tetap murni dan deterministik, sementara efek samping tidak mengotori tabel transisi.
+2. **State Machine + [Strategy](06-strategy.md) *(Aturan Aksi Dinamis per Status)*:**
+   - **Kenapa digabungkan:** Pada status tertentu, aksi yang sama (misal `cancel()`) punya aturan berbeda (gratis jika `DRAFT`, potong biaya admin jika `PAID`, dilarang jika `SHIPPED`). Tiap aturan pembatalan bisa dimodelkan sebagai **Strategy**.
+   - **Masalah yang diselesaikan:** Menghindari `switch (order.status)` berulang-ulang di berbagai method layanan domain.
+
+---
+
+## 6. Cek Pemahaman
 
 1. Mengapa menyimpan aturan transisi dalam satu *Transition Table* lebih aman daripada menyebar `if (status === ...)` di banyak controller?
 2. Bagaimana cara mencegah dua request bersamaan (misal `CANCEL` dan `PAY`) sama-sama menganggap status masih `PENDING` dan menimpa satu sama lain?

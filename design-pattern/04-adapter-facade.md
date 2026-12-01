@@ -113,9 +113,24 @@ Sebuah startup awalnya hanya memakai `GatewayA`. Karena biaya transaksi atau keb
 - Jika di awal tim langsung memanggil `gatewayASdk.charge(...)` dan membaca `gatewayASdk.status_code` di puluhan tempat, migrasi akan menyakitkan dan berisiko tinggi.
 - Dengan **Adapter**, seluruh modul checkout hanya mengenal interface internal `PaymentProvider.charge(amountIDR, orderId)` dan enum status internal (`PAID | PENDING | FAILED`). Menambah `GatewayB` cukup membuat `GatewayBAdapter` baru tanpa menyentuh logika checkout.
 
+**Case umum lainnya di SWE:**
+- **Adapter:** Menyatukan berbagai *storage provider* (S3, GCS, MinIO), *email provider* (SES, Resend, Postmark), atau *legacy SOAP/XML API* ke format JSON modern.
+- **Facade:** `CheckoutFacade` (validasi stok + hitung ongkir + buat invoice + catat order), `AuthFacade` (verify password + buat JWT + catat login session).
+
 ---
 
-## 5. Cek Pemahaman
+## 5. Kombinasi dengan Pattern Lain
+
+1. **Adapter + [Factory](01-factory.md) + [Strategy](06-strategy.md) *(Multi-Provider Routing Engine)*:**
+   - **Kenapa digabungkan:** Di aplikasi pengiriman/pembayaran nyata, kamu punya banyak vendor (**Adapter** menyeragamkan API mereka), butuh memilih vendor berdasarkan aturan bisnis seperti ongkir termurah atau wilayah (**Strategy**), dan butuh membuat instance vendornya berdasarkan config (**Factory**).
+   - **Masalah yang diselesaikan:** Memisahkan 3 tanggung jawab yang sering tercampur: *cara memilih vendor*, *cara menginstansiasi kredensial vendor*, dan *cara menerjemahkan format API vendor*.
+2. **Facade + [Observer](07-observer-pubsub.md) *(Orkestrasi Sinkron + Efek Samping Asinkron)*:**
+   - **Kenapa digabungkan:** `OrderPlacementFacade` mengoordinasikan langkah kritis yang harus sukses dalam transaksi (validasi stok, hitung total, simpan order), lalu mem-publish event ke **Observer/EventBus** untuk efek samping non-kritis (email, poin, analitik).
+   - **Masalah yang diselesaikan:** Facade tetap ringkas sebagai koordinator alur utama tanpa membengkak menampung puluhan integrasi hilir.
+
+---
+
+## 6. Cek Pemahaman
 
 1. Apa perbedaan utama antara *Adapter* dan *Facade*?
 2. Mengapa menerjemahkan error & tipe data SDK luar di dalam Adapter melindungi domain dari *vendor lock-in*?

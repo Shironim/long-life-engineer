@@ -114,9 +114,25 @@ Saat Kubernetes me-restart container (rolling deploy), aplikasi menerima sinyal 
 
 Jika koneksi DB dibuat tersebar sebagai global singleton yang diinisialisasi diam-diam saat module pertama kali di-`import` (*lazy global*), urutan penutupannya sulit dikontrol dan sering memicu kebocoran koneksi. Dengan **Composition Root + DI**, `main()` memegang referensi eksplisit seluruh resource yang dibuat saat startup dan dapat menutupnya secara terbalik dan terukur saat `SIGTERM` tiba.
 
+**Case umum lainnya di SWE:**
+- Berbagi 1 *Database Connection Pool*, *Redis Client*, atau *Logger* ke seluruh service.
+- Menyuntikkan *Clock / TimeProvider* (`now()`) agar fitur berbasis tanggal/expired dapat diuji secara deterministik di unit test.
+- Menyuntikkan *In-Memory Fake* sebagai pengganti API eksternal (SMTP/Payment) saat menjalankan test suite lokal.
+
 ---
 
-## 5. Cek Pemahaman
+## 5. Kombinasi dengan Pattern Lain
+
+1. **Dependency Injection + [Adapter](04-adapter-facade.md) *(Isolasi Domain & Testability)*:**
+   - **Kenapa digabungkan:** Domain service tidak boleh bergantung langsung pada SDK pihak ketiga. Service mendefinisikan interface domain (`PaymentGateway`), **Adapter** membungkus SDK luar agar cocok dengan interface tersebut, dan **DI** menyuntikkan Adapter di produksi atau *FakePaymentGateway* saat unit test.
+   - **Masalah yang diselesaikan:** Unit test berjalan milidetik tanpa jaringan/biaya API, dan migrasi vendor tidak merusak logika bisnis.
+2. **Dependency Injection + [Decorator](05-decorator.md) *(Cross-Cutting Concerns di Composition Root)*:**
+   - **Kenapa digabungkan:** Di `main()`, Composition Root membungkus repository/client inti dengan Decorator (misal `CachedUserRepo(LoggedUserRepo(PostgresUserRepo))`) sebelum menyuntikkannya ke service.
+   - **Masalah yang diselesaikan:** Service bisnis tetap bersih dari kode logging/caching, dan fitur tambahan bisa diaktifkan/dimatikan lewat konfigurasi startup.
+
+---
+
+## 6. Cek Pemahaman
 
 1. Mengapa membagi satu `DatabasePool` ke seluruh aplikasi tetap bagus, tetapi mengaksesnya via variabel global dianggap anti-pattern?
 2. Apa yang dimaksud dengan *Composition Root* dalam arsitektur backend?

@@ -140,9 +140,29 @@ Di aplikasi SaaS B2B, setiap tenant bisa memilih kanal notifikasi insiden yang b
 
 Saat alert terjadi, worker cukup memanggil `NotificationFactory.create(tenant.channelConfig)`. Worker utama tidak pernah peduli cara otentikasi Slack OAuth maupun SMTP pooling—semua kompleksitas inisialisasi dan validasi kredensial terenkapsulasi di dalam Factory, dan penambahan kanal baru (misal `discord`) tidak menyentuh logika pengiriman worker sama sekali.
 
+**Case umum lainnya di SWE:**
+- Memilih driver penyimpanan (`LocalStorage` di dev vs `S3Storage` di produksi).
+- Membuat parser file impor berdasarkan ekstensi (`.csv`, `.xlsx`, `.json`).
+- Memilih *database dialect* atau *queue client* berdasarkan environment config.
+
 ---
 
-## 5. Cek Pemahaman
+## 5. Kombinasi dengan Pattern Lain
+
+Factory hampir jarang berdiri sendirian di sistem produksi; ia biasanya menjadi "pintu masuk" bagi pattern lain:
+
+1. **Factory + [Strategy](06-strategy.md) *(Memilih Aturan Bisnis Saat Runtime)*:**
+   - **Kenapa digabungkan:** Strategy memisahkan tiap algoritma (misal aturan ongkir atau diskon), tetapi *tetap harus ada yang memutuskan strategi mana yang dipakai* berdasarkan input/config. Factory memegang keputusan itu di satu tempat.
+   - **Masalah yang diselesaikan:** Mencegah blok `if/switch (channel)` tersebar di puluhan controller/service. Pemanggil cukup meminta ke `DiscountFactory.get(channel)` lalu mengeksekusi strateginya.
+2. **Factory + [Adapter](04-adapter-facade.md) *(Multi-Vendor Integration)*:**
+   - **Kenapa digabungkan:** Ketika aplikasi mendukung beberapa penyedia eksternal (Stripe, Midtrans, Xendit), masing-masing dibungkus dengan **Adapter** agar kontraknya seragam (`PaymentProvider`), lalu **Factory** memilih Adapter mana yang diinstansiasi sesuai metode pembayaran atau negara user.
+   - **Masalah yang diselesaikan:** Modul checkout terbebas dari ketergantungan vendor (*vendor lock-in*) sekaligus terbebas dari logika pemilihan kredensial tiap vendor.
+3. **Factory + [Dependency Injection](03-singleton-dependency-injection.md) *(Per-Request / Dynamic Dependency)*:**
+   - **Kenapa digabungkan:** DI container menyuntikkan resource jangka panjang (seperti DB pool) ke dalam Factory, lalu service menerima Factory tersebut untuk membuat objek baru yang butuh parameter dinamis per-request (misal `TenantClientFactory.forTenant(tenantId)`).
+
+---
+
+## 6. Cek Pemahaman
 
 1. Masalah apa yang diselesaikan Factory dibanding langsung memanggil `new S3Storage()` di mana-mana?
 2. Kapan *Registry-Based Factory* (`Map<string, Constructor>`) lebih bersih daripada blok `switch/case`?
