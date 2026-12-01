@@ -16,3 +16,8 @@ Algoritma adalah langkah-langkah logis untuk menyelesaikan masalah komputasi sec
 | 08 | [Greedy](08-greedy.md) | Keputusan lokal optimal di setiap langkah | *Interval Scheduling* (Booking Ruang/Slot) & *Coin Change* |
 | 09 | [Backtracking](09-backtracking.md) | Eksplorasi pilihan + *pruning* + *undo* | *Constraint Solver* (Jadwal Shift / Kombinasi Promo) |
 | 10 | [Dynamic Programming](10-dynamic-programming.md) | *Overlapping subproblems*, *memoization* vs *tabulation* | *Optimal Bundle Pricing* & *Edit Distance (Typo Suggestion)* |
+| 11 | [Prefix Sum & Difference Array](11-prefix-sum.md) | Pra-komputasi kumulatif, query rentang `O(1)` | *Weighted Load Balancing* & *Analytics Range Query* |
+| 12 | [Topological Sort](12-topological-sort.md) | Urutan dependensi DAG (*Kahn's Algorithm*), *wave scheduling* | *Terraform Resource Graph* & *Workflow DAG Engine* |
+| 13 | [Shortest Path (Dijkstra)](13-shortest-path-dijkstra.md) | Jalur bobot minimum non-negatif dengan *Min-Heap* | *Network Latency Routing* & *Rute Hub Logistik* |
+| 14 | [Union-Find (DSU)](14-union-find.md) | Penggabungan grup dinamis `O(α(n))`, *path compression* | *Fraud Ring Detection* & *Customer Identity Merging* |
+| 15 | [Trie (Prefix Tree)](15-trie-prefix-search.md) | Pencarian awalan `O(L)`, *Radix Tree* | *Search Autocomplete* & *HTTP URL Router* |
