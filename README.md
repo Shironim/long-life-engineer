@@ -5,7 +5,7 @@ Catatan belajar terstruktur untuk memperkuat fondasi Software Engineering dari t
 ## Struktur Materi
 
 1. **[Data Structure](data-structure/README.md)** — Array, String, Hash Map, Hash Set, Linked List, Stack, Queue & Deque, Tree & BST, Heap, Graph.
-2. **[Algorithm](algorithm/README.md)** — Big-O, Linear & Binary Search, Two Pointers, Sliding Window, Recursion, Sorting, BFS & DFS, Greedy, Backtracking, Dynamic Programming, Prefix Sum, Topological Sort, Dijkstra, Union-Find, Trie.
+2. **[Algorithm](algorithm/README.md)** — Big-O, Search, Two Pointers, Sliding Window, Recursion, Sorting, BFS & DFS, Greedy, Backtracking, DP, Prefix Sum, Topological Sort, Dijkstra, Union-Find, Trie, Consistent Hashing, Bloom Filter, Rolling Hash/KMP, A\*, Bitmask, Sampling, Quickselect.
 3. **[Design Pattern](design-pattern/README.md)** — Prinsip OOP & SOLID, Factory, Builder, Singleton vs DI, Adapter & Facade, Decorator, Strategy, Observer/Pub-Sub, State Machine.
 4. **[System Design](system-design/README.md)** — Client-Server & HTTP, SQL & Indexing, Transaksi & Locking, Caching, Load Balancing & Scaling, Async Queue & Worker, Rate Limiting, Object Storage & CDN, Observability & Failure Handling.
 
