@@ -1,0 +1,13 @@
+# Study Case (Bedah Arsitektur Skala Industri)
+
+Di dunia nyata, masalah teknik jarang hanya memakai satu struktur data atau satu pattern saja. Bagian ini membedah sistem skala besar yang sudah teruji di industri untuk melihat **bagaimana 5 pilar fundamental** ([Data Structure](../data-structure/README.md), [Algorithm](../algorithm/README.md), [Math](../math/README.md), [Design Pattern](../design-pattern/README.md), dan [System Design](../system-design/README.md)) **bekerja bersama** memecahkan persoalan skala ekstrem.
+
+## Daftar Studi Kasus
+
+| Urutan | Sistem | Fokus Persoalan Skala Besar | Pilar Kunci yang Disorot |
+| :--- | :--- | :--- | :--- |
+| 01 | [WhatsApp](01-whatsapp-realtime-messaging.md) | Jutaan koneksi real-time, pesan offline, E2EE, presence | WebSocket, Queue ACK, Consistent Hashing, Curve25519, State Machine |
+| 02 | [Discord](02-discord-massive-chat-guilds.md) | Triliunan pesan permanen, guild 100k+ user, RBAC cepat | Snowflake ID (Bitwise), ScyllaDB Time Bucket, Bitmask RBAC, Pub/Sub |
+| 03 | [Gmail](03-gmail-search-inbox-sync.md) | Pencarian instan di jutaan email, threading, Undo Send, spam | Inverted Index, Two Pointers, Bayes Log-Prob, Delayed Queue, Pipeline |
+| 04 | [Uber / Gojek](04-uber-gojek-geospatial-dispatch.md) | 250k GPS ping/detik, driver terdekat, anti double-book | H3 Hex Grid, Haversine, A\*, Atomic Lock, State Machine, Surge Clamp |
+| 05 | [Stripe / Payment Ledger](05-stripe-payment-gateway-ledger.md) | Anti double-charge, pembukuan akurat, webhook reliabel | Integer Minor Units, Double-Entry ACID, Outbox, Idempotency, Adapter |
