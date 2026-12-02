@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowRight, Boxes, Building2, Calculator, Cpu, Layers, Network } from 'lucide-vue-next'
+import { ArrowRight, Boxes, BrainCircuit, Building2, Calculator, Cpu, Layers, Network } from 'lucide-vue-next'
 import { documentByPath, documentById, documentUrl, documents } from '../lib/content'
 import { useReaderState } from '../lib/reader-state'
 
@@ -10,6 +10,7 @@ const total = computed(() => documents.length)
 const done = computed(() => documents.filter(doc => completed.value.has(doc.id)).length)
 const resume = computed(() => lastRead.value ? documentById.get(lastRead.value) : null)
 const paths = [
+  { title: 'Computational Thinking', description: 'Decomposition, pattern recognition, abstraction, algorithmic thinking, evaluasi, dan studi kasus lintas bidang.', icon: BrainCircuit, page: documentByPath.get('computational-thinking/README.md'), tone: 'cyan' },
   { title: 'Data Structure', description: 'Array, hash map, stack, queue, tree, heap, dan graph beserta studi kasus nyatanya.', icon: Boxes, page: documentByPath.get('data-structure/README.md'), tone: 'blue' },
   { title: 'Algorithm', description: 'Big-O, search, two pointers, sliding window, graph, DP, hingga algoritma industri.', icon: Cpu, page: documentByPath.get('algorithm/README.md'), tone: 'violet' },
   { title: 'Math for SWE', description: 'Modulo, logaritma, kombinatorik, statistik, vektor, geometri, dan floating-point.', icon: Calculator, page: documentByPath.get('math/README.md'), tone: 'rose' },
@@ -23,11 +24,11 @@ const paths = [
   <main class="home-page">
     <div class="hero-mark">RUANG BELAJAR</div>
     <h1>Belajar pelan-pelan,<br /><span>kuatkan fundamental SWE.</span></h1>
-    <p class="hero-copy">Teori, mekanisme di balik layar, contoh pseudocode hingga kode nyata, dan studi kasus produksi untuk 4 pilar fundamental Software Engineering.</p>
+    <p class="hero-copy">Teori, cara berpikir komputasional, mekanisme di balik layar, contoh pseudocode hingga kode nyata, dan studi kasus produksi.</p>
 
     <div class="hero-actions">
       <RouterLink v-if="paths[0].page" :to="documentUrl(paths[0].page)" class="primary-button">
-        Mulai dari Data Structure <ArrowRight :size="18" aria-hidden="true" />
+        Mulai dari Computational Thinking <ArrowRight :size="18" aria-hidden="true" />
       </RouterLink>
       <RouterLink v-if="resume" :to="documentUrl(resume)" class="secondary-button">
         Lanjutkan bacaan
@@ -37,7 +38,7 @@ const paths = [
     <div class="home-stats" aria-label="Progres belajar">
       <div><strong>{{ total }}</strong><span>materi tersedia</span></div>
       <div><strong>{{ done }}</strong><span>selesai dibaca</span></div>
-      <div><strong>6</strong><span>jalur & studi kasus</span></div>
+      <div><strong>{{ paths.length }}</strong><span>jalur & studi kasus</span></div>
     </div>
 
     <section class="home-section" aria-labelledby="choose-title">
