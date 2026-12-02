@@ -14,9 +14,11 @@ Catatan belajar terstruktur untuk memperkuat fondasi Software Engineering dari t
 
 ## Cara Membaca di Browser (Viewer Web)
 
-Viewer Vue di folder `src/` merender seluruh materi Markdown di atas (termasuk diagram Mermaid dan *syntax highlighting*).
+Viewer Vue + Vite di folder `src/` merender seluruh materi Markdown di atas (termasuk diagram Mermaid, rumus KaTeX, dan *syntax highlighting*). Membutuhkan Node.js `22.16.0` (lihat `.node-version`).
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
+
+Untuk memeriksa hasil build produksi atau deploy ke Cloudflare Pages, lihat [DEPLOY.md](DEPLOY.md).
