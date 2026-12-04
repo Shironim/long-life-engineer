@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowRight, Boxes, BrainCircuit, Building2, Calculator, Cpu, Layers, Network } from 'lucide-vue-next'
+import { ArrowRight, Boxes, BrainCircuit, BriefcaseBusiness, Building2, Calculator, Cpu, Layers, Network } from 'lucide-vue-next'
 import { documentByPath, documentById, documentUrl, documents } from '../lib/content'
 import { useReaderState } from '../lib/reader-state'
 
@@ -17,6 +17,7 @@ const paths = [
   { title: 'Design Pattern', description: 'SOLID, factory, builder, DI, adapter, decorator, strategy, observer, dan state machine.', icon: Layers, page: documentByPath.get('design-pattern/README.md'), tone: 'amber' },
   { title: 'System Design', description: 'Alur HTTP, indexing SQL, ACID, caching, load balancing, queue, dan observability.', icon: Network, page: documentByPath.get('system-design/README.md'), tone: 'teal' },
   { title: 'Study Case', description: 'Bedah arsitektur WhatsApp, Discord, Gmail, Uber/Gojek, dan Stripe di skala industri.', icon: Building2, page: documentByPath.get('study-case/README.md'), tone: 'emerald' },
+  { title: 'Interview SWE', description: 'Strategi coding interview, work trial, system design playbook, code review, dan STAR behavioral.', icon: BriefcaseBusiness, page: documentByPath.get('interview-swe/README.md'), tone: 'indigo' },
 ]
 </script>
 

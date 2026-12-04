@@ -1,4 +1,4 @@
-export type Section = 'Mulai' | 'Computational Thinking' | 'Data Structure' | 'Algorithm' | 'Math' | 'Design Pattern' | 'System Design' | 'Study Case'
+export type Section = 'Mulai' | 'Computational Thinking' | 'Data Structure' | 'Algorithm' | 'Math' | 'Design Pattern' | 'System Design' | 'Study Case' | 'Interview SWE'
 
 export interface DocumentPage {
   id: string
@@ -19,6 +19,7 @@ const sourceFiles = {
   ...import.meta.glob('../../design-pattern/**/*.md', { query: '?raw', import: 'default', eager: true }),
   ...import.meta.glob('../../system-design/**/*.md', { query: '?raw', import: 'default', eager: true }),
   ...import.meta.glob('../../study-case/**/*.md', { query: '?raw', import: 'default', eager: true }),
+  ...import.meta.glob('../../interview-swe/**/*.md', { query: '?raw', import: 'default', eager: true }),
 } as Record<string, string>
 
 function sectionFor(path: string): Section {
@@ -29,6 +30,7 @@ function sectionFor(path: string): Section {
   if (path.startsWith('math/')) return 'Math'
   if (path.startsWith('design-pattern/')) return 'Design Pattern'
   if (path.startsWith('system-design/')) return 'System Design'
+  if (path.startsWith('interview-swe/')) return 'Interview SWE'
   return 'Study Case'
 }
 
@@ -53,7 +55,7 @@ function idFrom(path: string): string {
   return path.toLowerCase().replace(/\.md$/, '').replace(/[^a-z0-9]+/g, '-')
 }
 
-const sectionOrder: Section[] = ['Mulai', 'Computational Thinking', 'Data Structure', 'Algorithm', 'Math', 'Design Pattern', 'System Design', 'Study Case']
+const sectionOrder: Section[] = ['Mulai', 'Computational Thinking', 'Data Structure', 'Algorithm', 'Math', 'Design Pattern', 'System Design', 'Study Case', 'Interview SWE']
 
 export const documents: DocumentPage[] = Object.entries(sourceFiles)
   .map(([key, markdown]) => {
@@ -92,7 +94,7 @@ export function resolveDocumentLink(current: DocumentPage, href: string): { doc:
     if (href.startsWith('file://')) {
       const url = new URL(href)
       const absolute = decodeURIComponent(url.pathname)
-      const marker = ['computational-thinking/', 'data-structure/', 'algorithm/', 'math/', 'design-pattern/', 'system-design/', 'study-case/'].find(part => absolute.includes(part))
+      const marker = ['computational-thinking/', 'data-structure/', 'algorithm/', 'math/', 'design-pattern/', 'system-design/', 'study-case/', 'interview-swe/'].find(part => absolute.includes(part))
       if (!marker) return null
       path = absolute.slice(absolute.indexOf(marker))
       heading = url.hash ? decodeURIComponent(url.hash.slice(1)) : undefined
