@@ -1,8 +1,19 @@
-# System Design (Arsitektur Sistem Fundamental)
+# Belajar System Design
 
-System Design membahas **bagaimana komponen perangkat lunak bekerja sama di atas jaringan, disk, dan banyak mesin** agar tetap cepat, konsisten, dan tahan terhadap kegagalan saat trafik serta ukuran data membesar.
+Pelajari cara kerja sistem dari satu request sampai desain yang dapat ditinjau lintas tim. Targetnya adalah menguasai teori yang dipakai dalam keputusan setingkat Staff Engineer, seperti merumuskan invariant, menilai kapasitas, menjelaskan jaminan konsistensi, dan merancang pemulihan. Gunakan latihan dan capstone untuk menguji penalaran pada skenario dengan asumsi yang berubah.
 
-> **Fokus fundamental:** Kamu tidak perlu langsung merancang sistem skala Google. Mulailah dengan memahami perjalanan satu HTTP request, cara database menyimpan dan mengindeks data, bagaimana transaksi mencegah data korup, serta kapan cache, queue, dan load balancer benar-benar dibutuhkan.
+Materi dari PDF *Belajar System Design* dikembangkan menjadi pelajaran di bawah. Mulai dari jaringan dan jalur data, lalu pelajari kegagalan parsial dan keputusan lintas komponen. Pada tiap tahap, gambar alur terlebih dahulu, kerjakan contoh secara mandiri, lalu cocokkan pembahasan.
+
+## Jalur belajar
+
+| Tahap | Pelajaran | Hasil yang perlu bisa kamu jelaskan |
+| --- | --- | --- |
+| Fondasi | [HTTP dan DNS](01-client-server-http.md), [TCP, UDP, QUIC, dan TLS](15-tcp-udp-quic-dan-tls.md), [API](10-api-design-rest.md), [Keamanan](12-application-security-auth.md) | Lacak satu request, uraikan biaya jaringan, dan tentukan kontrak serta trust boundary |
+| Data | [SQL dan indeks](02-database-sql-indexing.md), [Transaksi](03-transactions-acid-locks.md), [NoSQL](11-nosql-database-selection.md) | Modelkan pola akses, constraint dan anomali konkurensi, lalu jelaskan biaya query |
+| Kapasitas | [Estimasi dan saturasi](16-kapasitas-latensi-dan-saturasi.md), [Caching](04-caching.md), [Scaling](05-load-balancing-scaling.md), [Rate limiting](07-rate-limiting.md), [Storage dan CDN](08-storage-cdn.md) | Ubah kebutuhan menjadi model beban dan verifikasi batas sistem dengan latihan terukur |
+| Sistem terdistribusi | [Konsistensi, CAP, dan konsensus](17-konsistensi-cap-dan-konsensus.md), [Replikasi dan failover](18-replikasi-dan-failover.md), [Sharding](19-partitioning-sharding-dan-hotspot.md), [Antrean](06-async-queue-worker.md), [Idempotensi dan event delivery](20-idempotensi-dan-event-delivery.md) | Jelaskan riwayat sukses dan gagal, batas jaminan, dan cara mempertahankan invariant |
+| Operasi | [Observability](09-observability-failure.md), [Release safety](13-release-safety-migrations.md), [Reliabilitas dan keputusan arsitektur](23-reliabilitas-dan-keputusan-arsitektur.md) | Tulis target layanan, bukti penerimaan perubahan, rencana rollout, dan jalur pemulihan |
+| Sintesis | [Kerangka desain](14-system-design-framework.md), [Latihan interview](21-system-design-interview.md), [Publikasi engineering](22-membaca-publikasi-engineering.md), [Capstone URL shortener](24-capstone-url-shortener.md) | Pertahankan keputusan dengan asumsi, bukti, dan alternatif yang dapat diuji |
 
 ## Peta Topik
 

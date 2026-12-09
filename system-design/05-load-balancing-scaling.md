@@ -96,6 +96,20 @@ flowchart LR
 
 ---
 
+## Pendalaman — Kapasitas dan fondasi operasional
+
+**Scale up** menambah sumber daya pada satu mesin. Pendekatan ini sederhana saat CPU, RAM, atau I/O mesin memang terbukti menjadi batas. **Scale out** menambah instance untuk membagi kerja. Jika semua instance tetap berebut koneksi atau lock di database yang sama, kapasitas seluruh sistem belum tentu ikut naik.
+
+Load balancer L4 meneruskan koneksi berdasarkan informasi transport. Load balancer L7 memahami HTTP dan bisa merutekan berdasarkan host atau path. Round robin membagi giliran, least connections memperhitungkan koneksi aktif, dan hashing memungkinkan afinitas. Health check mengeluarkan instance yang gagal dari rotasi. Siapkan juga kapasitas saat satu instance dikeluarkan atau sedang deploy.
+
+Aplikasi stateless membuat request pengguna bisa dilayani instance mana pun. Untuk sesi, gunakan penyimpanan bersama seperti database atau token yang dapat diverifikasi seluruh instance, dengan aturan expiry dan pencabutan yang sesuai. Gunakan object storage untuk file yang harus bertahan di luar disk sementara instance. Sticky session menghadirkan pilihan lain dengan konsekuensi distribusi beban dan kehilangan sesi saat instance mati.
+
+| Siapkan sejak awal | Siapkan ketika kebutuhannya terbukti |
+| --- | --- |
+| Constraint untuk aturan bisnis, indeks untuk query yang diketahui, pemeriksaan N+1 query, batas ukuran request, timeout, dan batas pool koneksi. | Cache bersama saat pembacaan berulang membebani sumber data atau target latensi gagal tercapai. |
+| Metrik latensi p95/p99, error rate, throughput, saturasi, serta backup yang diuji pemulihannya. | Load balancer dan beberapa instance ketika kebutuhan availability, deploy, atau kapasitas memerlukannya. |
+| Jalur deploy dan rollback yang jelas. Hitung total maksimum koneksi dari semua instance dan worker terhadap anggaran database. | Replica atau shard ketika pengukuran menunjukkan batas baca, kapasitas data, laju tulis, atau pemulihan. |
+
 ## 5. Cek Pemahaman
 
 1. Mengapa menyimpan file upload user di folder lokal `./uploads` pada App Server akan bermasalah ketika aplikasi di-*scale out* menjadi 3 instance?

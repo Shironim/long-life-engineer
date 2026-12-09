@@ -92,6 +92,16 @@ Di aplikasi e-commerce dengan 5 juta baris tabel `orders`, endpoint `GET /me/ord
 
 ---
 
+## Pendalaman — Dari pola akses ke indeks dan model data
+
+Mulai dari pola akses. URL shortener paling sering mencari satu baris berdasarkan `short_code`. Primary key pada kolom tersebut menegakkan keunikan dan menyediakan jalur pencarian terindeks pada PostgreSQL. Jika pengguna juga melihat daftar tautannya berdasarkan waktu, pertimbangkan indeks gabungan `(owner_id, created_at, short_code)` untuk filter, urutan, dan pemecah seri pada cursor pagination.
+
+Tanpa indeks yang sesuai, database mungkin perlu memindai tabel. B-tree menavigasi halaman indeks untuk menemukan rentang atau kunci. Biayanya bergantung pada jumlah halaman yang dibaca, cache database, jumlah baris cocok, dan kebutuhan mengambil baris dari tabel. Untuk query yang membaca sebagian besar tabel, scan bisa lebih hemat. Setiap indeks tambahan memakai ruang dan menambah pekerjaan saat data berubah. Periksa query plan, jumlah baris, serta latensi dengan volume dan distribusi data yang representatif.
+
+**SQL dan NoSQL.** Database relasional memudahkan pemodelan relasi, constraint, join, dan transaksi lintas baris. Key-value store cocok dievaluasi jika pola akses utama berupa lookup satu kunci. Document store masuk akal bila satu agregat sering dibaca utuh, sedangkan wide-column store menuntut pemilihan partition key dan rancangan tabel sesuai query. Kemampuan transaksi dan model konsistensi bergantung pada produk, operasi, dan konfigurasinya.
+
+**ACID** membantu menjaga transaksi. Atomicity memastikan perubahan dalam transaksi berlaku bersama atau batal bersama. Consistency bergantung pada constraint dan aturan bisnis yang diterapkan. Isolation mengatur bagaimana transaksi bersamaan saling melihat atau mengganggu. Durability mengikuti konfigurasi penyimpanan dan batas kegagalan yang dijanjikan. Untuk kursi terakhir, gunakan constraint unik atau perubahan status atomik yang hanya berhasil jika kursi masih tersedia. Jika klien mengulang pembayaran setelah timeout, kunci idempotensi menangani identitas percobaan ulang. Kedua mekanisme menyelesaikan masalah yang berbeda.
+
 ## 5. Cek Pemahaman
 
 1. Mengapa memberi index pada **semua** kolom di sebuah tabel justru merugikan performa tulis (`INSERT/UPDATE`) dan penyimpanan?

@@ -110,6 +110,19 @@ Pada layanan URL Shortener (seperti TinyURL/Bitly), setiap kali link pendek dibu
 
 ---
 
+## Pendalaman — Freshness pada URL shortener
+
+Cache menyimpan salinan hasil lookup agar pembacaan berikutnya mengurangi kerja sumber data. Cache in-process menghindari hop jaringan tetapi setiap instance punya isi sendiri. Cache bersama seperti Redis memudahkan pemakaian lintas instance dengan biaya jaringan, RAM, dan satu dependensi tambahan.
+
+**Alur cache-aside.** Aplikasi mencari `url:m7Q2`. Saat hit, gunakan nilai cache selama sesuai aturan freshness. Saat miss, baca database, simpan hasil dengan TTL, lalu balas. TTL menentukan kapan entri kedaluwarsa. Eviction mengosongkan ruang saat kapasitas penuh, misalnya dengan pendekatan LRU. Invalidation menghapus atau mengganti entri ketika sumber berubah.
+
+- **Versi A, tujuan tetap.** Banyak orang membuka kode yang sama. Cache dapat menyerap lookup berulang. Ukur hit ratio dan latensi hit maupun miss.
+- **Versi B, tautan bisa dinonaktifkan.** Entri lamanya masih bisa mengarahkan pengguna. Commit status di database, lalu invalidasi cache. Perhitungkan race ketika pembaca mengambil nilai lama dan menulisnya kembali setelah invalidasi. Jika penonaktifan harus efektif segera, validasi status dari sumber otoritatif atau pakai protokol konsistensi yang memenuhi batas tersebut.
+- **Banyak entri kedaluwarsa bersamaan.** Sebarkan waktu kedaluwarsa dengan TTL jitter. Jika banyak request meminta kunci yang sama ketika miss, request coalescing memungkinkan mereka berbagi satu lookup.
+- **Cache tidak dapat diakses.** Lindungi database dengan timeout pendek, batas concurrency, dan load shedding. Uji cold start dan pengisian kembali cache secara bertahap. Ukur berapa banyak trafik yang dapat diterima selama gangguan.
+
+CDN menyimpan respons yang memenuhi kebijakan caching di edge. Ini lazim untuk gambar, JavaScript, CSS, dan video. Redirect publik juga bisa di-cache jika kebijakan HTTP dan target freshness mengizinkan. Bila tujuan dapat berubah, atur `Cache-Control` secara eksplisit agar browser atau edge tidak menyajikan tujuan lama melebihi batas bisnis.
+
 ## 5. Cek Pemahaman
 
 1. Mengapa setiap item yang disimpan di Redis Cache sebaiknya selalu diberi **TTL**, bahkan jika kita juga menghapusnya secara manual saat update?

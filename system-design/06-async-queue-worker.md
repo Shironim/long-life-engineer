@@ -87,6 +87,17 @@ Saat platform pembayaran mengirim webhook status transaksi ke server merchant:
 
 ---
 
+## Pendalaman — Menghitung backlog dan memisahkan kontrak HTTP dari pengiriman event
+
+Pisahkan pekerjaan berdasarkan apa yang harus selesai sebelum respons. Pembuatan link perlu menyimpan mapping secara durable sebelum membalas `201 Created`. Pengiriman invoice atau pengolahan analitik bisa berjalan di worker setelah data utama tercatat. Gunakan `202 Accepted` dan status pekerjaan bila operasi yang diminta sendiri masih terjadwal. Trafik redirect bisa memakai jalur analitik asinkron dengan kontrak yang jelas bila ada event yang boleh hilang.
+
+1. Simpan data bisnis dan record **outbox** dalam transaksi yang sama jika event wajib dikirim setelah commit. Proses relay menerbitkan event dari outbox.
+2. Worker memproses event dengan ID stabil. Anggap event dapat diterima ulang, misalnya saat worker berhasil menulis tetapi mati sebelum ACK.
+3. Pakai operasi idempoten atau deduplikasi durable. Untuk efek eksternal seperti pembayaran, teruskan kunci idempotensi bila penyedia mendukungnya.
+4. Batasi retry dan concurrency. Pantau umur pesan tertua, laju masuk dan keluar, serta pesan gagal permanen.
+
+Jika masuk 160 job/detik dan worker menyelesaikan total 100 job/detik, backlog tumbuh 60 job/detik. Lonjakan selama lima menit menambah 18.000 job. Saat beban turun ke 80 job/detik, kapasitas sisa 20 job/detik menghabiskan backlog dalam 15 menit, dengan asumsi laju stabil dan biaya job seragam. Antrean membantu menahan lonjakan sementara. Beban di atas kapasitas terus-menerus perlu kenaikan kapasitas, pembatasan masukan, atau penurunan biaya per job.
+
 ## 5. Cek Pemahaman
 
 1. Mengapa sebuah job di Message Queue harus didesain agar **idempotent**?
