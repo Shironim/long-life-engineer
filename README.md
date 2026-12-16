@@ -12,6 +12,7 @@ Catatan belajar terstruktur untuk memperkuat fondasi Software Engineering dari t
 6. **[System Design](system-design/README.md)** — Client-Server, DNS & HTTP/HTTPS, SQL & Indexing, Transaksi & Locking, Caching, Load Balancing & Scaling (L4/L7), Async Queue & Worker, Rate Limiting, Object Storage & CDN, Observability & Metrik Kinerja, Desain API (RESTful), NoSQL & Pemilihan SQL vs. NoSQL, Keamanan Aplikasi, Release Reliability, dan Kerangka System Design.
 7. **[Study Case](study-case/README.md)** — Bedah arsitektur skala industri (WhatsApp, Discord, Gmail, Uber/Gojek, Stripe) yang menggabungkan pilar-pilar di atas.
 8. **[Interview SWE](interview-swe/README.md)** — Peta proses rekrutmen, strategi *live coding* & *work trial*, *system design playbook*, *debugging/code review*, dan komunikasi *behavioral* (STAR).
+9. **[Glossary](glossary/README.md)** — Kamus istilah teknis Software Engineering lintas bidang: arsitektur & desain kode, backend & data, DevOps & reliabilitas, frontend & UI/UX, serta kolaborasi, Git, testing, dan produk.
 
 ## Cara Membaca di Browser (Viewer Web)
 
