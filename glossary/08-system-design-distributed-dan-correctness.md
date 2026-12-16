@@ -124,3 +124,50 @@ Istilah-istilah di bagian ini melengkapi dasar-dasar backend dan DevOps di [02-b
   - **Compilers (Sea-of-Nodes IR, Equality Saturation, Translation Validation, PRE, Defunctionalization):** Teknik di balik kompiler modern untuk mengoptimalkan kode tanpa mengubah maknanya dan memverifikasi hasil kompilasi.
   - **PLT (Algebraic Effects, Full Abstraction, Normalization by Evaluation, Reynolds Abstraction Theorem, Game Semantics):** Fondasi desain bahasa pemrograman modern (misal *Algebraic Effects* yang menginspirasi React Hooks dan penanganan efek terstruktur).
   - **Abstract Interpretation (Galois Connections, Widening Operators, Octagon Domains, Size-Change Termination):** Fondasi di balik *static analyzer* yang dapat membuktikan program tidak akan *null-pointer* atau *infinite loop* tanpa menjalankannya.
+
+---
+
+## E. Konsep Sulit di System Design (Hardest Problems in Distributed Systems)
+
+Istilah dan jebakan nyata yang sering membuat sistem produksi tumbang meski arsitekturnya tampak rapi di atas kertas:
+
+### Two-Phase Commit (2PC)
+- **Inti Konsep:** Protokol transaksi terdistribusi di mana koordinator meminta semua database partisipan untuk "siap commit" (*prepare phase*) terlebih dahulu, baru memerintahkan commit serentak (*commit phase*). Jika satu gagal, semua dibatalkan.
+- **Konteks di Dunia Kerja:** *"2PC itu blocking—kalau koordinator mati di tengah fase, semua node terkunci; untuk layanan lintas-domain sebaiknya pakai Saga."*
+
+### Causal Consistency
+- **Inti Konsep:** Tingkat konsistensi di antara *strong* dan *eventual*: operasi yang memiliki hubungan sebab-akibat (misal komentar balasan muncul setelah komentar induknya) **dijamin terlihat berurutan oleh semua pengguna**, sedangkan event yang tidak berhubungan boleh terlihat dalam urutan berbeda.
+
+### MVCC (Multi-Version Concurrency Control) & Lost Updates
+- **Inti Konsep:**
+  - **MVCC:** Teknik di database modern (seperti PostgreSQL) untuk menyimpan beberapa versi snapshot suatu baris agar transaksi **baca tidak memblokir tulis, dan tulis tidak memblokir baca**.
+  - **Lost Updates:** Bug ketika dua transaksi membaca nilai yang sama (`saldo = 100`), lalu keduanya menulis pembaruan masing-masing sehingga pembaruan pertama tertimpa dan hilang.
+
+### Partial Failures, Split Brain, & Gossip Protocol
+- **Inti Konsep:**
+  - **Partial Failures:** Di sistem terdistribusi, sebuah node yang **sangat lambat** terlihat identik dari luar dengan node yang **sudah mati**—sehingga sistem harus menentukan *timeout* dan *fencing* yang tepat.
+  - **Split Brain:** Bencana ketika jaringan terputus menjadi dua kubu dan **kedua kubu sama-sama merasa dirinya Leader**, lalu menerima penulisan data yang saling bertentangan (dicegah dengan *quorum* dan *fencing token*).
+  - **Gossip Protocol:** Protokol penyebaran informasi keanggotaan/status cluster secara desentralisasi mirip penyebaran gosip—tiap node rutin bertukar kabar dengan beberapa node acak hingga seluruh cluster tahu siapa yang hidup/mati.
+
+### Shard Keys, Hot Partitions, & Cross-Shard Queries
+- **Inti Konsep:** Tantangan utama *Database Sharding*: memilih **Shard Key** yang seimbang agar satu shard tidak kebanjiran trafik sendiri (**Hot Partition / Hotspot**, misal shard milik selebriti), meminimalkan **Cross-Shard Queries** (query yang terpaksa memindai seluruh shard), dan melakukan **Rebalancing** data saat menambah server baru.
+
+### Cascading Failures, Retry Storm, & Affinity
+- **Inti Konsep:**
+  - **Cascading Failures & Retry Storm:** Satu layanan hilir melambat -> layanan hulu melakukan *retry* agresif tanpa *backoff/jitter* -> trafik melonjak berkali lipat -> seluruh sistem ikut tumbang berantai.
+  - **Session Affinity (Sticky Sessions) & Hashing:** Pada *load balancing*, jumlah request yang sama rata belum tentu berarti beban kerja sama rata; beberapa kasus membutuhkan *consistent hashing* atau *affinity* agar request pengguna yang sama mendarat di node cache yang sama.
+
+### Tail Latency Amplification & Schema Evolution
+- **Inti Konsep:**
+  - **Tail Latency Amplification:** Jika satu halaman memanggil 20 microservice paralel dan tiap layanan punya latensi **P99** buruk, peluang minimal satu layanan lambat melonjak drastis sehingga seluruh halaman ikut lambat.
+  - **Schema Evolution:** Mengubah skema database, API, atau kontrak event (*Protobuf/Avro/JSON*) secara aman saat client atau consumer versi lama masih aktif berjalan di produksi.
+
+### Multi-Region Failover & Disaster Recovery (RPO vs RTO)
+- **Inti Konsep:**
+  - **RPO (*Recovery Point Objective*):** Batas maksimum **data yang boleh hilang** diukur dalam waktu saat bencana terjadi (misal RPO 5 menit = backup/replikasi minimal tiap 5 menit).
+  - **RTO (*Recovery Time Objective*):** Batas maksimum **waktu pemulihan** sampai sistem kembali online setelah bencana (misal RTO 15 menit).
+  - **Multi-Region Architecture:** Menjalankan sistem di beberapa wilayah geografis untuk menurunkan latensi lokal dan menyediakan **failover**, dengan tantangan sinkronisasi replikasi serta *conflict resolution*.
+
+### Capacity Planning & Saturation
+- **Inti Konsep:** Memprediksi batas kapasitas sistem sebelum antrean (*queueing*), **Saturation** (titik di mana CPU/memori/I/O penuh sehingga latensi melonjak eksponensial), dan biaya membengkak seiring pertumbuhan trafik.
+
