@@ -1,4 +1,4 @@
-# Membaca angka engineering dari dunia nyata
+# 22 — Membaca angka engineering dari dunia nyata
 
 Setiap baris berikut mengacu pada snapshot publikasi. Saat membandingkan dua laporan, periksa periode, batas sistem, total mesin aktif, operasi yang dihitung, latensi, dan headroom.
 

@@ -1,4 +1,4 @@
-# Estimasi kapasitas, latensi, dan saturasi
+# 16 — Estimasi kapasitas, latensi, dan saturasi
 
 **RPS** biasanya dipakai untuk request API atau HTTP. **QPS** bisa berarti query database atau operasi per detik pada suatu layanan. Selalu sebutkan lapisannya. Satu request dapat memicu nol, satu, atau beberapa query.
 

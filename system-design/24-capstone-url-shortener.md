@@ -1,4 +1,4 @@
-# Capstone — merancang dan mengoperasikan URL shortener
+# 24 — Capstone: merancang dan mengoperasikan URL shortener
 
 Pengguna membuat tautan pendek, misalnya `https://s.example/m7Q2`. Ketika orang lain membukanya, aplikasi mencari tujuan untuk kode `m7Q2` lalu mengirim respons redirect. Versi pertama cukup dengan satu aplikasi dan satu database. Keduanya bisa satu mesin untuk latihan, atau terpisah sesuai kebutuhan operasional.
 

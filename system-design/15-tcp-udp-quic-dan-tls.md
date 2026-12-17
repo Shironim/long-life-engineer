@@ -1,4 +1,4 @@
-# Jaringan, TCP, UDP, HTTP, dan TLS
+# 15 — Jaringan, TCP, UDP, HTTP, dan TLS
 
 **DNS** membantu browser menemukan alamat untuk nama domain. **IP** membawa paket ke alamat tujuan, dan **port** membantu sistem operasi menyerahkan trafik ke layanan yang sesuai. **TCP** dan **UDP** adalah protokol transport. **HTTP** mendefinisikan cara browser menyampaikan permintaan dan membaca respons.
 

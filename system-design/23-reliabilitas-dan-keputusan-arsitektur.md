@@ -1,4 +1,4 @@
-# Reliabilitas dan keputusan arsitektur
+# 23 — Reliabilitas dan keputusan arsitektur
 
 Untuk menilai desain lintas tim, ubah kebutuhan pengguna menjadi kontrak terukur. Tentukan invariant, target layanan, siapa memiliki sumber data, cara mengenali degradasi, dan cara memulihkan sistem. Tuliskan kapan keputusan perlu ditinjau ulang.
 

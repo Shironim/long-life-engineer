@@ -1,4 +1,4 @@
-# Replikasi, replication lag, dan failover
+# 18 — Replikasi, replication lag, dan failover
 
 **Replikasi** menyimpan salinan data. Dalam model leader–follower, penulisan masuk ke leader. Replica dapat melayani pembacaan atau menjadi kandidat failover, tergantung konfigurasi. Replikasi asinkron berarti pengguna bisa membuat link dan langsung menerima `404` jika GET berikutnya dibaca dari replica yang tertinggal. Arahkan pembacaan yang memerlukan *read-your-writes* ke leader atau tunggu replica mencapai posisi yang dibutuhkan. Replikasi sinkron punya biaya latensi dan bisa memengaruhi penerimaan write saat replica bermasalah.
 

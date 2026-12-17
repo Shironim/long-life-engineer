@@ -33,3 +33,13 @@ Materi dari PDF *Belajar System Design* dikembangkan menjadi pelajaran di bawah.
 | 12 | [Keamanan Aplikasi & Autentikasi](12-application-security-auth.md) | *AuthN vs AuthZ*, *Argon2id/bcrypt*, *Session vs JWT*, IDOR, SQLi, XSS, CSRF, SSRF | Menutup Kebocoran 50.000 Invoice & Celah SSRF URL Import |
 | 13 | [Release Reliability & Safe Migrations](13-release-safety-migrations.md) | *CI/CD Gates*, *Expand-and-Contract Migration*, `CREATE INDEX CONCURRENTLY`, Audit Kode Produksi | Mencegah *Locking Outage* 45 Menit Saat Migrasi Tabel Besar |
 | 14 | [Kerangka Merancang System Design & Trade-offs](14-system-design-framework.md) | Klarifikasi Kebutuhan, Estimasi Skala, High-Level ke Deep Dive, Cheat Sheet Trade-offs | Merancang *URL Shortener* Lengkap dari Nol |
+| 15 | [Jaringan, TCP, UDP, QUIC & TLS](15-tcp-udp-quic-dan-tls.md) | *Handshake*, *head-of-line blocking*, QUIC/HTTP3, TLS | Memilih protokol & menekan latensi koneksi pertama |
+| 16 | [Estimasi Kapasitas, Latensi & Saturasi](16-kapasitas-latensi-dan-saturasi.md) | *Back-of-the-envelope*, *Little's Law*, *tail latency* | Menghitung kapasitas QPS/storage sebelum *traffic spike* |
+| 17 | [Model Konsistensi, CAP & Konsensus](17-konsistensi-cap-dan-konsensus.md) | *CAP/PACELC*, *Linearizability vs Eventual*, *Raft/Paxos* | Memilih konsistensi untuk ledger vs feed sosial |
+| 18 | [Replikasi, Replication Lag & Failover](18-replikasi-dan-failover.md) | *Sync vs Async Replication*, *split-brain*, *fencing* | Menangani failover primary DB tanpa kehilangan write |
+| 19 | [Partitioning, Sharding & Hotspot](19-partitioning-sharding-dan-hotspot.md) | *Shard key*, *consistent hashing*, *resharding* | Mengatasi *celebrity key hotspot* pada tabel raksasa |
+| 20 | [Idempotensi & Event Delivery](20-idempotensi-dan-event-delivery.md) | *At-least-once*, *idempotency key*, *outbox* | Mencegah efek samping ganda pada *retry* event |
+| 21 | [Latihan System Design Interview](21-system-design-interview.md) | Menjawab pertanyaan terbuka & mempertahankan *trade-off* | Simulasi tanya-jawab desain 45 menit |
+| 22 | [Membaca Publikasi Engineering](22-membaca-publikasi-engineering.md) | Membedah angka produksi nyata & *post-mortem* | Mengevaluasi klaim arsitektur berbasis data |
+| 23 | [Reliabilitas & Keputusan Arsitektur](23-reliabilitas-dan-keputusan-arsitektur.md) | *Error budget*, *blast radius*, *recovery path* | Menulis keputusan arsitektur setingkat Staff Engineer |
+| 24 | [Capstone: URL Shortener](24-capstone-url-shortener.md) | Sintesis seluruh pilar dari API, DB, cache, hingga operasi | Merancang & mengoperasikan *URL Shortener* end-to-end |

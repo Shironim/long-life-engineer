@@ -1,4 +1,4 @@
-# Idempotensi, pengiriman pesan, dan konsistensi efek samping
+# 20 — Idempotensi, pengiriman pesan, dan konsistensi efek samping
 
 Andaikan klien membuat link melalui POST. Server commit lalu koneksi putus sebelum respons terbaca. Dari sudut pandang klien, request bisa gagal sebelum commit atau berhasil tanpa respons. Retry aman membutuhkan identitas operasi yang stabil.
 

@@ -1,4 +1,4 @@
-# Model konsistensi, CAP, dan konsensus
+# 17 — Model konsistensi, CAP, dan konsensus
 
 Setelah pelajaran ini, kamu bisa menulis jaminan yang dapat diuji, menunjukkan riwayat operasi yang melanggarnya, dan menjelaskan mengapa sistem kadang menolak operasi saat jaringan terputus.
 
