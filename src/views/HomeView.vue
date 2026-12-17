@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowRight, BookOpen, Boxes, BrainCircuit, BriefcaseBusiness, Building2, Calculator, Cpu, Layers, Network } from 'lucide-vue-next'
+import { ArrowRight, BookOpen, Boxes, BrainCircuit, BriefcaseBusiness, Building2, Calculator, Cpu, Database, Globe, Layers, Network, ShieldCheck, Workflow } from 'lucide-vue-next'
 import { documentByPath, documentById, documentUrl, documents } from '../lib/content'
 import { useReaderState } from '../lib/reader-state'
 
@@ -16,6 +16,10 @@ const paths = [
   { title: 'Math for SWE', description: 'Modulo, logaritma, kombinatorik, statistik, vektor, geometri, dan floating-point.', icon: Calculator, page: documentByPath.get('math/README.md'), tone: 'rose' },
   { title: 'Design Pattern', description: 'SOLID, factory, builder, DI, adapter, decorator, strategy, observer, dan state machine.', icon: Layers, page: documentByPath.get('design-pattern/README.md'), tone: 'amber' },
   { title: 'System Design', description: 'Alur HTTP, indexing SQL, ACID, caching, load balancing, queue, dan observability.', icon: Network, page: documentByPath.get('system-design/README.md'), tone: 'teal' },
+  { title: 'Database Engineering', description: 'B-Tree vs LSM-Tree, WAL & buffer pool, MVCC/vacuum, query planner, connection pooling, dan vector/TSDB.', icon: Database, page: documentByPath.get('database-engineering/README.md'), tone: 'cyan' },
+  { title: 'Data Engineering', description: 'OLTP vs OLAP, Parquet, star schema & SCD, ETL/ELT, CDC, streaming, lakehouse, dan data quality.', icon: Workflow, page: documentByPath.get('data-engineering/README.md'), tone: 'amber' },
+  { title: 'OS, Concurrency & Testing', description: 'Virtual memory, CPU cache, epoll/event loop, mutex/deadlock, worker pool, test doubles, dan deterministic testing.', icon: ShieldCheck, page: documentByPath.get('systems-concurrency-testing/README.md'), tone: 'rose' },
+  { title: 'Frontend Engineering', description: 'Rendering pipeline, event loop & web workers, state/async flow, Core Web Vitals, dan browser security.', icon: Globe, page: documentByPath.get('frontend-engineering/README.md'), tone: 'indigo' },
   { title: 'Study Case', description: 'Bedah arsitektur WhatsApp, Discord, Gmail, Uber/Gojek, dan Stripe di skala industri.', icon: Building2, page: documentByPath.get('study-case/README.md'), tone: 'emerald' },
   { title: 'Interview SWE', description: 'Strategi coding interview, work trial, system design playbook, code review, dan STAR behavioral.', icon: BriefcaseBusiness, page: documentByPath.get('interview-swe/README.md'), tone: 'indigo' },
   { title: 'Glossary', description: 'Kamus istilah teknis SWE lintas bidang: arsitektur kode, backend & data, DevOps, UI/UX, hingga kolaborasi tim.', icon: BookOpen, page: documentByPath.get('glossary/README.md'), tone: 'slate' },

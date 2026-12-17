@@ -1,4 +1,4 @@
-export type Section = 'Mulai' | 'Computational Thinking' | 'Data Structure' | 'Algorithm' | 'Math' | 'Design Pattern' | 'System Design' | 'Study Case' | 'Interview SWE' | 'Glossary'
+export type Section = 'Mulai' | 'Computational Thinking' | 'Data Structure' | 'Algorithm' | 'Math' | 'Design Pattern' | 'System Design' | 'Database Engineering' | 'Data Engineering' | 'OS, Concurrency & Testing' | 'Frontend Engineering' | 'Study Case' | 'Interview SWE' | 'Glossary'
 
 export interface DocumentPage {
   id: string
@@ -18,6 +18,10 @@ const sourceFiles = {
   ...import.meta.glob('../../math/**/*.md', { query: '?raw', import: 'default', eager: true }),
   ...import.meta.glob('../../design-pattern/**/*.md', { query: '?raw', import: 'default', eager: true }),
   ...import.meta.glob('../../system-design/**/*.md', { query: '?raw', import: 'default', eager: true }),
+  ...import.meta.glob('../../database-engineering/**/*.md', { query: '?raw', import: 'default', eager: true }),
+  ...import.meta.glob('../../data-engineering/**/*.md', { query: '?raw', import: 'default', eager: true }),
+  ...import.meta.glob('../../systems-concurrency-testing/**/*.md', { query: '?raw', import: 'default', eager: true }),
+  ...import.meta.glob('../../frontend-engineering/**/*.md', { query: '?raw', import: 'default', eager: true }),
   ...import.meta.glob('../../study-case/**/*.md', { query: '?raw', import: 'default', eager: true }),
   ...import.meta.glob('../../interview-swe/**/*.md', { query: '?raw', import: 'default', eager: true }),
   ...import.meta.glob('../../glossary/**/*.md', { query: '?raw', import: 'default', eager: true }),
@@ -31,6 +35,10 @@ function sectionFor(path: string): Section {
   if (path.startsWith('math/')) return 'Math'
   if (path.startsWith('design-pattern/')) return 'Design Pattern'
   if (path.startsWith('system-design/')) return 'System Design'
+  if (path.startsWith('database-engineering/')) return 'Database Engineering'
+  if (path.startsWith('data-engineering/')) return 'Data Engineering'
+  if (path.startsWith('systems-concurrency-testing/')) return 'OS, Concurrency & Testing'
+  if (path.startsWith('frontend-engineering/')) return 'Frontend Engineering'
   if (path.startsWith('interview-swe/')) return 'Interview SWE'
   if (path.startsWith('glossary/')) return 'Glossary'
   return 'Study Case'
@@ -57,7 +65,7 @@ function idFrom(path: string): string {
   return path.toLowerCase().replace(/\.md$/, '').replace(/[^a-z0-9]+/g, '-')
 }
 
-const sectionOrder: Section[] = ['Mulai', 'Computational Thinking', 'Data Structure', 'Algorithm', 'Math', 'Design Pattern', 'System Design', 'Study Case', 'Interview SWE', 'Glossary']
+const sectionOrder: Section[] = ['Mulai', 'Computational Thinking', 'Data Structure', 'Algorithm', 'Math', 'Design Pattern', 'System Design', 'Database Engineering', 'Data Engineering', 'OS, Concurrency & Testing', 'Frontend Engineering', 'Study Case', 'Interview SWE', 'Glossary']
 
 export const documents: DocumentPage[] = Object.entries(sourceFiles)
   .map(([key, markdown]) => {
@@ -96,7 +104,7 @@ export function resolveDocumentLink(current: DocumentPage, href: string): { doc:
     if (href.startsWith('file://')) {
       const url = new URL(href)
       const absolute = decodeURIComponent(url.pathname)
-      const marker = ['computational-thinking/', 'data-structure/', 'algorithm/', 'math/', 'design-pattern/', 'system-design/', 'study-case/', 'interview-swe/', 'glossary/'].find(part => absolute.includes(part))
+      const marker = ['computational-thinking/', 'data-structure/', 'algorithm/', 'math/', 'design-pattern/', 'system-design/', 'database-engineering/', 'data-engineering/', 'systems-concurrency-testing/', 'frontend-engineering/', 'study-case/', 'interview-swe/', 'glossary/'].find(part => absolute.includes(part))
       if (!marker) return null
       path = absolute.slice(absolute.indexOf(marker))
       heading = url.hash ? decodeURIComponent(url.hash.slice(1)) : undefined
