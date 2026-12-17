@@ -17,6 +17,7 @@ Kumpulan istilah teknis yang sering muncul di *code review*, diskusi arsitektur,
 | 07 | [UI Craft, Visual Polish & Hukum UX](07-ui-craft-dan-hukum-ux.md) | *Layout/8pt Grid*, *Tipografi* (*Tabular Numerals*, *Measure*), *OKLCH*, *Concentric Radii*, *Complete State Coverage*, *Motion* (*Spring*, *Interruptible*), *Hukum UX* (*Fitts/Hick/Jakob/Doherty*, *Poka-Yoke*, *Pit of Success*), *Design QA* |
 | 08 | [System Design Lanjut, Distributed Correctness & Formal Methods](08-system-design-distributed-dan-correctness.md) | *Service Discovery*, *Replication & Sharding*, *Cache-Aside/Write-Back*, *Saga/Bulkheads*, *CAP/Consensus*, *Liveness/Deadlock*, *Linearizability vs Serializability*, *Property-Based Testing/Fuzzing*, *Formal Methods & Concurrency Radar* |
 | 09 | [Game Dev, Multiplayer Netcode & Real-Time Graphics](09-game-dev-dan-grafis.md) | *Game Feel* (*Coyote Time*, *Hitstop*, *Juice*), *Core Loop*, *Netcode* (*Client-Side Prediction*, *Rollback*), *Frame Budget*, *PBR & Global Illumination*, *Shadows/Materials/Camera*, *Spatial Audio*, *Game QA* |
+| 10 | [Data Engineering, Database Internals, DSA & Runtime Systems](10-data-database-dan-runtime-systems.md) | *B-Tree vs LSM-Tree*, *WAL & Buffer Pool*, *MVCC/Bloat*, *Query Planner*, *Connection Pooling*, *OLTP/OLAP & Parquet*, *Star Schema & SCD2*, *CDC*, *Watermark/Lakehouse*, *Data Contract/WAP*, *Monotonic Stack/Knapsack/Sweep Line/Kadane*, *Cache Line/False Sharing*, *epoll/Backpressure*, *Fake vs Mock & Clock Injection* |
 
 ---
 
