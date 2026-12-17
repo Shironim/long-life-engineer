@@ -37,6 +37,7 @@ Algoritma adalah langkah-langkah logis untuk menyelesaikan masalah komputasi sec
 | 27 | [Two Heaps & K-Way Merge](27-two-heaps-k-way-merge.md) | *Streaming Median* `O(log n)` & gabung `k` stream `O(N log k)` | *External Merge Sort* & *Real-Time p50 Telemetry* |
 | 28 | [Kadane's Algorithm & Subarray](28-kadane-subarray-patterns.md) | *Maximum Subarray* `O(n)` waktu, `O(1)` memori | *Profit Streak* & *Net Delta Surge Analysis* |
 | 29 | [Pengenalan Pola & Benchmarking](29-pattern-recognition-dan-benchmarking.md) | *Constraint → Big-O → Pola*, *profiling* Go/TS/Python | *LeetCode Pattern Triage* & *Evaluasi Performa Produksi* |
+| 30 | [Cyclic Sort](30-cyclic-sort.md) | Penempatan indeks `1..n` in-place `O(n)` waktu, `O(1)` ruang | *Missing/Duplicate Batch Sequence Audit* |
 
 ## Peta Cepat 25+ DSA Patterns
 
@@ -72,3 +73,4 @@ Ringkasan pemetaan pola klasik *coding interview* & produksi ke catatan di repos
 | 26 | **Trie (Prefix Tree)** | [15 — Trie](15-trie-prefix-search.md) |
 | 27 | **String Matching (KMP & Rolling Hash)** | [18 — String Matching](18-string-matching-kmp-rolling-hash.md) |
 | 28 | **Bit Manipulation & Bitmask** | [20 — Bit Manipulation & Bitmask](20-bit-manipulation-bitmask.md) |
+| 29 | **Cyclic Sort (`1..n`)** | [30 — Cyclic Sort](30-cyclic-sort.md) |

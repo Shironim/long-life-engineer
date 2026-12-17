@@ -21,19 +21,24 @@ Sebagai aturan praktis pada CPU modern (kapasitas kasar ~`10⁷`–`10⁸` opera
 
 | Ciri / Kata Kunci Masalah | Kandidat Pola Utama |
 | :--- | :--- |
-| Array terurut / fungsi monotonik / *"cari nilai minimum yang memenuhi syarat"* | [Binary Search](02-linear-binary-search.md) / [Binary Search on Answer](22-quickselect-binary-search-answer.md) |
-| Subarray berurutan (*contiguous*) dengan syarat panjang/jumlah (semua positif) | [Sliding Window](04-sliding-window.md) |
-| Subarray berurutan dengan angka negatif (*sum = k* atau *max sum*) | [Prefix Sum + Hash Map](11-prefix-sum.md) / [Kadane's Algorithm](28-kadane-subarray-patterns.md) |
-| Pasangan indeks di array terurut / deteksi siklus Linked List | [Two Pointers / Fast-Slow](03-two-pointers.md) |
+| Array terurut + pasangan/target, atau deteksi siklus Linked List | [Two Pointers / Fast-Slow](03-two-pointers.md) |
+| Array terurut / fungsi monotonik / *"apakah X feasible?"* | [Binary Search](02-linear-binary-search.md) / [Binary Search on Answer](22-quickselect-binary-search-answer.md) |
+| *"Sudah pernah muncul?"* / frekuensi / pasangan komplemen | [Hash Map](../data-structure/03-object-hash-map.md) |
+| Subarray/substring terpanjang atau terpendek dengan syarat rentang | [Sliding Window](04-sliding-window.md) |
+| Banyak query jumlah rentang (*range-sum*) atau subarray sum dengan angka negatif | [Prefix Sum + Hash Map](11-prefix-sum.md) / [Kadane's Algorithm](28-kadane-subarray-patterns.md) |
 | Elemen pertama lebih besar/kecil di kiri/kanan, atau max dalam window | [Monotonic Stack & Queue](24-monotonic-stack-queue.md) |
-| Jadwal, rentang waktu, overlap, atau konkurensi puncak | [Merge Intervals & Sweep Line](26-merge-intervals-sweep-line.md) / [Greedy](08-greedy.md) |
-| *Top-K*, elemen terbesar ke-`k`, median *streaming*, atau gabung `k` list terurut | [Quickselect](22-quickselect-binary-search-answer.md) / [Two Heaps & K-Way Merge](27-two-heaps-k-way-merge.md) |
+| Jadwal, rentang waktu, overlap, atau konkurensi puncak | [Merge Intervals & Sweep Line](26-merge-intervals-sweep-line.md) |
+| Pilihan lokal terbaik terbukti aman (*provably safe greedy choice*) | [Greedy](08-greedy.md) |
+| Angka hilang atau duplikat pada rentang `1..n` | [Cyclic Sort](30-cyclic-sort.md) |
+| *Top-K*, elemen terbesar ke-`k`, median *streaming*, atau gabung `k` list terurut | [Heap](../data-structure/09-heap-priority-queue.md) / [Quickselect](22-quickselect-binary-search-answer.md) / [Two Heaps & K-Way Merge](27-two-heaps-k-way-merge.md) |
 | Jalur terpendek tanpa bobot / level-by-level | [BFS](07-bfs-dfs.md) |
 | Jalur terpendek berbobot non-negatif / berheuristik | [Dijkstra](13-shortest-path-dijkstra.md) / [A* Search](19-a-star-search.md) |
 | Ketergantungan antar tugas (*prerequisites*, *build graph*) | [Topological Sort](12-topological-sort.md) |
-| Pengelompokan dinamis & cek konektivitas komponen | [Union-Find (DSU)](14-union-find.md) |
+| Pengelompokan dinamis & cek konektivitas komponen | [Union-Find (DSU)](14-union-find.md) / [DFS](07-bfs-dfs.md) |
 | Semua permutasi / kombinasi / *constraint solver* | [Backtracking](09-backtracking.md) |
-| Pilih kombinasi optimal dengan batas kapasitas / hitung jumlah cara | [DP Dasar](10-dynamic-programming.md) / [Knapsack](25-knapsack-dp-patterns.md) |
+| Hitung jumlah cara, min/max dari pilihan, atau pilih subset di bawah batas kapasitas | [DP Dasar](10-dynamic-programming.md) / [Knapsack](25-knapsack-dp-patterns.md) |
+| Pencarian awalan (*prefix*) atau *autocomplete* | [Trie (Prefix Tree)](15-trie-prefix-search.md) |
+| Angka unik (XOR), *flags*, atau *bitmask* | [Bit Manipulation & Bitmask](20-bit-manipulation-bitmask.md) |
 
 ---
 
