@@ -1,6 +1,8 @@
 # 01. Arsitektur & Desain Kode
 
-Istilah-istilah di bagian ini paling sering muncul saat tim membahas **struktur folder**, **batas tanggung jawab modul**, **kenapa kode sulit diubah**, dan **bagaimana menjaga proyek tetap rapi seiring bertambahnya anggota tim**.
+Istilah-istilah di domain ini membahas **struktur modul**, **batas tanggung jawab**, **arah ketergantungan antar-lapisan**, serta **pemodelan domain bisnis** di dalam satu aplikasi.
+
+> **Batas Domain:** Fokus pada desain dan batas internal kode. Protokol HTTP/kontrak API ada di [03. Backend & API Design](03-backend-dan-api-design.md), penyimpanan/transaksi DB ada di [04. Database Engineering & Internals](04-database-engineering-dan-internals.md), dan aturan pemeriksaan otomatis (*lint/typecheck*) ada di [02. Static Analysis, Hygiene & Compiler Checks](02-static-analysis-dan-code-quality.md).
 
 ---
 
@@ -10,6 +12,15 @@ Istilah-istilah di bagian ini paling sering muncul saat tim membahas **struktur 
 - **Konteks di Dunia Kerja:** Sering diucapkan saat *code review*: *"Ini melanggar separation of concerns, logic SQL jangan ditaruh di komponen UI atau handler HTTP."*
 - **Contoh Nyata:** Pada fitur checkout, validasi input HTTP berada di *controller/handler*, perhitungan diskon berada di *service/domain*, dan query database berada di *repository*. Jika aturan diskon berubah, kamu tidak perlu menyentuh file SQL atau routing HTTP.
 - **Bedanya dengan Istilah Mirip:** SoC adalah prinsip umum (memisahkan urusan), sedangkan **Single Responsibility Principle (SRP)** dalam SOLID lebih spesifik pada level kelas/modul (*satu alasan untuk berubah*).
+
+---
+
+## Business Rules vs Application Logic
+
+- **Inti Konsep:** Pemisahan tegas antara **aturan inti domain** (perhitungan diskon, syarat pelunasan, batas retur) dan **kode teknis aplikasi** (routing HTTP, query DB, serialisasi JSON, rendering UI).
+- **Konteks di Dunia Kerja:** *"Pindahkan aturan perhitungan denda ke fungsi domain murni supaya invariant bisnisnya bisa diuji tanpa menyalakan server atau database."*
+- **Contoh Nyata:** Fungsi `hitungSisaBayar(total, pembayaranList)` tidak mengimpor `express`, `sql`, atau `fetch`—hanya menerima data domain dan mengembalikan hasil atau error domain.
+- **Bedanya dengan Istilah Mirip:** Sejalan dengan *Separation of Concerns* dan *Clean Architecture*, tetapi fokus utamanya menjaga aturan bisnis agar mudah diverifikasi secara terisolasi.
 
 ---
 
@@ -53,6 +64,22 @@ Istilah-istilah di bagian ini paling sering muncul saat tim membahas **struktur 
 
 ---
 
+## Architecture Boundary DAG
+
+- **Inti Konsep:** Aturan *Directed Acyclic Graph* (graf berarah tanpa siklus) yang membatasi arah impor antar-lapisan kode agar selalu searah—misalnya lapisan `domain` dilarang mengimpor `http`, `sql`, atau `ui`.
+- **Konteks di Dunia Kerja:** *"Aturan boundary DAG di CI langsung gagal karena file `domain/order.ts` mengimpor `infra/prisma.ts`."*
+- **Contoh Nyata:** Menegakkan batas impor secara otomatis dengan `dependency-cruiser` (JS/TS), `depguard` (Go), `import-linter` (Python), atau `Pest arch()`/`deptrac` (PHP).
+
+---
+
+## Circular Dependency
+
+- **Inti Konsep:** Kondisi ketika dua atau lebih modul saling mengimpor satu sama lain (A → B → A atau A → B → C → A), sehingga merusak modularitas, menyulitkan pengujian, dan rawan memicu masalah urutan inisialisasi.
+- **Konteks di Dunia Kerja:** *"Refaktor `UserService` dan `AuthService` dulu karena circular dependency bikin module initialization undefined saat runtime."*
+- **Contoh Nyata:** `order.ts` mengimpor helper dari `payment.ts`, sementara `payment.ts` mengimpor tipe/fungsi dari `order.ts`—solusinya mengekstrak kontrak bersama ke modul netral.
+
+---
+
 ## Domain-Driven Design (DDD)
 
 - **Inti Konsep:** Pendekatan merancang perangkat lunak dengan menyelaraskan struktur kode, istilah, dan batasan modul mengikuti **domain bisnis nyata** dan bahasa para ahli bisnisnya (*Ubiquitous Language*).
@@ -61,6 +88,17 @@ Istilah-istilah di bagian ini paling sering muncul saat tim membahas **struktur 
   - **Ubiquitous Language:** Bahasa yang sama persis antara tim produk/bisnis dan kode (misal sama-sama menyebut `Waybill`, bukan `Order` di kode lalu `Resi` di UI).
   - **Bounded Context:** Batas tegas di mana suatu model dan istilah berlaku dengan makna spesifik.
   - **Entity vs Value Object:** *Entity* punya identitas unik (`User` dengan `id`), sedangkan *Value Object* didefinisikan oleh nilainya saja dan bersifat *immutable* (`Money(10000, 'IDR')`).
+
+---
+
+## Explicit State Machine
+
+- **Inti Konsep:** Pemodelan alur status entitas secara eksplisit (misal `diterima → dicek → selesai → diambil`, atau `belum_bayar → dp → lunas`) lengkap dengan daftar transisi yang diizinkan agar status mustahil tidak pernah terjadi.
+- **Istilah Turunan yang Sering Muncul:**
+  - **Terminal State:** Status akhir yang tidak boleh berpindah ke status lain tanpa aturan pembukaan kembali/pembatalan eksplisit (misal `dibatalkan` atau `diambil`).
+  - **Valid vs Forbidden Transition:** Daftar perpindahan status yang sah vs yang wajib ditolak (misal berubah ke `lunas` padahal `sisa_bayar > 0`).
+  - **Mid-State Re-Entry:** Aksi baru yang masuk di tengah alur yang belum selesai (misal menambah item/biaya servis setelah pelanggan sudah membayar DP).
+- **Konteks di Dunia Kerja:** *"Jangan pakai 4 boolean terpisah seperti `isPaid`, `isCancelled`, `isDone`; satukan jadi explicit state machine supaya kombinasi mustahil tidak muncul."*
 
 ---
 
@@ -77,7 +115,7 @@ Istilah-istilah di bagian ini paling sering muncul saat tim membahas **struktur 
 ## Dependency Injection (DI) & Inversion of Control (IoC)
 
 - **Inti Konsep:** Teknik menyediakan ketergantungan (*dependency*) sebuah komponen dari luar (lewat parameter constructor/fungsi) alih-alih komponen tersebut membuatnya sendiri di dalam dengan `new`.
-- **Konteks di Dunia Kerja:** *"Jangan instantiate DB client langsung di dalam service, inject saja lewat constructor biar gampang di-mock saat test."*
+- **Konteks di Dunia Kerja:** *"Jangan instantiate DB client langsung di dalam service, inject saja lewat constructor biar gampang di-swap dengan fake saat test."*
 - **Contoh Nyata:** Daripada `class OrderService { db = new PostgresDB() }`, gunakan `class OrderService { constructor(private db: Database) {} }`.
 
 ---
@@ -103,16 +141,30 @@ Istilah-istilah di bagian ini paling sering muncul saat tim membahas **struktur 
 
 ---
 
-## Idempotency
-
-- **Inti Konsep:** Sifat suatu operasi di mana menjalankannya **satu kali atau berkali-kali dengan input yang sama** menghasilkan efek akhir yang sama persis.
-- **Konteks di Dunia Kerja:** Krusial pada API pembayaran, webhook, dan job queue: *"Endpoint charge kartu ini harus idempotent supaya kalau user klik dua kali atau network retry, saldonya tidak terpotong dua kali."*
-- **Contoh Nyata:** Client mengirim `Idempotency-Key: abc-123` pada request `POST /payments`. Server menyimpan hasil eksekusi pertama untuk kunci tersebut dan mengembalikan hasil yang sama jika request dengan kunci `abc-123` datang lagi.
-
----
-
 ## Anti-Corruption Layer (ACL)
 
 - **Inti Konsep:** Lapisan penerjemah di perbatasan sistem kita yang mengubah model data atau perilaku sistem eksternal/legacy yang berantakan agar tidak "meracuni" model domain internal kita.
 - **Konteks di Dunia Kerja:** *"API vendor logistik ini nama field-nya aneh-aneh dan sering berubah; kita pasang Anti-Corruption Layer saja sebelum masuk ke domain kita."*
 - **Contoh Nyata:** Vendor mengirim `{ "kd_stat": "01", "nm_penerima": "Budi" }`. ACL menerjemahkannya menjadi `{ status: ShipmentStatus.InTransit, recipientName: "Budi" }` sebelum dipakai oleh kode inti aplikasi.
+
+---
+
+## Event Sourcing
+
+- **Inti Konsep:** Pola penyimpanan data yang menjadikan seluruh **riwayat kejadian (*event*)** yang bersifat *append-only* sebagai sumber kebenaran utama, alih-alih hanya menyimpan kondisi akhir (*current state*) yang ditimpa.
+- **Konteks di Dunia Kerja:** *"Untuk buku besar akuntansi atau saldo dompet yang wajib diaudit penuh, event sourcing mempermudah rekonstruksi state di tanggal berapa pun."*
+- **Bedanya dengan Istilah Mirip:** **Audit Log** mencatat siapa melakukan apa untuk keamanan/kepatuhan di samping tabel utama; pada *Event Sourcing*, urutan event *adalah* database utamanya dan state terkini dihitung (*projected*) dari event tersebut.
+
+---
+
+## Composable Primitives & Typed Effects
+
+- **Inti Konsep:** Membangun logika aplikasi dari blok bangunan kecil yang mudah digabung ulang (*composable*), serta memodelkan error dan efek samping secara eksplisit di dalam tipe data (contoh populer di TypeScript: library `Effect-TS`).
+- **Konteks di Dunia Kerja:** *"Daripada `try/catch` yang menelan error tak bertipe, kita kembalikan tipe error eksplisit supaya pemanggil tahu semua kemungkinan gagalnya."*
+
+---
+
+## Preemptive Pluralization
+
+- **Inti Konsep:** Merancang model domain/skema sejak awal dalam bentuk jamak (misal satu `user` memiliki relasi ke banyak `workspaces` atau `roles`) ketika perubahan dari tunggal ke jamak di masa depan berbiaya mahal, tanpa melakukan *over-engineering* berlebihan.
+- **Konteks di Dunia Kerja:** *"Hari ini tiap user baru punya 1 toko, tapi kita buat relasi `memberships` sejak awal supaya ekspansi multi-toko tidak memaksa migrasi besar."*

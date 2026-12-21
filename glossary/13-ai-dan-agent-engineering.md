@@ -1,6 +1,8 @@
-# 06. AI & Agent Engineering
+# 13. AI & Agent Engineering
 
-Istilah-istilah di bidang ini mencakup cara mengarahkan model bahasa (LLM), merancang konteks (*context engineering*), membangun sistem pencarian (*RAG*), mengorkestrasi *AI agent*, mengevaluasi kualitas (*evals*), hingga mengamankan serta mengendalikan biaya dan latensi di produksi.
+Istilah-istilah di domain ini mencakup cara mengarahkan model bahasa (LLM), merancang konteks (*context engineering*), membangun sistem pencarian (*RAG*), mengorkestrasi *AI agent*, mengevaluasi kualitas (*evals*), hingga mengamankan serta mengendalikan biaya dan latensi di produksi.
+
+> **Batas Domain:** Fokus pada sistem berbasis LLM dan *AI agent*. Keamanan aplikasi umum (*SAST/SCA/IDOR/Supply Chain*) ada di [07. Security & Supply Chain](07-security-dan-supply-chain.md). Risiko integritas pengujian saat memakai coding agent (*Circular Verification*, *Test Theater*, *Reward Hacking / Oracle Weakening*, *Test-Modification Gate*) ada di [10. Testing & Verification Engineering](10-testing-dan-verification-engineering.md).
 
 ---
 
@@ -68,7 +70,7 @@ Istilah-istilah di bidang ini mencakup cara mengarahkan model bahasa (LLM), mera
   - **Token Budget:** Pembagian jatah token secara sadar ke masing-masing komponen (berapa untuk system prompt, berapa untuk hasil RAG, berapa untuk riwayat chat) agar tidak melebihi batas atau membengkakkan biaya.
 
 ### Context Rot / Lost in the Middle
-- **Inti Konsep:** Penurunan kualitas penalaran dan fokus model seiring makin penuhnya *context window*, terutama ketika informasi penting terselip di bagian tengah konteks yang sangat panjang (*lost in the middle*).
+- **Inti Konsep:** Penurunan kualitas penalaran dan konsistensi lintas-modul seiring makin penuhnya *context window* atau menumpuknya perubahan kecil lewat banyak prompt dengan konteks terbatas, terutama ketika informasi penting terselip di bagian tengah konteks yang sangat panjang (*lost in the middle*).
 - **Konteks di Dunia Kerja:** *"Jangan dump semua log 50 ribu token sekaligus; kena context rot nanti model malah lupa instruksi utamanya."*
 
 ### Context Compaction, Sliding Window Memory, & Scratchpad
@@ -91,6 +93,10 @@ Istilah-istilah di bidang ini mencakup cara mengarahkan model bahasa (LLM), mera
 
 ### Skills / Instruction Packs & Rules Files (`CLAUDE.md`)
 - **Inti Konsep:** Berkas markdown terstruktur di dalam repositori (seperti `CLAUDE.md`, `AGENTS.md`, atau folder `skills/`) yang berisi konvensi proyek, perintah build, dan SOP khusus agar coding agent langsung bekerja sesuai standar tim tanpa diulang di setiap prompt.
+
+### Mental Model Loss
+- **Inti Konsep:** Menipisnya pemahaman pemilik produk atau engineer terhadap alur internal sistem ketika implementasi didelegasikan penuh ke coding agent tanpa peninjauan arsitektur, kontrak, dan invariants.
+- **Konteks di Dunia Kerja:** *"Jangan langsung merge 2.000 baris kode hasil agent tanpa review alur data dan diagramnya—nanti tim kena mental model loss saat insiden produksi."*
 
 ---
 
@@ -150,7 +156,7 @@ Istilah-istilah di bidang ini mencakup cara mengarahkan model bahasa (LLM), mera
 
 ### Agent Loop, ReAct, Plan-and-Execute, & Reflection
 - **Inti Konsep:** Pola kerja inti di balik *AI Agent*:
-  - **Agent Loop:** Siklus berulang: *amati konteks -> pikirkan langkah -> panggil tool -> terima hasil tool -> ulangi* sampai tugas selesai.
+  - **Agent Loop:** Siklus berulang: *amati konteks → pikirkan langkah → panggil tool → terima hasil tool → ulangi* sampai tugas selesai.
   - **ReAct (*Reason + Act*):** Pola di mana model bergantian menuliskan penalaran singkat lalu langsung mengeksekusi satu aksi/tool.
   - **Plan-and-Execute:** Agent menyusun rencana langkah-langkah penuh terlebih dahulu baru mengeksekusinya satu per satu.
   - **Reflection / Self-Critique:** Agent memeriksa ulang hasil kerjanya sendiri (atau hasil tes) sebelum mengembalikannya ke pengguna.
@@ -238,7 +244,7 @@ Istilah-istilah di bidang ini mencakup cara mengarahkan model bahasa (LLM), mera
 
 ### Latency: TTFT, Tokens/Sec, Streaming, & Speculative Decoding
 - **Inti Konsep:**
-  - **TTFT (*Time to First Token*):** Waktu tunggu dari request dikirim sampai token pertama muncul di layar—penentu utama **Perceived Latency**.
+  - **TTFT (*Time to First Token*):** Waktu tunggu dari request dikirim sampai token pertama muncul di layar—penentu utama *Perceived Latency*.
   - **Tokens per Second (TPS):** Kecepatan model mengetikkan kata setelah token pertama muncul.
   - **Streaming:** Mengirimkan token satu per satu secara real-time (umumnya via SSE) alih-alih menunggu seluruh paragraf selesai.
   - **Speculative Decoding:** Teknik optimasi di mana model kecil yang sangat cepat menebak beberapa token ke depan, lalu model besar memverifikasinya sekaligus secara paralel.

@@ -1,6 +1,8 @@
-# 03. DevOps, Cloud & Reliabilitas
+# 08. DevOps, Cloud, CI/CD & Observability
 
-Istilah-istilah ini sering muncul saat membahas proses rilis kode ke produksi, infrastruktur server, ketahanan sistem saat terjadi gangguan, dan pemantauan performa.
+Istilah-istilah di domain ini membahas **pipeline otomasi CI/CD**, **container & infrastruktur deklaratif**, **strategi rilis aman**, **health checks**, **observability**, serta **evaluasi insiden produksi**.
+
+> **Batas Domain:** Fokus pada pengiriman perangkat lunak, infrastruktur cloud, dan pemantauan produksi. Pola ketahanan terdistribusi (*Circuit Breaker*, *Bulkheads*, *Retry*, *Multi-Region*) ada di [06. Distributed Systems & System Design](06-distributed-systems-dan-system-design.md), pemindaian keamanan/lockfile di [07. Security & Supply Chain](07-security-dan-supply-chain.md), dan analisis statis lokal di [02. Static Analysis, Hygiene & Compiler Checks](02-static-analysis-dan-code-quality.md).
 
 ---
 
@@ -10,6 +12,20 @@ Istilah-istilah ini sering muncul saat membahas proses rilis kode ke produksi, i
   - **CI:** Otomatisasi menjalankan *build*, *linter*, dan *test* setiap kali kode di-push atau dibuatkan Pull Request agar bug ketahuan sedini mungkin.
   - **CD:** Otomatisasi menyiapkan artefak rilis hingga siap tayang (*Continuous Delivery*) atau langsung merilisnya ke produksi secara otomatis (*Continuous Deployment*) setelah lolos CI.
 - **Konteks di Dunia Kerja:** *"Jangan merge dulu sebelum pipeline CI-nya hijau semua."*
+
+---
+
+## CI Parity
+
+- **Inti Konsep:** Menjalankan perintah pemeriksaan (`check`, lint, typecheck, test) yang sama persis di mesin lokal (misal pada hook `pre-push`) dan di server CI agar hasil lokal sesuai dengan hasil CI.
+- **Konteks di Dunia Kerja:** *"Hindari beda flag antara `package.json` lokal dan workflow YAML di GitHub Actions—satu perintah `make check` harus jadi sumber kebenaran."*
+
+---
+
+## Offline-Deterministic Check
+
+- **Inti Konsep:** Pemeriksaan lokal atau CI yang tidak bergantung pada jaringan internet atau API eksternal sehingga hasilnya selalu konsisten, cepat, dan tidak pernah gagal karena vendor sedang down.
+- **Konteks di Dunia Kerja:** *"Test unit dan static gate wajib offline-deterministic; jangan panggil API payment asli di hook pre-commit."*
 
 ---
 
@@ -30,6 +46,14 @@ Istilah-istilah ini sering muncul saat membahas proses rilis kode ke produksi, i
   - **Load Balancer:** Membagi lalu lintas request secara merata ke beberapa instance server agar tidak ada satu server pun yang kelebihan beban, serta melewati server yang sedang mati (*health check*).
   - **API Gateway:** Pintu masuk tunggal untuk banyak layanan backend yang sekaligus menangani autentikasi, *rate limiting*, *routing*, dan pencatatan log terpusat.
 - **Konteks di Dunia Kerja:** *"Validasi JWT dan rate limiting kita taruh di API Gateway saja biar tidak diulang di tiap service."*
+
+---
+
+## Infrastructure as Code (IaC) & Immutable Infrastructure
+
+- **Inti Konsep:**
+  - **IaC:** Mengelola server, jaringan, dan database melalui file konfigurasi berkode (seperti Terraform/OpenTofu) yang bisa di-review dan di-versioning di Git, bukan klik manual di dashboard cloud.
+  - **Immutable Infrastructure:** Kebijakan bahwa server yang sudah berjalan tidak pernah diubah/di-SSH manual; setiap perubahan dilakukan dengan membangun image/server baru dan menggantikan yang lama.
 
 ---
 
@@ -59,13 +83,37 @@ Istilah-istilah ini sering muncul saat membahas proses rilis kode ke produksi, i
 
 ---
 
-## Circuit Breaker, Retry with Exponential Backoff & Jitter
+## Health Checks: Liveness vs Readiness
 
-- **Inti Konsep:** Tiga pola ketahanan (*resilience*) saat memanggil layanan eksternal yang sedang bermasalah:
-  - **Exponential Backoff:** Menjeda percobaan ulang (*retry*) dengan waktu tunggu yang makin lama secara eksponensial (1s, 2s, 4s, 8s) agar tidak membombardir server yang sedang sekarat.
-  - **Jitter:** Menambahkan sedikit waktu acak pada jeda *backoff* supaya ribuan client tidak melakukan *retry* di detik yang sama persis.
-  - **Circuit Breaker:** Seperti sekring listrik—jika persentase kegagalan ke layanan eksternal melewati ambang batas, "putuskan sirkuit" sementara dan langsung kembalikan error/fallback tanpa menunggu *timeout*, lalu coba lagi perlahan setelah beberapa saat.
-- **Konteks di Dunia Kerja:** *"Jangan retry tanpa backoff dan jitter, nanti layanan vendornya makin tumbang kena thundering herd."*
+- **Inti Konsep:**
+  - **Liveness Probe:** Mengecek apakah proses aplikasi masih hidup dan tidak macet total (jika gagal, orchestrator me-*restart* container).
+  - **Readiness Probe:** Mengecek apakah aplikasi siap menerima trafik (misal koneksi DB sudah siap; jika gagal, load balancer menghentikan pengiriman trafik sementara **tanpa** me-restart container).
+- **Konteks di Dunia Kerja:** *"Jangan masukkan cek database pihak ketiga ke liveness probe, nanti DB kedip sebentar malah semua pod ikut restart massal."*
+
+---
+
+## Cold Start & Warm-up
+
+- **Inti Konsep:**
+  - **Cold Start:** Keterlambatan tambahan saat pertama kali menjalankan container atau fungsi *serverless* (misal AWS Lambda) yang sebelumnya sedang tidur, karena runtime dan kode harus dimuat ulang ke memori.
+  - **Warm-up:** Memuat cache, koneksi pool database, atau instance lebih awal sebelum trafik puncak datang.
+
+---
+
+## Single Point of Failure (SPOF) & Blast Radius
+
+- **Inti Konsep:**
+  - **SPOF:** Satu komponen tunggal yang jika mati akan melumpuhkan seluruh sistem karena tidak punya cadangan (*redundancy*).
+  - **Blast Radius:** Seberapa luas dampak kerusakan apabila satu komponen mengalami kegagalan.
+- **Konteks di Dunia Kerja:** *"Menaruh seluruh service di satu zona ketersediaan itu SPOF"* atau *"Kita pisahkan database analytics dari database transaksi untuk memperkecil blast radius."*
+
+---
+
+## Chaos Engineering & Anomaly Detection
+
+- **Inti Konsep:**
+  - **Chaos Engineering:** Praktik sengaja menyuntikkan gangguan terkontrol (mematikan satu pod, menambah latensi jaringan) untuk membuktikan ketahanan sistem sebelum insiden nyata terjadi.
+  - **Anomaly Detection:** Pendeteksian otomatis terhadap lonjakan error, latensi, atau pola trafik tak wajar di luar kebiasaan historis.
 
 ---
 
@@ -90,25 +138,9 @@ Istilah-istilah ini sering muncul saat membahas proses rilis kode ke produksi, i
 
 ---
 
-## Single Point of Failure (SPOF) & Blast Radius
+## Blameless Postmortem & Root Cause Analysis (RCA)
 
 - **Inti Konsep:**
-  - **SPOF:** Satu komponen tunggal yang jika mati akan melumpuhkan seluruh sistem karena tidak punya cadangan (*redundancy*).
-  - **Blast Radius:** Seberapa luas dampak kerusakan apabila satu komponen mengalami kegagalan.
-- **Konteks di Dunia Kerja:** *"Menaruh seluruh service di satu zona ketersediaan itu SPOF"* atau *"Kita pisahkan database analytics dari database transaksi untuk memperkecil blast radius."*
-
----
-
-## Cold Start & Warm-up
-
-- **Inti Konsep:**
-  - **Cold Start:** Keterlambatan tambahan saat pertama kali menjalankan container atau fungsi *serverless* (misal AWS Lambda) yang sebelumnya sedang tidur, karena runtime dan kode harus dimuat ulang ke memori.
-  - **Warm-up:** Memuat cache, koneksi pool database, atau instance lebih awal sebelum trafik puncak datang.
-
----
-
-## Infrastructure as Code (IaC) & Immutable Infrastructure
-
-- **Inti Konsep:**
-  - **IaC:** Mengelola server, jaringan, dan database melalui file konfigurasi berkode (seperti Terraform/OpenTofu) yang bisa di-review dan di-versioning di Git, bukan klik manual di dashboard cloud.
-  - **Immutable Infrastructure:** Kebijakan bahwa server yang sudah berjalan tidak pernah diubah/di-SSH manual; setiap perubahan dilakukan dengan membangun image/server baru dan menggantikan yang lama.
+  - **RCA:** Proses menelusuri penyebab mendasar paling awal dari sebuah insiden produksi—bukan sekadar gejalanya.
+  - **Blameless Postmortem:** Sesi dan dokumen evaluasi setelah insiden yang fokus memperbaiki **celah sistem, proses, dan pengaman (*guardrail*)**, bukan menyalahkan individu yang tidak sengaja menekan tombol salah.
+- **Konteks di Dunia Kerja:** *"Kenapa junior bisa langsung drop tabel produksi? Di postmortem kita bahas cara pasang proteksi izin dan backup otomatis, bukan menyalahkan orangnya."*

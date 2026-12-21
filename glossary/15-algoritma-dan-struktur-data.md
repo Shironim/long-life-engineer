@@ -1,0 +1,33 @@
+# 15. Algoritma & Struktur Data (DSA)
+
+Istilah-istilah di domain ini merangkum **pola algoritma klasik** yang sering muncul pada optimasi performa waktu/memori dan *technical interview*.
+
+> **Batas Domain:** Fokus pada pola algoritma & struktur data abstrak. Materi lengkap dan implementasinya ada di folder [algorithm/](../algorithm/README.md) dan [data-structure/](../data-structure/README.md).
+
+---
+
+## Monotonic Stack / Queue
+
+- **Inti Konsep:** Struktur data *stack* atau *deque* yang selalu dijaga dalam urutan menaik atau menurun (*monotonic*) untuk mencari elemen lebih besar/kecil berikutnya (*next greater/smaller element*) atau nilai maksimum/minimum di dalam *sliding window* dalam waktu `O(n)`.
+- **Konteks di Dunia Kerja:** *"Hitung durasi hingga lonjakan harga berikutnya untuk tiap titik data dalam satu kali jalan `O(n)` pakai monotonic stack."*
+
+---
+
+## Knapsack (0/1 & Unbounded)
+
+- **Inti Konsep:** Pola *Dynamic Programming* untuk memilih kombinasi item bernilai maksimum di bawah batas kapasitas `W` (setiap item hanya boleh diambil maksimal sekali pada **0/1 Knapsack**, atau tanpa batas pada **Unbounded Knapsack**).
+- **Konteks di Dunia Kerja:** *"Masalah optimasi alokasi kuota budget atau packing paket dengan kapasitas tetap itu variasi 0/1 Knapsack."*
+
+---
+
+## Sweep Line
+
+- **Inti Konsep:** Mengubah daftar rentang `[start, end)` menjadi event titik terpisah (`+1` saat mulai, `-1` saat selesai), mengurutkannya, lalu menyapunya dari kiri ke kanan untuk menghitung tumpang-tindih atau konkurensi puncak dalam waktu `O(n log n)`.
+- **Konteks di Dunia Kerja:** *"Untuk menghitung jumlah maksimum room atau user aktif bersamaan dari log sesi, cukup pakai Sweep Line `O(n log n)`."*
+
+---
+
+## Kadane's Algorithm
+
+- **Inti Konsep:** Algoritma linier untuk mencari jumlah *subarray* berurutan terbesar (*maximum subarray sum*) dalam `O(n)` waktu dan `O(1)` memori meskipun array mengandung bilangan negatif.
+- **Konteks di Dunia Kerja:** *"Untuk mencari jendela periode beruntun dengan profit kumulatif tertinggi dari daftar untung-rugi harian, pakai Kadane."*

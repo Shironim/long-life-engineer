@@ -1,6 +1,8 @@
-# 09. Game Dev, Multiplayer Netcode & Real-Time Graphics
+# 17. Game Dev, Multiplayer Netcode & Real-Time Graphics
 
-Istilah-istilah ini adalah bahasa presisi untuk membangun game atau aplikasi interaktif real-time yang terasa responsif, memuaskan (*juicy*), stabil di jaringan, dan berjalan mulus di 60–120 FPS.
+Istilah-istilah di domain ini adalah bahasa presisi untuk membangun game atau aplikasi interaktif real-time yang terasa responsif, memuaskan (*juicy*), stabil di jaringan, dan berjalan mulus di 60–120 FPS.
+
+> **Batas Domain:** Fokus pada pengembangan game, simulasi deterministik/netcode, rendering real-time, audio spasial, dan QA grafis. Untuk prinsip UI/UX umum dan hukum kognitif, lihat [12. UI/UX Design, Visual Craft & Hukum UX](12-ui-ux-design-dan-hukum-ux.md).
 
 ---
 
@@ -23,8 +25,7 @@ Istilah-istilah ini adalah bahasa presisi untuk membangun game atau aplikasi int
 - **Gerak & Lompatan:** **Acceleration / Deceleration (Friction) Curves**, **Air Control** (kendali di udara), **Variable Jump Height** (lepas tombol cepat = lompat pendek), **Apex Hang / Gravity Modulation** (melayang sejenak di puncak lompatan), **Fast Fall**, dan **Momentum Preservation**.
 - **Kamera:** **Camera Lead / Look-Ahead** (kamera bergeser sedikit ke arah pandangan/gerak karakter) dan **Camera Damping / Smoothing**.
 - **Animasi:** **Animation Cancelling** (memotong animasi serangan dengan *dodge*), **Anticipation / Follow-Through / Overshoot**, **Squash and Stretch**, **Easing Curves**, **Root Motion**, **Motion Matching**, **Inverse Kinematics (IK) / Foot Planting** (kaki menapak pas di permukaan miring), **Procedural Animation**, dan **Ragdoll / Active Ragdoll**.
-- **Kontrol & Kejelasan:** **Aim Assist / Magnetism**, **Input Dead Zones / Response Curves**, **Turn Rate / Sensitivity Curves**, serta **Readability / Telegraphing** (serangan musuh memberi tanda visual jelas sebelum mengenai pemain).
-- **Responsiveness Umum:** **Perceived Latency**, **Optimistic UI**, **Graceful Degradation**, **Progressive Enhancement**, **Skeleton Screens**, **Instant Feedback**, **Debounce / Throttle**, **Prefetching**, dan **Loading Masking** (menyembunyikan loading di balik lift, koridor sempit, atau fade).
+- **Kontrol & Kejelasan:** **Aim Assist / Magnetism**, **Input Dead Zones / Response Curves**, **Turn Rate / Sensitivity Curves**, **Readability / Telegraphing** (serangan musuh memberi tanda visual jelas sebelum mengenai pemain), dan **Loading Masking** (menyembunyikan loading di balik lift, koridor sempit, atau fade).
 
 ---
 
@@ -32,7 +33,7 @@ Istilah-istilah ini adalah bahasa presisi untuk membangun game atau aplikasi int
 
 ### Core Loop, Meta Loop, Flow, & Emergence
 - **Inti Konsep:**
-  - **Core Loop:** Siklus aktivitas utama yang diulang tiap menit (misal: *eksplorasi -> bertarung -> loot -> upgrade*).
+  - **Core Loop:** Siklus aktivitas utama yang diulang tiap menit (misal: *eksplorasi → bertarung → loot → upgrade*).
   - **Meta Loop:** Siklus kemajuan jangka panjang antar-sesi (buka karakter baru, naik rank, bangun markas).
   - **Flow:** Kondisi psikologis pemain tenggelam penuh karena tantangan seimbang dengan kemampuan (**Mastery Curve** & **Difficulty Curve / Pacing**).
   - **Emergence & Systemic Design:** Aturan-aturan sederhana (api membakar kayu, angin meniup api) yang berinteraksi menghasilkan situasi tak terduga tanpa perlu di-script satu per satu.
@@ -40,7 +41,7 @@ Istilah-istilah ini adalah bahasa presisi untuk membangun game atau aplikasi int
 ### Motivasi, Navigasi Dunia, & Interface Game
 - **Motivasi & Pilihan:** **Variable Reward**, **Intrinsic vs Extrinsic Motivation**, **Rubber-Banding (Difficulty)** (AI menyesuaikan agar balapan tetap ketat), **Risk vs Reward**, **Meaningful Choice**, **Player Agency & Expression**, **Sandbox / Toybox**, **Social Presence**, **Collections / Completionism**, **Daily Rhythm**, **Photo Mode**, dan **Replayability**.
 - **World & Onboarding:** **Environmental Storytelling**, **Ambient Life**, **Points of Interest Density**, **Weenies / Landmarks** (objek tinggi sebagai magnet navigasi), **Golden Path**, **Breadcrumbing**, **FTUE / Onboarding**, **Teach by Doing**, **Discoverability / Secrets**, dan **Diegetic UI** (elemen UI yang hadir nyata di dalam dunia game, misal indikator peluru di bodi senjata).
-- **Interface & Wayfinding:** **Minimap / Compass**, **Waypoints / Markers**, **Contextual Prompts**, **Controller Navigation / Focus States**, **Legibility (Readable Text at Distance)**, **Safe Area / Overscan**, **Accessibility** (remapping tombol, subtitle, mode buta warna, *motion comfort*), dan **Localization** (ditambah prinsip UX: *Progressive Disclosure*, *Information Scent*, *Visual Hierarchy*, *Gestalt*, *Fitts/Hick's Law*, *Recognition over Recall*, *Mental Model*).
+- **Interface & Wayfinding:** **Minimap / Compass**, **Waypoints / Markers**, **Contextual Prompts**, **Controller Navigation / Focus States**, **Legibility (Readable Text at Distance)**, **Safe Area / Overscan**, **Accessibility** (remapping tombol, subtitle, mode buta warna, *motion comfort*), dan **Localization**.
 
 ---
 

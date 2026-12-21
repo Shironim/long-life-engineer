@@ -1,0 +1,55 @@
+# 14. Kolaborasi, Git & Produk
+
+Istilah-istilah di domain ini adalah bahasa kerja tim engineering sehari-hari pada **version control Git**, **code review**, **dokumentasi keputusan teknis**, dan **pengambilan keputusan produk/delivery**.
+
+> **Batas Domain:** Fokus pada alur kolaborasi Git dan manajemen produk. Pengujian & verifikasi ada di [10. Testing & Verification Engineering](10-testing-dan-verification-engineering.md), evaluasi insiden produksi (*Blameless Postmortem / RCA*) ada di [08. DevOps, Cloud, CI/CD & Observability](08-devops-cloud-dan-observability.md), dan kontrak *breaking change* API ada di [03. Backend & API Design](03-backend-dan-api-design.md).
+
+---
+
+## A. Git, Code Review & Keputusan Teknis
+
+### Code Review: LGTM, Nitpick (Nit), & Blocker
+- **Inti Konsep:** Singkatan dan level komentar yang biasa dipakai saat mengulas kode rekan kerja:
+  - **LGTM (*Looks Good To Me*):** Kode sudah oke dan disetujui untuk di-*merge*.
+  - **Nit / Nitpick:** Komentar kecil bersifat opsional (gaya penulisan, penamaan variabel yang sedikit lebih rapi) yang **tidak menahan** PR untuk di-*merge*.
+  - **Blocker / Must-Fix:** Masalah serius (bug logika, celah keamanan, potensi crash) yang **wajib diperbaiki** sebelum PR boleh digabung.
+- **Konteks di Dunia Kerja:** *"Nit: nama fungsi ini bisa lebih jelas, tapi selebihnya LGTM!"*
+
+### Merge vs Squash vs Rebase
+- **Inti Konsep:** Tiga cara menggabungkan riwayat commit di Git:
+  - **Merge Commit:** Menggabungkan branch fitur ke `main` sambil mempertahankan seluruh riwayat commit asli dan membuat 1 commit penggabungan baru.
+  - **Squash and Merge:** Merangkum puluhan commit kecil di branch fitur (*"wip"*, *"fix typo"*) menjadi **satu commit bersih** di `main`.
+  - **Rebase:** Memindahkan dasar (*base*) commit branch fitur ke ujung terbaru `main` agar riwayat Git lurus tanpa percabangan berantakan.
+- **Konteks di Dunia Kerja:** *"Di repo ini kita pakai Squash and Merge supaya history di `main` bersih satu PR satu commit."*
+- **Aturan Emas:** Jangan pernah melakukan *rebase* pada branch bersama yang sudah dipakai orang lain (seperti `main`).
+
+### Git Hooks (`pre-commit`, `commit-msg`, `pre-push`)
+- **Inti Konsep:** Skrip otomatis yang dijalankan Git di lokal pada momen tertentu: `pre-commit` (sebelum commit dibuat—format/lint cepat/secret scan), `commit-msg` (validasi format pesan commit), dan `pre-push` (sebelum push—pemeriksaan paritas CI seperti typecheck/test).
+- **Contoh Tool:** `lefthook` (lintas bahasa, cepat, paralel).
+
+### Conventional Commits
+- **Inti Konsep:** Konvensi format pesan commit terstruktur (`feat(scope): subject`, `fix(auth): ...`, `refactor: ...`, `chore: ...`) untuk memudahkan pelacakan riwayat, *changelog* otomatis, dan penentuan versi rilis (*semantic versioning*).
+- **Konteks di Dunia Kerja:** *"Commit `update stuff` ditolak hook `commit-msg`; pakai format Conventional Commits."*
+
+### RFC (Request for Comments) & ADR (Architecture Decision Record)
+- **Inti Konsep:**
+  - **RFC:** Dokumen proposal desain teknis yang dibagikan sebelum coding dimulai agar tim bisa memberi masukan, menemukan celah, dan menyepakati pendekatan terbaik.
+  - **ADR:** Catatan singkat permanen di repositori yang mendokumentasikan **keputusan arsitektur penting**, konteks masalahnya, opsi yang dipertimbangkan, serta konsekuensinya—agar developer 2 tahun lagi tahu *kenapa* dulu memilih X.
+- **Konteks di Dunia Kerja:** *"Karena perubahan ini berdampak ke lintas tim, tolong tulis RFC singkat dulu sebelum implementasi."*
+
+---
+
+## B. Produk & Delivery
+
+### MVP, Proof of Concept (PoC), & Spike
+- **Inti Konsep:** Tiga istilah eksperimen dengan tujuan berbeda:
+  - **PoC (*Proof of Concept*):** Kode buangan kecil untuk membuktikan apakah suatu ide teknis **mungkin dilakukan** (misal menguji apakah library PDF tertentu bisa berjalan di server kita).
+  - **Spike:** Tugas riset berbatas waktu (*time-boxed*, misal 1–2 hari) di Agile untuk mengurangi ketidakpastian sebelum tim bisa memperkirakan estimasi kerja.
+  - **MVP (*Minimum Viable Product*):** Produk versi paling ringkas yang **layak dipakai pengguna nyata** untuk menguji nilai bisnisnya di pasar.
+- **Konteks di Dunia Kerja:** *"Sebelum bikin sistem penuh, kita bikin PoC atau spike 2 hari dulu buat cek limit API vendornya."*
+
+### Scope Creep & Trade-off
+- **Inti Konsep:**
+  - **Scope Creep:** Bertambahnya permintaan fitur atau detail di tengah jalan secara perlahan tanpa penyesuaian tenggat waktu atau sumber daya, hingga proyek molor.
+  - **Trade-off:** Kesadaran bahwa dalam rekayasa perangkat lunak hampir tidak ada solusi sempurna—memilih keunggulan di satu sisi (misal kecepatan pengembangan atau konsistensi ketat) sering mengorbankan sisi lain (misal performa atau fleksibilitas).
+- **Konteks di Dunia Kerja:** *"Permintaan ekspor Excel ini masuk scope creep; kita masukkan ke fase 2 saja."* atau *"Trade-off pakai NoSQL di sini adalah kita kehilangan join yang mudah, tapi dapat write throughput tinggi."*
