@@ -36,6 +36,9 @@ Untuk melihat contoh nyata penggunaan istilah di atas saat mengarahkan coding ag
 - [02. Backend & Arsitektur](use-cases/02-backend-dan-arsitektur.md)
 - [03. AI & RAG Debugging](use-cases/03-ai-dan-rag-debugging.md)
 - [04. Game Feel & Interaksi Real-Time](use-cases/04-game-feel-dan-interaksi.md)
+- [05. Static Gates, Hygiene & Security Audit](use-cases/05-static-gates-dan-security-audit.md)
+- [06. Testing, Verification & Anti-Ilusi AI](use-cases/06-testing-dan-verification-playbook.md)
+- [07. Database, Data Pipeline & Operasional Produksi](use-cases/07-database-data-dan-observability.md)
 
 ---
 

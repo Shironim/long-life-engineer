@@ -10,6 +10,9 @@ Kumpulan skenario nyata cara menggunakan istilah teknis dari glosarium untuk **m
 | 02 | [Backend & Arsitektur](02-backend-dan-arsitektur.md) | Webhook & pembayaran idempotent, refactor menuju Clean/Modular Monolith, N+1 & Cache Stampede |
 | 03 | [AI & RAG Debugging](03-ai-dan-rag-debugging.md) | Mengatasi halusinasi & context rot, mengamankan agent dari Lethal Trifecta, membangun Evals |
 | 04 | [Game Feel & Interaksi Real-Time](04-game-feel-dan-interaksi.md) | Kontrol responsif & game feel, menyembunyikan lag di multiplayer netcode |
+| 05 | [Static Gates, Hygiene & Security Audit](05-static-gates-dan-security-audit.md) | Legacy retrofit/baseline quarantine, review blocker PR, Boundary DAG & OpenAPI drift, audit SAST/SCA/supply-chain/IDOR |
+| 06 | [Testing, Verification & Anti-Ilusi AI](06-testing-dan-verification-playbook.md) | Contract-first oracle & BVA, mutation testing vs test theater, reward hacking & test-modification gate, characterization/PBT, concurrency & saga |
+| 07 | [Database, Data Pipeline & Operasional Produksi](07-database-data-dan-observability.md) | Zero-downtime migration & DDL lock lint, MVCC/bloat/PgBouncer, CDC/Lakehouse/WAP, liveness vs readiness, SLO & blameless postmortem |
 
 ---
 
