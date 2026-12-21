@@ -32,13 +32,14 @@ Kumpulan istilah teknis yang sering muncul di *code review*, diskusi arsitektur,
 
 Untuk melihat contoh nyata penggunaan istilah di atas saat mengarahkan coding agent, melakukan *code/design review*, atau berdiskusi arsitektur (dan untuk menambah skenario baru secara terstruktur), buka folder **[Use Cases & Playbook](use-cases/README.md)**:
 
-- [01. UI & Product Prompting](use-cases/01-ui-dan-product-prompting.md)
+- [01. UI/UX Design & Product Prompting](use-cases/01-ui-dan-product-prompting.md)
 - [02. Backend & Arsitektur](use-cases/02-backend-dan-arsitektur.md)
 - [03. AI & RAG Debugging](use-cases/03-ai-dan-rag-debugging.md)
 - [04. Game Feel & Interaksi Real-Time](use-cases/04-game-feel-dan-interaksi.md)
 - [05. Static Gates, Hygiene & Security Audit](use-cases/05-static-gates-dan-security-audit.md)
 - [06. Testing, Verification & Anti-Ilusi AI](use-cases/06-testing-dan-verification-playbook.md)
 - [07. Database, Data Pipeline & Operasional Produksi](use-cases/07-database-data-dan-observability.md)
+- [08. Frontend Engineering](use-cases/08-frontend-engineering-playbook.md)
 
 ---
 
