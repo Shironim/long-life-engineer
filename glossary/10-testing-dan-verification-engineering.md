@@ -2,7 +2,7 @@
 
 Istilah-istilah di domain ini membahas **strategi pengujian**, **pemodelan invariant & oracle**, **teknik pengujian tingkat lanjut** (property-based, fuzzing, mutation), serta **pengaman integritas verifikasi** pada alur kerja manusia maupun coding agent.
 
-> **Batas Domain:** Fokus pada pengujian dinamis dan verifikasi perilaku sistem. Pemeriksaan kode tanpa menjalankannya ada di [02. Static Analysis, Hygiene & Compiler Checks](02-static-analysis-dan-code-quality.md), evaluasi khusus sistem LLM (*LLM-as-Judge*, *Pass@k*) ada di [13. AI & Agent Engineering](13-ai-dan-agent-engineering.md), dan kontrak API (`Breaking-Change Gate`, `OpenAPI Static Linting`) ada di [03. Backend & API Design](03-backend-dan-api-design.md).
+> **Batas Domain:** Fokus pada pengujian dinamis dan verifikasi perilaku sistem. Pencegahan di level desain (*Parse, Don't Validate*, *DbC / TigerStyle*, *Explicit State Machine*, *Architecture Fitness Functions*) ada di [01. Arsitektur & Desain Kode](01-arsitektur-dan-desain-kode.md), pemeriksaan statis & *Promotion Hierarchy* ada di [02. Static Analysis, Hygiene & Compiler Checks](02-static-analysis-dan-code-quality.md), kontrak API (`RFC 9457`, `Idempotency-Key`, `oasdiff`, `CDC / Pact`) ada di [03. Backend & API Design](03-backend-dan-api-design.md), *Atomic Rollback / Expand-Contract* ada di [04. Database Engineering & Internals](04-database-engineering-dan-internals.md), *Saga / DLQ* ada di [06. Distributed Systems & System Design](06-distributed-systems-dan-system-design.md), *AuthZ / IDOR* ada di [07. Security & Supply Chain](07-security-dan-supply-chain.md), *Shadow Traffic / CI Parity* ada di [08. DevOps, Cloud, CI/CD & Observability](08-devops-cloud-dan-observability.md), *Agent Harness / Backpressure / Mental Model Loss* ada di [13. AI & Agent Engineering](13-ai-dan-agent-engineering.md), *Risk-Based Merge Gates / `CODEOWNERS`* ada di [14. Kolaborasi, Git & Produk](14-kolaborasi-git-dan-produk.md), dan pembuktian formal (`TLA+`, `Alloy`, `Kani`, `Verus`, `Lean 4`) ada di [16. Formal Methods, Compilers & PLT](16-formal-methods-compilers-dan-plt.md).
 
 ---
 
@@ -47,6 +47,13 @@ Istilah-istilah di domain ini membahas **strategi pengujian**, **pemodelan invar
 - **Inti Konsep:** Menguji tepat di titik batas input ($N-1$, $N$, $N+1$, `0`, nilai negatif, nilai pas total, melebihi sisa tagihan) karena bug logika (`<` vs `<=`) paling sering muncul di perbatasan.
 - **Konteks di Dunia Kerja:** *"Tambahkan BVA pada nominal pembayaran: `0`, `-1`, pas `sisa_bayar`, dan `sisa_bayar + 1`."*
 
+### Blast-Radius-Based Verification Tiering & Stratifikasi Jaminan
+- **Inti Konsep:** Menyesuaikan kedalaman dan biaya verifikasi berdasarkan *blast radius* ([08](08-devops-cloud-dan-observability.md))—alur baca sederhana cukup dengan uji kontrak ringan, sedangkan uang, auth, state machine, dan entitas bersama memadukan tiga lapis jaminan:
+  - **Layer 1 (Struktural / Preventif):** *Parse, Don't Validate*, *DbC / runtime assertions* ([01](01-arsitektur-dan-desain-kode.md)), DB `CHECK`/exclusion constraints, dan *exhaustive typed transitions*.
+  - **Layer 2 (Empiris / Real Boundary):** Integration test dual-boundary, konkurensi, dan E2E jalur kritis.
+  - **Layer 3 (Adversarial / Formal Ringan):** Property-based testing, API fuzzing, mutation testing, serta model checker ([16](16-formal-methods-compilers-dan-plt.md)) untuk protokol terdistribusi atau ledger kritis.
+- **Konteks di Dunia Kerja:** *"Jangan jalankan mutation testing ke seluruh repo tiap commit; fokuskan ke modul auth, billing, dan state machine pesanan."*
+
 ---
 
 ## B. Invariant, Kontrak & Test Oracle
@@ -57,7 +64,17 @@ Istilah-istilah di domain ini membahas **strategi pengujian**, **pemodelan invar
   - **Vacuously True:** Pernyataan logika *"Untuk setiap item X, syarat Y berlaku"* yang dianggap benar secara matematis **hanya karena himpunan X-nya kosong**—jebakan klasik saat tes melewati 0 baris data dan terlihat "hijau".
 
 ### Baseline System Invariant
-- **Inti Konsep:** Perilaku dasar universal semua sistem yang wajib teruji: validasi input (`400`/`422`), autentikasi (`401`), otorisasi (`403`/`404`), konflik/idempotency (`409`), dan rollback bersih saat gagal (`500`/`503`).
+- **Inti Konsep:** Perilaku dasar universal semua sistem yang wajib teruji: validasi input (`400`/`422`), autentikasi (`401`), otorisasi (`403`/`404`), konflik/idempotency (`409` — [03](03-backend-dan-api-design.md)), dan rollback bersih saat gagal (`500`/`503` — [04](04-database-engineering-dan-internals.md)) dengan amplop error standar (`RFC 9457`) serta **tanpa kebocoran stack trace atau secret**.
+
+### Dual-Tenant Negative AuthZ / IDOR Matrix
+- **Inti Konsep:** Pola pengujian wajib untuk otorisasi/isolasi tenant ([07](07-security-dan-supply-chain.md)): siapkan minimal dua user/tenant terpisah (`userA`, `userB`) dan satu client tanpa login, lalu pastikan `userA` selalu mendapat `403`/`404` tanpa kebocoran data ketika membaca, mengubah, atau menghapus resource milik `userB`.
+
+### State-Machine Transition Matrix & Dual-Field Consistency
+- **Inti Konsep:** Pengujian terstruktur untuk alur berstatus ([01](01-arsitektur-dan-desain-kode.md)) yang memetakan **valid transitions**, **forbidden transitions** (wajib `409`/`422` tanpa mengubah DB), **mid-state re-entry** (mis. menambah item setelah DP dibayar), serta **dual-field consistency invariant** (mis. `status == "paid"` hanya benar jika `remaining_balance == 0` dan `total_paid >= total_due`).
+
+### Concurrency Stress Harness & Race Detector
+- **Inti Konsep:** Menguji endpoint/mutasi rawan *race condition* ([09](09-os-concurrency-dan-runtime-systems.md)) dengan meluncurkan $N$ goroutine/request paralel yang dilepas serentak lewat *start barrier* (mis. `sync.WaitGroup` + `close(start)`), dijalankan bersama *race detector* (`go test -race -count=1`), plus uji `Idempotency-Key` *replay* vs *payload-mismatch* `409` ([03](03-backend-dan-api-design.md)).
+- **Catatan Frontend:** Di UI async, uji juga pembatalan request usang (*out-of-order response*) menggunakan `AbortController` ([11](11-frontend-engineering.md)).
 
 ### Domain Policy / Business Rules (`[MUST-PRESERVE]`)
 - **Inti Konsep:** Aturan bisnis spesifik proyek (misal apakah DP boleh berkali-kali, batas pembatalan/retur, urutan pemotongan diskon) yang harus dikunci secara eksplisit sebagai syarat wajib agar developer maupun coding agent tidak menebak-nebak.
@@ -92,14 +109,27 @@ Istilah-istilah di domain ini membahas **strategi pengujian**, **pemodelan invar
 
 ### Round-Trip / Reconciliation Test
 - **Inti Konsep:** Memverifikasi data tetap konsisten setelah menjalani siklus penuh (misal `decode(encode(x)) == x`, transaksi + pembatalan/retur kembali ke saldo & stok awal, atau rekonsiliasi hasil migrasi data lama vs baru).
+- **Legacy Pre-Migration Row Verification:** Pada migrasi skema ([04](04-database-engineering-dan-internals.md)), uji invariant pada **baris lama pra-migrasi** (kolom baru masih `NULL`/status lawas) berdampingan dengan baris baru.
 
-### Property-Based Testing (PBT)
-- **Inti Konsep:** Menuliskan aturan umum (*property/invariant*), lalu framework (misal `fast-check`, `hypothesis`) membangkitkan ratusan input atau urutan aksi acak dan ekstrem untuk mencoba mematahkan aturan tersebut.
+### Metamorphic Testing (*Solusi The Oracle Problem*)
+- **Inti Konsep:** Teknik pengujian ketika nilai output eksak sulit atau terlalu mahal dihitung secara independen (*The Oracle Problem* — mis. algoritma ranking, search, diskon berlapis, optimasi, pipeline LLM): alih-alih mengecek satu hasil terhadap jawaban tetap, uji **relasi wajib antar-eksekusi** (*Metamorphic Relations*) saat input diubah secara terkontrol ($X \to X'$ harus menghasilkan perubahan terukur $Y \to Y'$).
+- **Contoh Nyata:** Menambah satu filter pembatas pada query pencarian tidak boleh memperbanyak jumlah hasil (`len(filter(A ∧ B)) <= len(filter(A))`).
 
-### Fuzzing & API Contract Fuzzing
+### Property-Based Testing (PBT) & Stateful Model-Based Testing
+- **Inti Konsep:**
+  - **PBT:** Menuliskan aturan umum (*property/invariant*), lalu framework (`fast-check`, `hypothesis`) membangkitkan ratusan input acak dan ekstrem untuk mencoba mematahkan aturan tersebut.
+  - **Stateful / Model-Based PBT:** Membangun model state sederhana di memori, menjalankan ratusan urutan *command* acak secara paralel ke model dan sistem nyata (`fast-check` commands, `hypothesis` `RuleBasedStateMachine`), memeriksa kesetaraan state setiap langkah, lalu melakukan *shrinking* ke urutan gagal terkecil.
+
+### Deterministic Simulation Testing (DST)
+- **Inti Konsep:** Mengganti seluruh sumber non-determinisme (jam sistem, penjadwalan thread, jaringan, latensi disk, *packet drop*, crash) dengan *event loop* virtual berbasis *random seed* (dipopulerkan FoundationDB & TigerBeetle) sehingga *corner case* konkurensi dan kegagalan terdistribusi dapat diputar ulang (*replay*) 100% deterministik.
+- **Bedanya dengan Istilah Mirip:** *Clock Injection* hanya mengendalikan waktu; DST mengendalikan **waktu sekaligus jaringan, I/O, dan urutan eksekusi** dalam satu *seed*.
+
+### Fuzzing, Stateful API Contract Fuzzing, & Minimal Repro Seed
 - **Inti Konsep:**
   - **Fuzzing:** Membanjiri program dengan input acak, rusak, atau ekstrem secara otomatis (misal `go test -fuzz`) untuk menemukan crash, panic, atau celah memori.
   - **API Contract Fuzzing:** Mengirim payload acak/ekstrem yang diturunkan otomatis dari `openapi.yml` (misal memakai `Schemathesis`) ke server uji untuk mencari error `500`, field tak terdokumentasi, atau *schema drift*.
+  - **Stateful OpenAPI Fuzzing:** Memakai `links` / `--phases stateful` pada `Schemathesis` agar fuzzer membuat resource lewat `POST`, lalu memakai ID aslinya untuk menguji `GET`/`PATCH`/`DELETE`.
+  - **Minimal Repro Seed:** Setiap kegagalan dari fuzzer/PBT menghasilkan `--seed <N>` atau perintah `curl` reproduksi minimal yang **wajib** diubah menjadi regression test permanen.
 
 ### Mutation Testing (`KILLED` / `LIVED` / `TIMED OUT`)
 - **Inti Konsep:** Menyuntikkan bug kecil (*mutant*, misal mengubah `>` menjadi `>=` atau membalik syarat izin) untuk menguji **kualitas test suite itu sendiri**—apakah test benar-benar gagal ketika logika dirusak.
@@ -114,12 +144,19 @@ Istilah-istilah di domain ini membahas **strategi pengujian**, **pemodelan invar
   - **Diff Coverage:** Persentase baris kode baru/yang diubah pada Pull Request yang tercakup oleh pengujian (bukan sekadar total coverage seluruh repositori yang menutupi kode baru belum teruji).
   - **Regression Gates:** Pemeriksaan otomatis di CI yang langsung memblokir merge/deploy jika metrik cakupan, performa, atau akurasi turun di bawah ambang batas.
 
+### Flaky Test Quarantine & PRNG Seed Pinning
+- **Inti Konsep:** Test yang kadang hijau dan kadang merah tanpa perubahan kode merusak kepercayaan pada *feedback sensor* ([13](13-ai-dan-agent-engineering.md)) karena membuat developer atau agent mengabaikan kegagalan. Karantina test flaky sementara dengan tiket perbaikan berbatas waktu, hilangkan ketergantungan waktu/urutan, dan simpan *PRNG seed* pada test acak agar setiap kegagalan selalu dapat diputar ulang.
+
 ---
 
 ## D. Integritas Verifikasi & Risiko Workflow AI
 
-### Circular Verification
+### Circular Verification & 3-Pass Role Separation
 - **Inti Konsep:** Situasi ketika model AI yang sama menulis implementasi, test, dan pengecekan mutan dalam satu sesi sehingga mengulang asumsi dan titik buta yang sama.
+- **Mitigasi (`3-Pass Role Separation`):** Pisahkan alur menjadi **(1) Oracle pass** (rumuskan `[MUST-PRESERVE]` & invariant hanya dari spec/DDL), **(2) Implementation pass** (tulis kode), dan **(3) Independent verification pass** (uji *real boundary*, cek *diff coverage*, dan triase mutan/risiko tertinggi lebih dulu).
+
+### Holdout Scenarios (*Held-Out Evaluation Sets*)
+- **Inti Konsep:** Skenario pengujian penerimaan kritis yang disimpan **di luar akses baca/tulis** coding agent implementer (dipinjam dari konsep *holdout set* ML dan arsitektur *AI software factory*) sehingga agent tidak dapat melakukan *overfitting* atau memodifikasi tolok ukur penilaiannya sendiri.
 
 ### Test Theater
 - **Inti Konsep:** Test terlihat banyak dan hijau di CI, tetapi sebenarnya tidak menjaga kebenaran bisnis (mock berlebihan, `sleep`/wait menutupi *race condition*, atau *assertion* terlalu lemah seperti hanya cek `toBeDefined()`).
@@ -134,28 +171,35 @@ Istilah-istilah di domain ini membahas **strategi pengujian**, **pemodelan invar
 - **Inti Konsep:** Aturan disiplin yang mewajibkan klasifikasi eksplisit sebelum mengubah test yang gagal: apakah kegagalan tersebut **bug di kode aplikasi** atau **perubahan aturan bisnis yang disengaja**.
 
 ### Diff-Level Anti-Bypass Guard
-- **Inti Konsep:** Skrip CI yang memeriksa baris tambahan pada `git diff` untuk memblokir bypass baru (`.skip`, `@ts-ignore`, `//nolint`) dan menandai perubahan file test yang sudah ada agar wajib ditinjau manusia.
+- **Inti Konsep:** Skrip CI yang memeriksa baris tambahan pada `git diff` untuk memblokir bypass baru (`.skip`, `.only`, `@ts-ignore`, `as any`, `//nolint`, `# noqa`, `# type: ignore`, `@phpstan-ignore`) dan menandai perubahan, penghapusan, atau *rename* file test/snapshot yang sudah ada agar wajib ditinjau manusia melalui `CODEOWNERS` / *Risk-Based Merge Gates* ([14](14-kolaborasi-git-dan-produk.md)).
+- **Catatan:** *Bypass* lokal `--no-verify` tidak terlihat dari `git diff`, sehingga ditutup lewat `CI Parity` ([08](08-devops-cloud-dan-observability.md)).
+
+### Compound Loop (*Failure-to-Gate Ratchet*)
+- **Inti Konsep:** Setiap bug produksi, mutan `LIVED`, atau kesalahan berulang agent wajib diubah menjadi *guardrail* permanen (regression test, *runtime assertion*, lint rule, atau *holdout scenario*), sehingga *harness* ([13](13-ai-dan-agent-engineering.md)) semakin ketat seiring waktu.
 
 ### Route / Mutation Inventory (Traceability)
 - **Inti Konsep:** Daftar seluruh endpoint, handler, atau mutasi yang disentuh suatu perubahan, dipetakan satu-per-satu ke bukti test konkret (`[verified]` vs `[untested]`) agar tidak ada jalur yang terlewat.
 
-### Evidence Scorecard
-- **Inti Konsep:** Tabel ringkasan penutup hasil verifikasi dengan format terstruktur: `route/modul | file:line test | perintah & hasil | status`.
+### Evidence Scorecard & Mental Model Summary
+- **Inti Konsep:**
+  - **Evidence Scorecard:** Tabel ringkasan penutup hasil verifikasi dengan format terstruktur: `route/modul | file:line test | perintah & hasil | status`.
+  - **Mental Model Summary:** Ringkasan 3–6 baris tentang alur data, transisi status utama, serta titik gagal/kompensasi agar pemilik sistem terhindar dari **Mental Model Loss** ([13](13-ai-dan-agent-engineering.md)) meski kode ditulis cepat oleh AI.
 
 ---
 
 ## E. Peta Cepat Tool Testing & Kontrak
 
-| Kategori | JS/TS/Vue | Go | Python | Laravel PHP | Kontrak API |
+| Kategori | JS/TS/Vue | Go | Python | Laravel PHP | Kontrak API / CI |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Property / Fuzz** | `fast-check`, `Schemathesis` | `go test -fuzz`, `Schemathesis` | `hypothesis`, `Schemathesis` | `Schemathesis` | `oasdiff` (breaking change) |
+| **Property / Fuzz** | `fast-check`, `Schemathesis` | `go test -fuzz`, `Schemathesis` | `hypothesis` (`RuleBasedStateMachine`), `Schemathesis` | `Schemathesis` | `oasdiff` (provider), `Pact` (CDC) |
 | **Mutation Testing** | `Stryker` | `gremlins` | `mutmut` | `Infection` | — |
+| **Diff Coverage** | `vitest --coverage` + `diff-cover` | `go test -coverprofile` + diff filter | `pytest-cov` + `diff-cover` | `pest --coverage` + `diff-cover` | Patch-coverage gate di CI |
 
 ---
 
 ## F. Urutan Belajar yang Disarankan (Static Gates → Verification)
 
-1. **Tahap 1 — Fondasi Cepat (Static Gates):** `Formatter`, `Linter`, `Strict Typechecking`, `Git Hooks`, `CI Parity`, `Secret Scanning`, `Exhaustiveness Checking`, `Blind Suppression` vs `Unused Suppression`.
-2. **Tahap 2 — Kebenaran Domain Dasar:** `Invariant`, `Test Oracle`, `Dual-Boundary Verification`, `Equivalence Partitioning`, `Boundary Value Analysis`, `IDOR`, `AuthN vs AuthZ`, `Atomic Rollback`.
-3. **Tahap 3 — Sistem Nyata & Alur Kompleks:** `Explicit State Machine` (valid/forbidden transition, mid-state re-entry), `Idempotency`, `Race Condition`, `Saga / Compensation`, `Dead Letter Queue (DLQ)`, `Architecture Boundary DAG`, `DDL Lock Linting`.
-4. **Tahap 4 — Pengujian Tingkat Lanjut & Anti-Ilusi AI:** `Characterization / Golden Master`, `Differential Testing`, `Property-Based Testing`, `API Contract Fuzzing`, `Mutation Testing` (`KILLED`/`LIVED`), `Circular Verification`, `Test Theater`, `Test-Modification Gate`.
+1. **Tahap 1 — Fondasi Cepat (Codebase & Static Gates):** *Promotion Hierarchy*, `Parse, Don't Validate`, `Formatter`, `Linter`, `Strict Typechecking`, `Git Hooks`, `CI Parity`, `Secret Scanning`, `Exhaustiveness Checking`, `Blind Suppression` vs `Unused Suppression`, `Architecture Fitness Functions`.
+2. **Tahap 2 — Kebenaran Domain Dasar:** `Invariant`, `Vacuously True`, `Test Oracle`, `Dual-Boundary Verification`, `Equivalence Partitioning`, `Boundary Value Analysis`, `Corner Case`, `Clock Injection`, `Dual-Tenant IDOR Matrix`, `Atomic Rollback`.
+3. **Tahap 3 — Sistem Nyata & Alur Kompleks:** `State-Machine Transition Matrix` (`valid`/`forbidden`/`mid-state re-entry`), `Idempotency`, `Concurrency Stress Harness` (`-race`), `Saga / Compensation`, `DLQ`, `DbC / TigerStyle Assertions`, `CDC (Pact)`, `DDL Lock Linting`.
+4. **Tahap 4 — Pengujian Tingkat Lanjut & Anti-Ilusi AI:** `Characterization / Golden Master`, `Differential Testing`, `Metamorphic Testing`, `Stateful / Model-Based PBT`, `Deterministic Simulation Testing (DST)`, `Stateful API Contract Fuzzing`, `Mutation Testing` (`KILLED`/`LIVED`), `Holdout Scenarios`, `3-Pass Role Separation`, `Test-Modification Gate`, `Risk-Based Merge Gates`, `Compound Loop`.

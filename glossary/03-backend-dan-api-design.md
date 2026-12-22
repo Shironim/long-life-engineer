@@ -124,6 +124,14 @@ Istilah-istilah di domain ini membahas **protokol komunikasi antar-aplikasi**, *
 
 ---
 
+## Consumer-Driven Contract Testing (CDC / `Pact`)
+
+- **Inti Konsep:** Pola pengujian kontrak di mana setiap *consumer* (web, mobile, atau service tetangga) mendefinisikan ekspektasi respons nyata yang ia pakai dari *provider*; CI pada *provider* wajib memverifikasi perubahan kode tetap memenuhi seluruh kontrak consumer tersebut.
+- **Konteks di Dunia Kerja:** *"Unit test Service Order hijau, tapi kontrak CDC milik aplikasi kasir gagal karena field `discount_total` berubah dari integer menjadi string."*
+- **Bedanya dengan Istilah Mirip:** `Breaking-Change Gate` (`oasdiff`) membandingkan skema *provider* terhadap **versi lamanya sendiri**; CDC memverifikasi kompatibilitas terhadap **pemakaian aktual setiap consumer**.
+
+---
+
 ## OpenAPI Static Linting & Codegen Drift
 
 - **Inti Konsep:**

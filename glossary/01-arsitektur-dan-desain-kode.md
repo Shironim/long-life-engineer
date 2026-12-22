@@ -72,6 +72,14 @@ Istilah-istilah di domain ini membahas **struktur modul**, **batas tanggung jawa
 
 ---
 
+## Architecture Fitness Functions
+
+- **Inti Konsep:** Pengujian otomatis di CI yang mengukur dan mengunci karakteristik arsitektur (batas lapisan, arah dependensi, ukuran modul, larangan siklus impor) agar arsitektur tidak mengalami *drift* saat kode ditulis cepat oleh banyak kontributor atau coding agent.
+- **Konteks di Dunia Kerja:** *"Selain unit test fitur, kita pasang architecture fitness function supaya modul billing tidak pernah mengimpor ORM milik modul auth."*
+- **Bedanya dengan Istilah Mirip:** *Architecture Boundary DAG* adalah aturan batasnya; *Architecture Fitness Functions* adalah mekanisme uji otomatis yang memverifikasi aturan itu (dan properti arsitektur lainnya) di pipeline CI.
+
+---
+
 ## Circular Dependency
 
 - **Inti Konsep:** Kondisi ketika dua atau lebih modul saling mengimpor satu sama lain (A → B → A atau A → B → C → A), sehingga merusak modularitas, menyulitkan pengujian, dan rawan memicu masalah urutan inisialisasi.
@@ -168,3 +176,19 @@ Istilah-istilah di domain ini membahas **struktur modul**, **batas tanggung jawa
 
 - **Inti Konsep:** Merancang model domain/skema sejak awal dalam bentuk jamak (misal satu `user` memiliki relasi ke banyak `workspaces` atau `roles`) ketika perubahan dari tunggal ke jamak di masa depan berbiaya mahal, tanpa melakukan *over-engineering* berlebihan.
 - **Konteks di Dunia Kerja:** *"Hari ini tiap user baru punya 1 toko, tapi kita buat relasi `memberships` sejak awal supaya ekspansi multi-toko tidak memaksa migrasi besar."*
+
+---
+
+## Parse, Don't Validate (*Make Illegal States Unrepresentable*)
+
+- **Inti Konsep:** Mem-parsing data mentah di batas masuk sistem menjadi tipe domain ketat (misal *Value Object*, *branded type*, *closed union/enum*, atau *decoder* Zod/Pydantic) alih-alih menyebar pemeriksaan `if` ad-hoc di tengah logika bisnis—sehingga state yang tidak sah mustahil direpresentasikan oleh sistem tipe.
+- **Konteks di Dunia Kerja:** *"Jangan kirim `string` mentah untuk nominal uang atau status order ke fungsi inti; parse jadi `Money` dan `OrderStatus` di boundary agar compiler menolak input liar dari kode mana pun."*
+- **Bedanya dengan Istilah Mirip:** *Validasi* hanya menjawab *"apakah data ini sah?"* (lalu tetap meneruskan tipe mentah); *Parsing* mengembalikan bukti terstruktur berupa tipe domain baru yang dijamin sah.
+
+---
+
+## Design by Contract (DbC) & Runtime Assertions (`TigerStyle`)
+
+- **Inti Konsep:** Menanamkan kontrak eksplisit langsung di dalam kode—*preconditions* (syarat masuk), *postconditions* (jaminan keluar), dan *invariants* internal—menggunakan *runtime assertion* berdensitas tinggi (*fail-fast / crash-early*) agar korupsi state langsung terhenti di sumbernya sebelum menyebar ke modul lain.
+- **Konteks di Dunia Kerja:** *"Pada jalur ledger dan stok, pasang assertion invariant sebelum dan sesudah mutasi—lebih baik crash cepat di staging/simulation daripada menyimpan saldo rusak secara diam-diam."*
+- **Contoh Nyata:** Gaya `TigerStyle` (TigerBeetle) yang memeriksa konsistensi indeks, batas memori, dan invariant state machine di dalam setiap jalur kritis, dipadukan dengan pengujian simulasi ([10. Testing & Verification Engineering](10-testing-dan-verification-engineering.md)).

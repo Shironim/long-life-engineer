@@ -154,6 +154,13 @@ Istilah-istilah di domain ini membahas **pemeriksaan kode sumber tanpa menjalank
 
 ---
 
+## Promotion Hierarchy (Hierarki Penegakan Aturan)
+
+- **Inti Konsep:** Prinsip mendorong setiap aturan rekayasa setinggi mungkin ke mekanisme deterministik agar tidak bergantung pada kepatuhan manual atau teks instruksi AI: **1. Codebase** (tipe ketat, *Parse, Don't Validate*, DB `CHECK` constraint — [01](01-arsitektur-dan-desain-kode.md)) → **2. Static Analysis** (linter, typecheck, DAG, `diff-guard`) → **3. Verification** (integration/PBT/mutation — [10](10-testing-dan-verification-engineering.md)) → **4. Prose** (docs, `AGENTS.md`, skills) → **5. Human Review** (paling sempit: keputusan satu arah, kebijakan bisnis, perubahan test — [14](14-kolaborasi-git-dan-produk.md)).
+- **Konteks di Dunia Kerja:** *"Jangan tambah satu paragraf lagi di `CLAUDE.md` untuk melarang import lintas layer—promosikan jadi rule linter atau CI gate."*
+
+---
+
 ## Peta Cepat Tool Static Analysis & Hygiene per Bahasa
 
 | Kategori | JS/TS/Vue | Go | Python | Laravel PHP | Infra / SQL |

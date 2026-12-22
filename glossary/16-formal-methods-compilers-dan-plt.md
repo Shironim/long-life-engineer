@@ -18,6 +18,7 @@ Catatan ringkas konsep teori ilmu komputer tingkat lanjut—*concurrency theory*
 ## Formal Methods & Automata
 
 - **Proof-Carrying Code, Rely-Guarantee, Coinductive Reasoning, Logical Relations, & CEGAR (*Counterexample-Guided Abstraction Refinement*):** Teknik membuktikan secara matematis bahwa program bebas bug tertentu atau memodelkan sistem yang berjalan terus-menerus tanpa henti.
+- **Bounded Model Checkers, SMT Solvers, & LLM-Assisted Proofs (`TLA+`, `Alloy`, `Z3`, `Kani`, `Verus`, `Lean 4`):** Alat pembuktian formal untuk memverifikasi invariant konkurensi, protokol terdistribusi, atau keamanan memori untuk seluruh kemungkinan input (dalam batas ruang state tertentu). Dalam alur kerja AI modern, LLM dapat membantu menulis draft invariant atau sketsa bukti, sementara *solver/verifier* matematis tetap menjadi hakim deterministik yang tidak dapat diakali halusinasi model.
 - **Automata (Büchi Automata, Parity Games, Modal Mu-Calculus, Myhill-Nerode, Stuttering Simulation):** Alat matematis untuk memverifikasi perilaku protokol, sistem reaktif, dan mesin status (*model checking*).
 
 ---

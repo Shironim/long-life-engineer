@@ -174,9 +174,12 @@ Istilah-istilah di domain ini mencakup cara mengarahkan model bahasa (LLM), mera
   - **Computer / Browser Use:** Kemampuan agent mengoperasikan antarmuka grafis atau browser (klik, ketik, baca screenshot) seperti manusia.
   - **Code Execution Sandbox:** Lingkungan terisolasi (container/VM tanpa akses jaringan sensitif) tempat agent aman menjalankan skrip atau kode yang ia tulis sendiri.
 
-### Agent Harness / Scaffolding, Long-Running Tasks, & Checkpointing
+### Agent Harness / Scaffolding, Feedforward vs Feedback, & Compound Loop
 - **Inti Konsep:**
-  - **Agent Harness / Scaffolding:** Seluruh kode pembungkus di sekitar LLM—pengelola loop, *tool runner*, pemotong hasil tool (**Tool Result Truncation**), pengaman batas putaran (**Max Iterations / Loop Guards**), dan manajemen memori.
+  - **Agent Harness / Scaffolding:** Seluruh kode dan lingkungan pembungkus di sekitar LLM ($\text{Agent} = \text{Model} + \text{Harness}$)—pengelola loop, *tool runner*, pemotong hasil tool (**Tool Result Truncation**), pengaman batas putaran (**Max Iterations / Loop Guards**), hook, dan manajemen memori.
+  - **Feedforward Guides vs Feedback Sensors:** Dua arah kendali harness—*Feedforward* mengarahkan sebelum kode ditulis (spec, ADR, `AGENTS.md`, tipe ketat), sedangkan *Feedback* memverifikasi sesudah kode ditulis (compiler, linter, test, browser E2E — lihat [02](02-static-analysis-dan-code-quality.md) dan [10](10-testing-dan-verification-engineering.md)).
+  - **Context-Efficient Backpressure:** Merancang output *test runner*/linter agar sangat ringkas dan berpusat pada kegagalan (menyembunyikan ratusan baris log `PASS`) sehingga agent bisa melakukan *self-correction* tanpa terkena *Context Rot*. *(Berbeda dari **Bounded Backpressure** I/O runtime di [09](09-os-concurrency-dan-runtime-systems.md).)*
+  - **Compound Engineering Loop:** Pola `Plan → Work → Review → Compound`, di mana setiap kesalahan berulang agent atau bug yang lolos diubah menjadi *guardrail* permanen (lint rule, regression test, assertion, atau holdout case) agar harness semakin kuat di siklus berikutnya.
   - **Background Agents & Checkpointing / Resumability:** Agent yang bekerja asinkron di latar belakang untuk **Long-Running Tasks**, sambil menyimpan status di setiap tahap (*checkpoint*) agar bisa dilanjutkan bila terputus.
 
 ---

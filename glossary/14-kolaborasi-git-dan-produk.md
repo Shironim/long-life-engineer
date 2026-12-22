@@ -27,6 +27,12 @@ Istilah-istilah di domain ini adalah bahasa kerja tim engineering sehari-hari pa
 - **Inti Konsep:** Skrip otomatis yang dijalankan Git di lokal pada momen tertentu: `pre-commit` (sebelum commit dibuat—format/lint cepat/secret scan), `commit-msg` (validasi format pesan commit), dan `pre-push` (sebelum push—pemeriksaan paritas CI seperti typecheck/test).
 - **Contoh Tool:** `lefthook` (lintas bahasa, cepat, paralel).
 
+### Risk-Based Merge Gates, `CODEOWNERS`, & Branch Protection
+- **Inti Konsep:** Mekanisme mengarahkan kapasitas *human review* hanya ke perubahan berisiko tinggi (aturan **satu arah** seperti migrasi DB, penghapusan data, `auth`, `billing`, kontrak publik `openapi.yml`, dan perubahan file test/gate):
+  - **Low-Risk PR:** Dapat melaju cepat setelah seluruh *harness* CI dan *holdout checks* hijau.
+  - **High-Risk PR:** Wajib disetujui pemilik domain melalui aturan `CODEOWNERS` dan *required status checks* pada *branch protection* (disertai *Evidence Scorecard* & *Mental Model Summary* — lihat [10](10-testing-dan-verification-engineering.md)).
+- **Konteks di Dunia Kerja:** *"Di era coding agent, reviewer manusia tidak mungkin membaca tiap baris boilerplate; kita kunci `/db/migrations/`, `/auth/`, dan perubahan test via `CODEOWNERS`."*
+
 ### Conventional Commits
 - **Inti Konsep:** Konvensi format pesan commit terstruktur (`feat(scope): subject`, `fix(auth): ...`, `refactor: ...`, `chore: ...`) untuk memudahkan pelacakan riwayat, *changelog* otomatis, dan penentuan versi rilis (*semantic versioning*).
 - **Konteks di Dunia Kerja:** *"Commit `update stuff` ditolak hook `commit-msg`; pakai format Conventional Commits."*

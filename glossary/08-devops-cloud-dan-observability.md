@@ -66,6 +66,16 @@ Istilah-istilah di domain ini membahas **pipeline otomasi CI/CD**, **container &
 
 ---
 
+## Shadow Traffic & Traffic Replay
+
+- **Inti Konsep:**
+  - **Shadow Traffic (Dark Launching):** Menggandakan trafik produksi nyata ke layanan versi baru secara diam-diam tanpa mengirimkan responsnya ke pengguna, lalu membandingkan output dan error-nya terhadap versi lama (*differential check* di produksi).
+  - **Traffic Replay:** Memutar ulang rekaman trafik produksi historis ke lingkungan uji/staging sebelum deploy untuk menguji perilaku refactor pada pola input dunia nyata.
+- **Konteks di Dunia Kerja:** *"Sebelum migrasi kalkulator harga hasil refactor AI ke produksi, kita jalankan shadow traffic 24 jam dan bandingkan selisih nominalnya."*
+- **Bedanya dengan Istilah Mirip:** *Shadow Mode* untuk prompt/model LLM dibahas di [13. AI & Agent Engineering](13-ai-dan-agent-engineering.md); *Shadow Traffic* di sini berlaku untuk memverifikasi kode layanan produksi secara umum.
+
+---
+
 ## Feature Flag (Feature Toggle)
 
 - **Inti Konsep:** Sakelar konfigurasi (biasanya di database atau layanan config) yang memungkinkan tim menyalakan, mematikan, atau mengarahkan fitur tertentu ke segmen pengguna tertentu **tanpa perlu deploy ulang kode**.
