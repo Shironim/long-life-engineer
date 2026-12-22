@@ -4,6 +4,13 @@ const completed = shallowRef<Set<string>>(new Set())
 const lastRead = shallowRef<string | null>(null)
 const theme = shallowRef<'light' | 'dark'>('light')
 
+function applyTheme(next: 'light' | 'dark'): void {
+  document.documentElement.dataset.theme = next
+  document.documentElement.classList.toggle('dark', next === 'dark')
+  const meta = document.querySelector('meta[name="theme-color"]')
+  if (meta) meta.setAttribute('content', next === 'dark' ? '#151926' : '#f6f8fc')
+}
+
 function readStored(): void {
   try {
     const ids = JSON.parse(localStorage.getItem('learning.completed') || '[]') as unknown
@@ -13,7 +20,7 @@ function readStored(): void {
   } catch {
     completed.value = new Set()
   }
-  document.documentElement.dataset.theme = theme.value
+  applyTheme(theme.value)
 }
 
 function toggleComplete(id: string): void {
@@ -31,7 +38,7 @@ function rememberRead(id: string): void {
 
 function toggleTheme(): void {
   theme.value = theme.value === 'light' ? 'dark' : 'light'
-  document.documentElement.dataset.theme = theme.value
+  applyTheme(theme.value)
   try { localStorage.setItem('learning.theme', theme.value) } catch { /* storage unavailable */ }
 }
 
