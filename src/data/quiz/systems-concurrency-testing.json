@@ -1,0 +1,347 @@
+[
+  {
+    "id": "sct-01-os-q1",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-01-operating-systems-memory-io",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa context switch antar-process lebih mahal daripada antar-thread dalam process yang sama?",
+    "keyPoints": [
+      "Process memiliki ruang alamat virtual (address space / page table) terpisah sehingga perpindahan memaksa penggantian page table.",
+      "Penggantian address space sering menyebabkan TLB flush yang memicu cache miss terjemahan alamat memori berikutnya.",
+      "Thread dalam process yang sama berbagi address space sehingga cukup menyimpan/memulihkan register dan stack pointer."
+    ],
+    "explanation": "Isolasi memori antar-process meningkatkan keamanan/stabilitas, tetapi menukar biaya context switch dan komunikasi (IPC) yang lebih tinggi dibanding thread.",
+    "tags": ["os", "process", "thread", "context-switch"]
+  },
+  {
+    "id": "sct-01-os-q2",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-01-operating-systems-memory-io",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa `sumRowMajor` jauh lebih cepat daripada `sumColMajor` pada matriks 2D walau keduanya sama-sama O(N²)?",
+    "hints": [
+      "Ingat ukuran satu CPU cache line (umumnya 64 byte)."
+    ],
+    "keyPoints": [
+      "CPU membaca memori per blok cache line (umumnya 64 byte), bukan per satu angka saja.",
+      "`sumRowMajor` mengakses elemen bersebelahan sehingga elemen berikutnya sudah berada di L1/L2 cache (spatial locality & prefetching).",
+      "`sumColMajor` melompat sejauh lebar satu baris di tiap iterasi sehingga sering memicu cache miss."
+    ],
+    "explanation": "Big-O menyembunyikan konstanta perangkat keras; selisih latency RAM vs L1 cache bisa puluhan hingga ratusan kali lipat.",
+    "tags": ["cpu-cache", "cache-locality", "performance"]
+  },
+  {
+    "id": "sct-01-os-q3",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-01-operating-systems-memory-io",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 3,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Apa yang dimaksud dengan **False Sharing** pada pemrograman multithread?",
+    "options": [
+      "Dua thread berbagi file descriptor yang sama tanpa menutupnya.",
+      "Dua variabel independen yang dimodifikasi core berbeda kebetulan menempati cache line 64 byte yang sama sehingga memicu invalidasi cache bolak-balik.",
+      "Satu thread membaca data lama dari disk karena belum memanggil `fsync`.",
+      "Garbage collector memindahkan objek dari L1 cache ke database."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Protokol koherensi cache bekerja di level cache line, bukan variabel individual.",
+      "Padding atau menyimpan accumulator lokal per thread menghilangkan contention tersebut."
+    ],
+    "explanation": "Walaupun tidak ada race condition secara logis, false sharing membuat performa kode paralel merosot tajam karena ping-pong cache line antar-core.",
+    "tags": ["cpu-cache", "false-sharing", "concurrency"]
+  },
+  {
+    "id": "sct-02-eventloop-q1",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-02-non-blocking-io-event-loop",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa model one-thread-per-connection gagal pada puluhan ribu koneksi WebSocket yang sebagian besar idle?",
+    "keyPoints": [
+      "Setiap OS thread mengalokasikan stack memori sendiri (umumnya megabyte) sehingga 50.000 thread menghabiskan puluhan GB RAM hanya untuk menunggu.",
+      "Scheduler OS terbebani biaya context switch saat memeriksa banyak thread yang tidak aktif.",
+      "Model non-blocking I/O + multiplexing (`epoll`/`kqueue`) menangani ribuan soket hanya dengan sedikit thread."
+    ],
+    "explanation": "Masalah utama koneksi idle bukanlah jumlah CPU yang dipakai untuk komputasi, melainkan pemborosan memori stack dan overhead penjadwalan thread.",
+    "tags": ["event-loop", "non-blocking-io", "scalability"]
+  },
+  {
+    "id": "sct-02-eventloop-q2",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-02-non-blocking-io-event-loop",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "compare",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "compareSides": ["`epoll` / `kqueue`", "`select` / `poll`"],
+    "prompt": "Apa keunggulan utama `epoll`/`kqueue` dibanding `select`/`poll` lama saat memantau puluhan ribu file descriptor?",
+    "keyPoints": [
+      "`select`/`poll` harus menyalin dan memindai seluruh daftar FD (O(n)) setiap kali menunggu event.",
+      "`epoll`/`kqueue` menyimpan interest list di kernel dan hanya mengembalikan FD yang benar-benar siap (mendekati O(jumlah event siap)).",
+      "`select` juga memiliki batas keras jumlah FD klasik (sering 1024)."
+    ],
+    "explanation": "Mekanisme event-driven berbasis kernel inilah yang menopang performa Nginx, Node.js (libuv), Redis, dan netpoller Go.",
+    "tags": ["io-multiplexing", "epoll", "performance"]
+  },
+  {
+    "id": "sct-02-eventloop-q3",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-02-non-blocking-io-event-loop",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa regex catastrophic backtracking atau kompresi gambar sinkron di route handler Node.js bisa menjatuhkan seluruh instance?",
+    "keyPoints": [
+      "Node.js menjalankan kode JavaScript request di satu event loop thread.",
+      "Komputasi CPU sinkron yang memakan detik menahan event loop sehingga request lain, timer, dan healthcheck tidak bisa diproses.",
+      "Solusi: gunakan regex aman/RE2, offload kerja berat ke Worker Thread/queue terpisah, atau batasi ukuran input."
+    ],
+    "explanation": "Single-threaded event loop sangat efisien untuk I/O-bound, tetapi satu tugas CPU-bound sinkron berdampak global ke seluruh user di instance tersebut.",
+    "tags": ["event-loop", "nodejs", "cpu-bound"]
+  },
+  {
+    "id": "sct-03-mutex-q1",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-03-concurrency-mutex-semaphore",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa `counter++` tidak aman dilakukan dua thread bersamaan tanpa `Mutex` atau `atomic`?",
+    "keyPoints": [
+      "Secara instruksi mesin, `counter++` bukan satu langkah atomik melainkan 3 langkah: read → modify → write.",
+      "Dua thread dapat membaca nilai yang sama lalu sama-sama menulis `nilai + 1` sehingga salah satu pembaruan hilang (lost update / data race).",
+      "Gunakan `Mutex` untuk melindungi critical section kompleks atau instruksi `atomic` untuk counter sederhana."
+    ],
+    "explanation": "Operasi yang tampak satu baris di bahasa tingkat tinggi tetap bisa disela oleh scheduler CPU di tengah jalan.",
+    "tags": ["concurrency", "race-condition", "atomic"]
+  },
+  {
+    "id": "sct-03-mutex-q2",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-03-concurrency-mutex-semaphore",
+    "sectionAnchor": "2-contoh-sederhana-mencegah-deadlock-saat-transfer-antar-akun-go",
+    "type": "debug",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Temukan potensi Deadlock pada fungsi transfer akun berikut dan jelaskan perbaikannya dengan Lock Ordering.",
+    "codeLanguage": "go",
+    "codeSnippet": "func Transfer(from, to *Account, amount int) {\n  from.mu.Lock()\n  defer from.mu.Unlock()\n  to.mu.Lock()\n  defer to.mu.Unlock()\n  from.balance -= amount\n  to.balance += amount\n}",
+    "hints": [
+      "Apa yang terjadi jika goroutine 1 memanggil `Transfer(A, B)` bersamaan dengan goroutine 2 memanggil `Transfer(B, A)`?"
+    ],
+    "keyPoints": [
+      "Jika G1 mengunci A sambil menunggu B dan G2 mengunci B sambil menunggu A, terjadi circular wait (deadlock).",
+      "Perbaikan: urutkan pengambilan lock secara konsisten berdasarkan `ID` (kunci akun ber-ID lebih kecil terlebih dahulu).",
+      "Urutan global tersebut memutus salah satu syarat Coffman (circular wait) sehingga siklus tunggu tidak mungkin terbentuk."
+    ],
+    "explanation": "Tangani juga kasus `from.ID == to.ID` (self-transfer) agar tidak mengunci mutex non-reentrant yang sama dua kali.",
+    "tags": ["concurrency", "deadlock", "lock-ordering"]
+  },
+  {
+    "id": "sct-03-mutex-q3",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-03-concurrency-mutex-semaphore",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Kapan `RWMutex` justru tidak menguntungkan dibanding `Mutex` biasa?",
+    "options": [
+      "Ketika operasi baca sangat sering terjadi dan operasi tulis sangat jarang.",
+      "Ketika proporsi tulis cukup tinggi atau critical section sangat pendek (beberapa nanodetik) sehingga overhead atomik tambahan RWMutex lebih besar.",
+      "Ketika lebih dari satu goroutine membaca map statis secara bersamaan.",
+      "Ketika data hanya hidup di dalam satu goroutine."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "`RWMutex` melacak jumlah reader secara internal dengan overhead ekstra dibanding `Mutex`.",
+      "Jika write sering terjadi atau durasi hold lock sangat singkat, `Mutex` biasa sering lebih cepat dan sederhana."
+    ],
+    "explanation": "Selalu ukur dengan benchmark sebelum mengganti `Mutex` ke `RWMutex`.",
+    "tags": ["concurrency", "mutex", "rwmutex"]
+  },
+  {
+    "id": "sct-04-worker-q1",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-04-goroutine-worker-pool-backpressure",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Apa bahaya menjalankan unbounded goroutine/promise di dalam loop yang ukurannya dikendalikan input user atau ukuran tabel DB?",
+    "keyPoints": [
+      "Lonjakan input dapat langsung memicu ribuan hingga jutaan eksekusi paralel tanpa batas.",
+      "Menghabiskan memori (OOM), file descriptor, atau membanjiri downstream DB/API hingga cascading failure.",
+      "Solusi: gunakan bounded worker pool / semaphore dengan batas konkurensi jelas dan backpressure."
+    ],
+    "explanation": "Meskipun goroutine jauh lebih ringan daripada OS thread, memori buffer dan kapasitas downstream tetap terbatas.",
+    "tags": ["worker-pool", "backpressure", "resilience"]
+  },
+  {
+    "id": "sct-04-worker-q2",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-04-goroutine-worker-pool-backpressure",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "debug",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Jelaskan bug fatal pada pola channel Go berikut dan bagaimana memperbaikinya.",
+    "codeLanguage": "go",
+    "codeSnippet": "func worker(jobs chan Job, wg *sync.WaitGroup) {\n  defer wg.Done()\n  for j := range jobs {\n    if err := process(j); err != nil {\n      close(jobs) // hentikan worker lain\n      return\n    }\n  }\n}",
+    "hints": [
+      "Apa yang terjadi di Go bila producer atau worker lain mengirim/menutup channel yang sudah tertutup?"
+    ],
+    "keyPoints": [
+      "Mengirim ke channel yang sudah di-close atau memanggil `close()` dua kali menyebabkan runtime **panic**.",
+      "Aturan Go: hanya **producer** (pengirim tunggal) yang boleh menutup channel `jobs`.",
+      "Untuk pembatalan lintas worker saat terjadi error, gunakan `context.WithCancel` (atau `errgroup.WithContext`)."
+    ],
+    "explanation": "Gunakan `context.Context` untuk memberi sinyal berhenti ke producer dan seluruh worker secara aman tanpa race atau panic.",
+    "tags": ["concurrency", "go", "channels", "cancellation"]
+  },
+  {
+    "id": "sct-04-worker-q3",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-04-goroutine-worker-pool-backpressure",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Apa risiko mematikan server dengan `kill -9` tanpa graceful shutdown terhadap request atau job yang sedang aktif?",
+    "keyPoints": [
+      "Koneksi HTTP dan pekerjaan in-flight terputus mendadak di tengah eksekusi.",
+      "Dapat menimbulkan partial state, pembayaran/side-effect menggantung, atau duplikasi job saat retry.",
+      "Graceful shutdown menangani `SIGTERM`: hentikan penerimaan request baru, tunggu in-flight selesai dalam batas timeout, lalu tutup pool DB/queue."
+    ],
+    "explanation": "Setiap rolling deploy di container/Kubernetes mengirimkan `SIGTERM` terlebih dahulu; aplikasi harus memanfaatkannya untuk drain kerja aktif secara bersih.",
+    "tags": ["graceful-shutdown", "reliability", "deployments"]
+  },
+  {
+    "id": "sct-05-testing-q1",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-05-testing-strategy-test-doubles",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Apa bahaya over-mocking ketika hampir semua dependensi internal di-mock dalam unit test?",
+    "keyPoints": [
+      "Test menjadi terikat erat dengan detail implementasi internal sehingga mudah pecah saat refactor meski perilaku bisnis benar (brittle tests).",
+      "Muncul false confidence: test hijau padahal integrasi nyata gagal (mis. salah nama kolom SQL, kontrak JSON berubah).",
+      "Fokuskan pengujian pada perilaku/kontrak publik dan gunakan real boundary atau Fake bila memungkinkan."
+    ],
+    "explanation": "Over-mocking memverifikasi \"apakah fungsi A memanggil fungsi B dengan argumen X\" alih-alih memverifikasi hasil bisnis yang benar.",
+    "tags": ["testing", "mocking", "test-doubles"]
+  },
+  {
+    "id": "sct-05-testing-q2",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-05-testing-strategy-test-doubles",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "compare",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "compareSides": ["Fake", "Mock"],
+    "prompt": "Kapan menggunakan **Fake** lebih baik daripada **Mock**?",
+    "keyPoints": [
+      "Fake adalah implementasi kerja sederhana (mis. in-memory repository) yang meniru kontrak perilaku asli tanpa infrastruktur berat.",
+      "Mock memverifikasi ekspektasi interaksi panggilan metode tertentu dan cepat membuat test rapuh terhadap refactor.",
+      "Gunakan Fake untuk state/repository yang dipakai berulang di banyak test; simpan Mock untuk memverifikasi efek samping batas eksternal (mis. pastikan email gateway dipanggil sekali)."
+    ],
+    "explanation": "Fake tetap menjaga test fokus pada hasil state akhir, bukan urutan panggilan internal.",
+    "tags": ["testing", "test-doubles", "fake-vs-mock"]
+  },
+  {
+    "id": "sct-05-testing-q3",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-05-testing-strategy-test-doubles",
+    "sectionAnchor": "3-studi-kasus-nyata-bug-query-sql-lolos-karena-db-di-mock",
+    "type": "mcq",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa Integration Test terhadap database nyata tetap wajib meski Unit Test mencapai 95% coverage?",
+    "options": [
+      "Karena code coverage 95% berarti masih ada 5% file yang tidak terkompilasi.",
+      "Karena mock DB tidak memvalidasi sintaks SQL, constraint schema/UNIQUE, tipe data, transaksi, maupun perilaku locking nyata.",
+      "Karena unit test tidak bisa dijalankan di pipeline CI/CD.",
+      "Karena database nyata lebih cepat daripada mock in-memory."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Bug SQL, migrasi rusak, pelanggaran constraint, dan race isolasi hanya tertangkap saat dieksekusi di mesin DB nyata.",
+      "Gunakan coverage sebagai indikator area yang belum tersentuh, bukan bukti kebenaran sistem."
+    ],
+    "explanation": "Pola praktis: jalankan unit test cepat untuk logika murni dan integration test terhadap instance Postgres/SQLite nyata untuk jalur persistensi kritis.",
+    "tags": ["testing", "integration-test", "database"]
+  },
+  {
+    "id": "sct-06-flaky-q1",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-06-deterministic-testing-flaky-mitigation",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa memanggil `sleep(500ms)` di dalam unit test merupakan anti-pattern?",
+    "keyPoints": [
+      "Membuat suite test lambat karena waktu tunggu tetap menumpuk di tiap skenario.",
+      "Tidak deterministik (flaky): bisa gagal di mesin CI yang sibuk jika pekerjaan belum selesai dalam 500ms.",
+      "Gunakan sinyal sinkronisasi nyata (channel, `WaitGroup`, Promise, polling kondisi dengan timeout) atau injected clock."
+    ],
+    "explanation": "`sleep()` menebak waktu selesainya proses asinkron; saat CI melambat tebakan itu meleset dan memicu kegagalan palsu.",
+    "tags": ["testing", "flaky-tests", "determinism"]
+  },
+  {
+    "id": "sct-06-flaky-q2",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-06-deterministic-testing-flaky-mitigation",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Bagaimana cara menguji fitur \"OTP kedaluwarsa setelah 5 menit\" dalam waktu < 1 milidetik?",
+    "keyPoints": [
+      "Suntikkan dependensi waktu (Clock Injection / parameter `now: () => number`).",
+      "Di dalam test, gunakan Fake Clock: buat OTP pada t = 0, majukan jam sintetis menjadi t + 5m01s, lalu verifikasi validasi menolak OTP.",
+      "Pengujian menjadi instan, deterministik, dan bebas ketergantungan pada waktu sistem nyata."
+    ],
+    "explanation": "Mengisolasi sumber ketidakpastian (jam, random seed, jaringan) adalah cara paling efektif menghapus flaky test.",
+    "tags": ["testing", "clock-injection", "determinism"]
+  },
+  {
+    "id": "sct-06-flaky-q3",
+    "track": "systems-concurrency-testing",
+    "docId": "systems-concurrency-testing-06-deterministic-testing-flaky-mitigation",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Apa yang dideteksi oleh `go test -race`, dan mengapa test yang lulus tanpa `-race` tetap bisa memiliki bug konkurensi serius?",
+    "options": [
+      "Mendeteksi memory leak di database produksi dan query SQL yang lambat.",
+      "Mendeteksi data race (dua goroutine mengakses memori sama tanpa sinkronisasi dengan minimal satu write); tanpa `-race`, urutan eksekusi yang kebetulan mulus menyembunyikan race hingga trafik produksi tinggi.",
+      "Memverifikasi cakupan kode 100% pada seluruh goroutine.",
+      "Memaksa semua goroutine berjalan di satu thread OS agar lebih aman."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Data race bersifat non-deterministik dan sering tidak terlihat saat beban test rendah.",
+      "Race detector mencatat akses memori bersama yang terjadi tanpa hubungan happens-before."
+    ],
+    "explanation": "Jalankan `go test -race` di CI untuk kode konkuren; catatan pentingnya adalah race detector hanya menemukan race pada jalur kode yang benar-benar dieksekusi selama test.",
+    "tags": ["testing", "race-detector", "concurrency"]
+  }
+]

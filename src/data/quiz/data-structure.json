@@ -1,0 +1,470 @@
+[
+  {
+    "id": "ds-01-array-q1",
+    "track": "data-structure",
+    "docId": "data-structure-01-array",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa akses `arr[500000]` sama cepatnya dengan `arr[0]` pada array di memori?",
+    "hints": [
+      "Pikirkan bagaimana elemen array disimpan secara fisik di RAM."
+    ],
+    "keyPoints": [
+      "Elemen array disimpan di blok memori yang bersebelahan (contiguous memory).",
+      "Alamat elemen dihitung langsung dengan rumus `base_address + index × element_size` dalam waktu O(1).",
+      "Tidak perlu menelusuri elemen dari awal satu per satu."
+    ],
+    "explanation": "Karena lokasi setiap elemen dapat dihitung secara aritmetika langsung dari alamat awal dan ukuran elemen, akses acak (random access) di array selalu O(1) berapa pun indeksnya.",
+    "tags": ["array", "memory-layout", "time-complexity"]
+  },
+  {
+    "id": "ds-01-array-q2",
+    "track": "data-structure",
+    "docId": "data-structure-01-array",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Apa yang terjadi di balik layar saat dynamic array berkapasitas 8 elemen menerima elemen ke-9?",
+    "keyPoints": [
+      "Runtime mengalokasikan blok memori baru yang lebih besar (umumnya 2× kapasitas sebelumnya).",
+      "Seluruh 8 elemen lama disalin ke blok memori baru tersebut dalam O(n).",
+      "Elemen ke-9 dimasukkan lalu memori lama dilepas; karena jarang terjadi, append tetap O(1) teramortisasi."
+    ],
+    "explanation": "Pertumbuhan eksponensial (misalnya menggandakan kapasitas) memastikan biaya penyalinan O(n) terdistribusi ke banyak operasi append sehingga rata-rata biaya per operasi tetap konstan.",
+    "tags": ["array", "dynamic-array", "amortized"]
+  },
+  {
+    "id": "ds-01-array-q3",
+    "track": "data-structure",
+    "docId": "data-structure-01-array",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "debug",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Temukan penyebab lonjakan latensi pada fungsi pemrosesan batch berikut dan jelaskan perbaikannya.",
+    "codeLanguage": "ts",
+    "codeSnippet": "function drainMetrics(batch: Metric[]) {\n  while (batch.length > 0) {\n    const item = batch.shift()!;\n    send(item);\n  }\n}",
+    "hints": [
+      "Berapa biaya satu kali pemanggilan `shift()` pada array berukuran n?",
+      "Pertimbangkan apakah urutan harus diproses dengan menghapus indeks 0 berulang kali."
+    ],
+    "keyPoints": [
+      "`batch.shift()` menggeser seluruh elemen sisa ke kiri sehingga berbiaya O(n) per iterasi.",
+      "Di dalam loop `while`, kompleksitas total membengkak menjadi O(n²).",
+      "Perbaikan: iterasi dengan indeks (`for (const item of batch)`) lalu kosongkan sekali (`batch.length = 0`), atau gunakan queue/head pointer."
+    ],
+    "explanation": "Menghapus dari indeks 0 pada array 100.000 elemen di dalam loop menghasilkan sekitar 5 miliar pergeseran elemen. Gunakan indeks baca atau circular queue agar total waktu menjadi O(n).",
+    "tags": ["array", "hidden-complexity", "performance"]
+  },
+  {
+    "id": "ds-02-string-q1",
+    "track": "data-structure",
+    "docId": "data-structure-02-string",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa `str += item` di dalam loop 50.000 iterasi jauh lebih lambat dibanding `StringBuilder` atau `list.append()` + `join()`?",
+    "keyPoints": [
+      "String bersifat immutable di banyak bahasa (JS, Python, Go, Java).",
+      "Setiap `str += item` mengalokasikan buffer baru dan menyalin ulang seluruh karakter sebelumnya.",
+      "Total waktu tumbuh kuadratik O(n²), sedangkan buffer/`join()` mengalokasikan akhir sekali dalam O(n)."
+    ],
+    "explanation": "Menggabungkan string berulang kali tanpa buffer memicu penyalinan kumulatif 1 + 2 + ... + n karakter dan menekan garbage collector.",
+    "tags": ["string", "immutability", "performance"]
+  },
+  {
+    "id": "ds-02-string-q2",
+    "track": "data-structure",
+    "docId": "data-structure-02-string",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa `\"🚀\".length` di JavaScript bernilai `2`, sedangkan di Go `len(\"🚀\")` bernilai `4`?",
+    "options": [
+      "JavaScript mengompresi emoji menjadi 2 byte agar hemat memori heap.",
+      "JavaScript menghitung unit kode UTF-16 (surrogate pair = 2 unit), sedangkan Go menghitung jumlah byte UTF-8 (4 byte).",
+      "Go menambahkan null terminator di awal dan akhir setiap string Unicode.",
+      "Emoji di JavaScript disimpan sebagai dua karakter ASCII terpisah."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Bandingkan encoding internal string di JS (UTF-16) dan Go (UTF-8)."
+    ],
+    "keyPoints": [
+      "JS menggunakan UTF-16 sehingga karakter di luar BMP seperti emoji menjadi surrogate pair (2 code unit).",
+      "Go menyimpan string sebagai slice byte UTF-8 sehingga emoji memerlukan 4 byte."
+    ],
+    "explanation": "Memotong string berdasarkan indeks byte mentah atau `.slice()` tanpa memperhitungkan code point/rune dapat membelah karakter UTF-8/UTF-16 menjadi karakter rusak (replacement character / invalid UTF-8).",
+    "tags": ["string", "unicode", "encoding"]
+  },
+  {
+    "id": "ds-03-hashmap-q1",
+    "track": "data-structure",
+    "docId": "data-structure-03-object-hash-map",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Apa itu hash collision dan bagaimana Hash Map menjaga lookup tetap mendekati O(1)?",
+    "keyPoints": [
+      "Hash collision terjadi saat dua key berbeda menghasilkan indeks bucket yang sama dari fungsi hash.",
+      "Collision ditangani dengan mekanisme seperti chaining (list di dalam bucket) atau open addressing (probing slot lain).",
+      "Saat load factor melewati ambang batas, Hash Map melakukan resize/rehashing ke tabel lebih besar agar bucket tetap pendek."
+    ],
+    "explanation": "Karena ruang output fungsi hash terbatas sementara key hampir tak terbatas, collision pasti terjadi. Kombinasi fungsi hash yang merata dan resize otomatis menjaga waktu lookup rata-rata tetap O(1).",
+    "tags": ["hash-map", "collision", "time-complexity"]
+  },
+  {
+    "id": "ds-03-hashmap-q2",
+    "track": "data-structure",
+    "docId": "data-structure-03-object-hash-map",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "compare",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "compareSides": ["JS `Map`", "Plain Object `{}`"],
+    "prompt": "Bandingkan kapan sebaiknya memakai `Map` dibanding plain object `{}` di JavaScript/TypeScript.",
+    "hints": [
+      "Perhatikan key dinamis dari input pengguna dan risiko prototype pollution."
+    ],
+    "keyPoints": [
+      "Gunakan `Map` untuk key dinamis/lookup table karena aman dari benturan prototype (`__proto__`, `constructor`, `toString`) dan mendukung tipe key selain string.",
+      "`Map` menjaga urutan insersi secara konsisten, punya properti `.size` O(1), dan sering lebih optimal untuk tambah/hapus frekuensi tinggi.",
+      "Gunakan plain object `{}` untuk struktur data tetap/konfigurasi (record/DTO) yang diserialisasi langsung ke JSON."
+    ],
+    "explanation": "Plain object mewarisi properti dari `Object.prototype` sehingga lookup key arbitrer dari user bisa mengembalikan nilai yang tidak terduga atau memicu prototype pollution.",
+    "tags": ["hash-map", "javascript", "security"]
+  },
+  {
+    "id": "ds-03-hashmap-q3",
+    "track": "data-structure",
+    "docId": "data-structure-03-object-hash-map",
+    "sectionAnchor": "3-contoh-lebih-kompleks-menggabungkan-dua-dataset-join-di-memori-tanpa-on2",
+    "type": "mcq",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa teknik index-then-lookup dengan Hash Map mengubah pencocokan dua list berukuran n dan m dari O(n × m) menjadi O(n + m)?",
+    "options": [
+      "Karena Hash Map mengurutkan kedua list secara paralel sebelum digabungkan.",
+      "Karena satu pass O(m) membangun indeks di memori sehingga tiap lookup dari list berukuran n cukup O(1).",
+      "Karena Hash Map membuang elemen duplikat sehingga ukuran n menyusut otomatis.",
+      "Karena pencarian di dalam bucket selalu memakai Binary Search O(log m)."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Fase indexing berjalan sekali sebesar O(m).",
+      "Fase pencocokan melakukan n lookup konstan O(1) sehingga total O(n + m)."
+    ],
+    "explanation": "Tanpa indeks, setiap elemen di list pertama harus memindai ulang seluruh list kedua. Dengan menukar sedikit memori O(m) untuk indeks, pemindaian berulang hilang.",
+    "tags": ["hash-map", "space-time-tradeoff"]
+  },
+  {
+    "id": "ds-04-hashset-q1",
+    "track": "data-structure",
+    "docId": "data-structure-04-hash-set",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Apa perbedaan utama Hash Map dan Hash Set dari sisi penggunaan, dan mengapa `set.has(x)` jauh lebih cepat daripada `array.includes(x)` pada 10.000 item?",
+    "keyPoints": [
+      "Hash Map memetakan pasangan key → value; Hash Set hanya menyimpan kumpulan key unik untuk uji keanggotaan/deduplikasi.",
+      "`set.has(x)` menghitung hash key langsung ke bucket dalam O(1).",
+      "`array.includes(x)` memindai elemen satu per satu dari awal hingga akhir dalam O(n)."
+    ],
+    "explanation": "Pilih Hash Set ketika kamu hanya perlu menjawab pertanyaan \"apakah item ini sudah ada?\" atau menyaring duplikat tanpa nilai asosiasi.",
+    "tags": ["hash-set", "deduplication", "time-complexity"]
+  },
+  {
+    "id": "ds-04-hashset-q2",
+    "track": "data-structure",
+    "docId": "data-structure-04-hash-set",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Bagaimana operasi selisih himpunan (`newSet - oldSet` dan `oldSet - newSet`) membantu mengurangi operasi tulis ke database saat user mengubah daftar tag/relasi?",
+    "keyPoints": [
+      "Alih-alih DELETE semua relasi lalu INSERT ulang seluruh daftar, hitung delta saja.",
+      "`toAdd = newSet - oldSet` berisi relasi yang benar-benar baru untuk di-INSERT.",
+      "`toRemove = oldSet - newSet` berisi relasi yang dilepas untuk di-DELETE; item yang tidak berubah tidak menyentuh disk/index/WAL."
+    ],
+    "explanation": "Pendekatan diff mencegah write amplification, mengurangi churn index dan dead tuple pada database seperti PostgreSQL, serta memperkecil durasi lock.",
+    "tags": ["hash-set", "database", "diff"]
+  },
+  {
+    "id": "ds-05-linkedlist-q1",
+    "track": "data-structure",
+    "docId": "data-structure-05-linked-list",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa Doubly Linked List bisa menghapus node di tengah dalam O(1) (jika referensinya sudah ada), sedangkan Singly Linked List tidak?",
+    "keyPoints": [
+      "Menghapus node membutuhkan pembaruan pointer `next` milik node sebelumnya.",
+      "Doubly Linked List menyimpan pointer `prev` sehingga node sebelumnya langsung diakses dalam O(1).",
+      "Singly Linked List tidak punya pointer `prev`, sehingga harus menelusuri dari `head` dalam O(n)."
+    ],
+    "explanation": "Biaya memori ekstra satu pointer per node pada Doubly Linked List membeli kemampuan disconnect dan reorder node dari posisi mana pun dalam O(1).",
+    "tags": ["linked-list", "pointers", "time-complexity"]
+  },
+  {
+    "id": "ds-05-linkedlist-q2",
+    "track": "data-structure",
+    "docId": "data-structure-05-linked-list",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "compare",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "compareSides": ["Array (Contiguous)", "Linked List (Pointer-Based)"],
+    "prompt": "Mengapa untuk daftar item biasa di produksi hampir selalu dipilih Array dibanding Linked List?",
+    "keyPoints": [
+      "Array menyimpan data bersebelahan sehingga ramah CPU cache (spatial locality) dan mendukung prefetcher perangkat keras.",
+      "Linked List menyebar node di heap sehingga tiap lompatan pointer berisiko cache miss.",
+      "Linked List juga memakan memori tambahan untuk pointer dan tidak mendukung random access O(1)."
+    ],
+    "explanation": "Meski secara teori Linked List unggul untuk sisip/hapus di tengah jika referensi node sudah dipegang, pada CPU modern iterasi array biasanya jauh lebih cepat.",
+    "tags": ["linked-list", "array", "cache-locality"]
+  },
+  {
+    "id": "ds-05-linkedlist-q3",
+    "track": "data-structure",
+    "docId": "data-structure-05-linked-list",
+    "sectionAnchor": "4-studi-kasus-nyata-eviction-order-pada-lru-cache",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Pada LRU Cache, mengapa Doubly Linked List dan Hash Map wajib dikombinasikan?",
+    "options": [
+      "Hash Map menyimpan data yang sudah di-evict sementara Linked List menyimpan data aktif.",
+      "Hash Map memberi lookup node O(1) by key, sedangkan Doubly Linked List memindahkan/menghapus node paling lama dalam O(1).",
+      "Linked List mencegah hash collision pada Hash Map saat kapasitas penuh.",
+      "Kombinasi keduanya menurunkan penggunaan memori menjadi O(1)."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Tanpa Hash Map, mencari node untuk diperbarui butuh O(n).",
+      "Tanpa Doubly Linked List, memindahkan node ke depan atau evict node tertua butuh O(n)."
+    ],
+    "explanation": "Keduanya menutupi kelemahan masing-masing sehingga `get(key)` dan `put(key, val)` pada LRU Cache berjalan konsisten dalam O(1).",
+    "tags": ["linked-list", "hash-map", "lru-cache"]
+  },
+  {
+    "id": "ds-06-stack-q1",
+    "track": "data-structure",
+    "docId": "data-structure-06-stack",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa `push`/`pop` di ujung kanan array cocok untuk Stack, dan apa yang terjadi pada `redoStack` saat user melakukan aksi edit baru setelah menekan Undo?",
+    "keyPoints": [
+      "`push` dan `pop` di ujung belakang array berjalan O(1) teramortisasi tanpa menggeser elemen lain (indeks 0 memicu O(n)).",
+      "Saat user melakukan aksi baru setelah Undo, `redoStack` harus dikosongkan (clear).",
+      "Jika `redoStack` tidak dikosongkan, timeline riwayat akan bercabang tidak konsisten saat user menekan Redo."
+    ],
+    "explanation": "Struktur dua stack (undo/redo) adalah model standar editor teks/canvas karena setiap cabang edit baru membatalkan jalur redo sebelumnya.",
+    "tags": ["stack", "undo-redo", "time-complexity"]
+  },
+  {
+    "id": "ds-06-stack-q2",
+    "track": "data-structure",
+    "docId": "data-structure-06-stack",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Bagaimana Call Stack menyebabkan `StackOverflowError` pada fungsi rekursif tanpa base case yang valid?",
+    "keyPoints": [
+      "Setiap pemanggilan fungsi mendorong satu stack frame (variabel lokal, parameter, alamat kembali) ke Call Stack.",
+      "Tanpa base case yang tercapai, frame terus menumpuk tanpa pernah di-pop.",
+      "Saat ukuran Call Stack melampaui batas memori thread, runtime menghentikan program dengan `StackOverflowError`."
+    ],
+    "explanation": "Berbeda dari heap yang besar, ukuran Call Stack per thread terbatas sehingga rekursi dalam (atau tak berujung) perlu diubah menjadi iterasi dengan stack eksplisit bila kedalaman tidak terjamin.",
+    "tags": ["stack", "recursion", "memory"]
+  },
+  {
+    "id": "ds-07-queue-q1",
+    "track": "data-structure",
+    "docId": "data-structure-07-queue-deque",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Bagaimana Circular Buffer menghindari pergeseran elemen O(n) saat `dequeue()` pada Queue?",
+    "keyPoints": [
+      "Circular Buffer mempertahankan dua indeks (`head` dan `tail`) di atas array berkapasitas tetap.",
+      "Saat `dequeue()`, hanya pointer `head` yang digeser maju memakai modulo `(head + 1) % capacity` dalam O(1).",
+      "Slot kosong di depan array dipakai kembali saat `tail` berputar (wrap around)."
+    ],
+    "explanation": "Ini menghilangkan pergeseran elemen seperti `array.shift()` sekaligus menjaga cache locality karena tetap menggunakan satu blok array kontinu.",
+    "tags": ["queue", "circular-buffer", "time-complexity"]
+  },
+  {
+    "id": "ds-07-queue-q2",
+    "track": "data-structure",
+    "docId": "data-structure-07-queue-deque",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Manakah skenario yang paling membutuhkan **Deque** (double-ended queue) dibandingkan Queue FIFO biasa?",
+    "options": [
+      "Menjalankan background job secara ketat berdasarkan urutan kedatangan.",
+      "Memelihara monotonic deque untuk mencari nilai maksimum di setiap sliding window berukuran k.",
+      "Menyimpan lookup table key-value unik untuk konfigurasi aplikasi.",
+      "Melacak sejarah pemanggilan fungsi (call stack) pada rekursi."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Monotonic deque perlu menghapus elemen kadaluarsa dari depan (front) dan elemen lebih kecil dari belakang (back) dalam O(1).",
+      "Queue biasa hanya mendukung enqueue di belakang dan dequeue di depan."
+    ],
+    "explanation": "Deque memungkinkan push/pop di kedua ujung dalam O(1), esensial untuk monotonic deque, work-stealing scheduler, dan sliding window extrema.",
+    "tags": ["deque", "sliding-window", "monotonic-queue"]
+  },
+  {
+    "id": "ds-08-tree-q1",
+    "track": "data-structure",
+    "docId": "data-structure-08-tree-bst",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa Binary Search Tree (BST) yang tidak seimbang bisa menurun dari O(log n) menjadi O(n), dan traversal apa yang menghasilkan elemen terurut?",
+    "keyPoints": [
+      "Jika data dimasukkan secara berurutan (sorted), semua node menumpuk ke satu sisi membentuk struktur miring (skewed) seperti Linked List dengan tinggi n.",
+      "Self-balancing tree (mis. AVL, Red-Black, B-Tree) mencegah degradasi ini dengan rotasi atau split node.",
+      "Traversal **In-Order** (left → root → right) menghasilkan semua elemen BST dalam urutan menaik."
+    ],
+    "explanation": "Kompleksitas operasi BST sebanding dengan tinggi pohon `h`. Tinggi ideal adalah O(log n), tetapi kasus terburuk tanpa penyeimbangan adalah O(n).",
+    "tags": ["tree", "bst", "traversal"]
+  },
+  {
+    "id": "ds-08-tree-q2",
+    "track": "data-structure",
+    "docId": "data-structure-08-tree-bst",
+    "sectionAnchor": "4-studi-kasus-nyata-membangun-nested-category-tree-dari-data-flat-database",
+    "type": "mcq",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa membangun Category Tree di memori dari satu query flat (`SELECT * FROM categories`) jauh lebih baik daripada query `WHERE parent_id = ?` berulang-ulang?",
+    "options": [
+      "Karena PostgreSQL tidak mendukung kolom `parent_id` bertipe integer.",
+      "Karena menghindari masalah N+1 query round-trip ke database dan menyusun hierarki dalam O(n) memakai Hash Map.",
+      "Karena query flat selalu otomatis terurut secara hierarkis dari disk.",
+      "Karena membangun tree di memori tidak membutuhkan RAM tambahan."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Query berulang memicu N+1 latensi jaringan ke database.",
+      "Satu pass mapping id → node lalu pass kedua menempelkan anak ke `parent_id` selesai dalam O(n)."
+    ],
+    "explanation": "Untuk dataset kategori yang wajar, satu query flat ditambah perakitan tree O(n) di memori memangkas latensi drastis dan meringankan beban database.",
+    "tags": ["tree", "n-plus-one", "database"]
+  },
+  {
+    "id": "ds-09-heap-q1",
+    "track": "data-structure",
+    "docId": "data-structure-09-heap-priority-queue",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Untuk mencari 10 nilai terbesar dari 10 juta angka dengan memori terbatas, apakah kita memakai Min-Heap atau Max-Heap berukuran 10? Mengapa?",
+    "hints": [
+      "Pikirkan nilai mana di antara 10 kandidat terbaik yang paling mudah digusur saat angka baru datang."
+    ],
+    "keyPoints": [
+      "Gunakan **Min-Heap** berukuran k = 10.",
+      "Akar (root) Min-Heap selalu menyimpan nilai **terkecil** di antara 10 kandidat terbesar saat ini.",
+      "Saat angka baru lebih besar dari root, root langsung diganti dalam O(log k); total kompleksitas O(n log k) dengan memori O(k)."
+    ],
+    "explanation": "Memakai Max-Heap justru membuat kita tidak tahu kandidat terlemah mana yang harus dibuang tanpa memindai seluruh isi heap.",
+    "tags": ["heap", "top-k", "priority-queue"]
+  },
+  {
+    "id": "ds-09-heap-q2",
+    "track": "data-structure",
+    "docId": "data-structure-09-heap-priority-queue",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa Binary Heap bisa disimpan di dalam array biasa tanpa pointer `left`/`right`, dan bagaimana biaya `push` dibanding array terurut?",
+    "keyPoints": [
+      "Binary Heap adalah complete binary tree sehingga indeks anak/induk dapat dihitung langsung: `left = 2i + 1`, `right = 2i + 2`, `parent = floor((i - 1) / 2)`.",
+      "`push` pada Heap cukup O(log n) dengan bubble-up/sift-up.",
+      "Memasukkan item ke array yang selalu dijaga terurut memakan O(n) karena harus menggeser elemen."
+    ],
+    "explanation": "Representasi array membuat Heap hemat memori sekaligus ramah CPU cache dibandingkan node berbasis pointer.",
+    "tags": ["heap", "memory-layout", "time-complexity"]
+  },
+  {
+    "id": "ds-10-graph-q1",
+    "track": "data-structure",
+    "docId": "data-structure-10-graph",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "compare",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "compareSides": ["Adjacency List", "Adjacency Matrix"],
+    "prompt": "Mengapa Adjacency List hampir selalu dipilih dibanding Adjacency Matrix untuk jaringan sosial atau dependency microservice?",
+    "keyPoints": [
+      "Graph dunia nyata bersifat sparse (jumlah edge E jauh lebih kecil daripada V²).",
+      "Adjacency Matrix memakan memori O(V²) yang membengkak ekstrem untuk jutaan node.",
+      "Adjacency List hanya memakan O(V + E) dan iterasi tetangga hanya mengunjungi edge yang benar-benar ada."
+    ],
+    "explanation": "Adjacency Matrix baru menguntungkan pada graph kecil yang sangat padat (dense) atau ketika pengecekan edge `(u, v)` O(1) benar-benar menjadi bottleneck.",
+    "tags": ["graph", "memory", "representation"]
+  },
+  {
+    "id": "ds-10-graph-q2",
+    "track": "data-structure",
+    "docId": "data-structure-10-graph",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 3,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Dalam deteksi siklus graph berarah (DFS), mengapa state `VISITING` (sedang di call stack) harus dibedakan dari `VISITED` (sudah selesai)?",
+    "hints": [
+      "Bayangkan pola diamond A → B → D dan A → C → D."
+    ],
+    "keyPoints": [
+      "Menemui node `VISITING` berarti kita menemukan back-edge ke leluhur yang masih aktif di call stack → pasti ada siklus.",
+      "Menemui node `VISITED` berarti node itu adalah cabang yang sudah selesai dieksplorasi aman (misalnya pada diamond DAG), bukan siklus.",
+      "Jika hanya memakai 1 set boolean, diamond DAG akan salah terdeteksi sebagai circular dependency."
+    ],
+    "explanation": "Tiga warna (unvisited / visiting / visited) memisahkan jalur aktif saat ini dari sub-graph yang sudah terbukti bebas siklus.",
+    "tags": ["graph", "cycle-detection", "dfs"]
+  },
+  {
+    "id": "ds-10-graph-q3",
+    "track": "data-structure",
+    "docId": "data-structure-10-graph",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Apa syarat mutlak sebuah graph agar dapat diurutkan dengan Topological Sort?",
+    "options": [
+      "Semua edge harus memiliki bobot positif.",
+      "Graph harus berupa Directed Acyclic Graph (DAG): berarah dan tidak mengandung siklus.",
+      "Graph harus terhubung penuh (complete graph).",
+      "Jumlah vertex harus genap."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Siklus (A bergantung pada B, B bergantung pada A) membuat urutan eksekusi valid mustahil ada.",
+      "Arah edge mendefinisikan urutan prasyarat sebelum tugas dijalankan."
+    ],
+    "explanation": "Topological Sort dipakai pada build pipeline, migrasi, dan task runner untuk menghasilkan urutan eksekusi yang memenuhi semua dependensi.",
+    "tags": ["graph", "topological-sort", "dag"]
+  }
+]

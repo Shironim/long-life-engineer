@@ -1,0 +1,234 @@
+[
+  {
+    "id": "algo-01-big-o-q1",
+    "track": "algorithm",
+    "docId": "algorithm-01-big-o-complexity",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa O(1) bukan berarti \"selalu selesai dalam 1 milidetik\", melainkan \"tidak bergantung pada ukuran input n\"?",
+    "keyPoints": [
+      "Big-O mengukur laju pertumbuhan operasi terhadap ukuran input n, bukan durasi absolut dalam milidetik.",
+      "Operasi O(1) tetap bisa memakan waktu besar (misalnya I/O jaringan atau hashing mahal), tetapi jumlah langkahnya konstan meski n membesar dari 10 ke 10 juta.",
+      "Konstanta waktu bergantung pada hardware, bahasa, dan overhead implementasi."
+    ],
+    "explanation": "Notasi Big-O membuang faktor konstanta untuk melihat bagaimana performa berskala saat data tumbuh. Fungsi yang melakukan 50 ms kerja tetap berulang kali pun tetap O(1) jika waktu itu tidak bertambah saat input n diperbesar.",
+    "tags": ["big-o", "time-complexity", "fundamental"]
+  },
+  {
+    "id": "algo-01-big-o-q2",
+    "track": "algorithm",
+    "docId": "algorithm-01-big-o-complexity",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Sebutkan minimal 2 operasi bawaan bahasa (JS/Python/Go) yang terlihat seperti 1 baris kode tetapi sebenarnya berbiaya O(n).",
+    "keyPoints": [
+      "Pencarian linear di array/list: .includes(), .indexOf(), .find() di JS atau `x in list` di Python.",
+      "Menambah/menghapus di awal array: .shift() / .unshift() karena seluruh elemen setelahnya harus digeser.",
+      "Konkatenasi string berulang (`str += ...`) pada string immutable yang menyalin ulang seluruh isi."
+    ],
+    "explanation": "Jebakan Big-O paling sering muncul saat satu loop luar terlihat O(n), tetapi memanggil helper bawaan yang diam-diam memindai atau menggeser seluruh array di tiap iterasi sehingga kompleksitas total menjadi O(n²).",
+    "tags": ["big-o", "hidden-complexity", "arrays"]
+  },
+  {
+    "id": "algo-01-big-o-q3",
+    "track": "algorithm",
+    "docId": "algorithm-01-big-o-complexity",
+    "sectionAnchor": "3-contoh-lebih-kompleks-jebakan-big-o-tersembunyi-di-helper-bawaan",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "scenario": "Endpoint POST /sync-inventory menerima 20.000 SKU dari ERP dan mencocokkannya dengan 20.000 SKU yang ada di memori aplikasi.",
+    "prompt": "Kode saat ini memakai `erpItems.map(item => existing.find(p => p.sku === item.sku))` sehingga CPU melonjak dan event loop macet. Perbaikan paling tepat adalah:",
+    "options": [
+      "Ganti `.map()` menjadi loop `for` biasa agar overhead callback hilang dan menjadi O(n).",
+      "Bangun `Map<sku, Product>` dari `existing` satu kali, lalu lookup tiap SKU ERP dalam O(1) sehingga total O(n + m).",
+      "Urutkan kedua array lalu jalankan `.includes()` untuk setiap elemen agar pencarian selesai lebih cepat.",
+      "Pecah `erpItems` menjadi 10 batch kecil lalu tetap panggil `existing.find()` di tiap batch."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Membangun Hash Map / Set satu kali berbiaya O(m).",
+      "Melakukan 20.000 lookup konstan O(1) menurunkan total operasi dari ~400 juta menjadi ~40.000."
+    ],
+    "explanation": "Mengganti `.map()` ke `for` atau memecah batch tetap menjalankan O(n × m) perbandingan karena `existing.find()` memindai array secara linear. Memanggil `.includes()` pada array terurut juga tetap linear. Membangun `Map` menukar sedikit memori O(m) untuk memangkas waktu menjadi O(n + m).",
+    "tags": ["big-o", "hash-map", "space-time-tradeoff"]
+  },
+  {
+    "id": "algo-02-search-q1",
+    "track": "algorithm",
+    "docId": "algorithm-02-linear-binary-search",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa tidak masuk akal mengurutkan array terlebih dahulu jika kamu hanya ingin mencari satu nilai sebanyak 1 kali?",
+    "keyPoints": [
+      "Sorting cepat membutuhkan waktu O(n log n).",
+      "Linear Search langsung hanya membutuhkan O(n) tanpa overhead sorting.",
+      "Binary Search baru menguntungkan jika data sudah terurut atau pencarian dilakukan berulang kali sehingga biaya sort teramortisasi."
+    ],
+    "explanation": "Total biaya sort + binary search untuk satu kali pencarian adalah O(n log n) + O(log n) = O(n log n), yang secara asimtotik lebih lambat daripada memindai array sekali secara linear O(n).",
+    "tags": ["binary-search", "linear-search", "sorting"]
+  },
+  {
+    "id": "algo-02-search-q2",
+    "track": "algorithm",
+    "docId": "algorithm-02-linear-binary-search",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa `mid = low + (high - low) / 2` lebih aman daripada `(low + high) / 2` pada bahasa dengan integer bertipe tetap (seperti Go/Java/C++)?",
+    "keyPoints": [
+      "Penjumlahan `low + high` dapat melampaui batas maksimum integer bertipe tetap (integer overflow) saat array sangat besar.",
+      "Pengurangan `high - low` selalu berada dalam rentang [0, high] sehingga tidak overflow untuk indeks non-negatif.",
+      "Secara matematis kedua rumus menghasilkan nilai tengah yang sama."
+    ],
+    "explanation": "Jika `low` dan `high` sama-sama mendekati INT_MAX, `low + high` berubah menjadi negatif atau wrap-around dan memicu panic/out-of-bounds. Menghitung selisih terlebih dahulu menjaga nilai antara tetap aman.",
+    "tags": ["binary-search", "integer-overflow", "correctness"]
+  },
+  {
+    "id": "algo-02-search-q3",
+    "track": "algorithm",
+    "docId": "algorithm-02-linear-binary-search",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "scenario": "Kamu memiliki 2.000 commit dari versi stabil hingga HEAD yang sedang mengalami bug, dan ingin melokalisasi commit penyebabnya seperti `git bisect`.",
+    "prompt": "Syarat utama agar Binary Search dapat diterapkan pada ruang masalah di luar array angka adalah:",
+    "options": [
+      "Nilai fungsi atau kondisi yang diuji harus bersifat acak agar sampel di titik tengah representatif.",
+      "Kondisi harus bersifat monotonik: semua elemen di satu sisi bernilai false/GOOD lalu berubah konsisten menjadi true/BAD di sisi lainnya.",
+      "Jumlah item harus merupakan perpangkatan dua (2^k) agar tidak terjadi off-by-one error.",
+      "Setiap commit wajib memiliki timestamp Unix yang seragam jaraknya satu sama lain."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Sifat monotonik (false...false, true...true) memungkinkan setengah ruang pencarian dibuang dengan aman setiap langkah.",
+      "Dengan 2.000 commit, sifat monotonik memangkas pengujian menjadi sekitar log2(2000) ≈ 11 langkah."
+    ],
+    "explanation": "Binary Search tidak menuntut array angka maupun panjang 2^k. Yang dibutuhkan adalah predikat monotonik sehingga hasil uji di `mid` menjamin salah satu paruh ruang tidak mungkin memuat titik transisi. Jika bug pernah muncul, hilang, lalu muncul lagi (non-monotonik), bisect bisa membuang commit penyebab yang sebenarnya.",
+    "tags": ["binary-search", "monotonic", "git-bisect"]
+  },
+  {
+    "id": "algo-03-two-ptr-q1",
+    "track": "algorithm",
+    "docId": "algorithm-03-two-pointers",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa pola Two Pointers berlawanan arah (opposite ends) untuk mencari pasangan dengan jumlah `target` membutuhkan array yang sudah terurut?",
+    "keyPoints": [
+      "Arah pergeseran pointer bergantung pada kepastian bahwa menggeser `left++` selalu memperbesar jumlah dan `right--` selalu memperkecil jumlah.",
+      "Tanpa urutan, membuang salah satu ujung berisiko melewatkan pasangan valid yang tersembunyi.",
+      "Keterurutan memungkinkan setiap keputusan perbandingan memangkas ruang kandidat secara pasti dalam O(n)."
+    ],
+    "explanation": "Jika array tidak terurut, mengetahui `arr[left] + arr[right] < target` tidak memberi informasi apakah menaikkan `left` akan menghasilkan jumlah lebih besar atau justru lebih kecil. Pada data tak terurut, gunakan Hash Map agar tetap O(n).",
+    "tags": ["two-pointers", "invariant", "sorted-array"]
+  },
+  {
+    "id": "algo-03-two-ptr-q2",
+    "track": "algorithm",
+    "docId": "algorithm-03-two-pointers",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Kapan Two Pointers pada dua array terurut lebih hemat memori daripada memasukkan satu array ke Hash Set?",
+    "keyPoints": [
+      "Hash Set membutuhkan memori tambahan O(min(n, m)) untuk menyimpan seluruh elemen unik salah satu array.",
+      "Two Pointers hanya membutuhkan beberapa indeks/variabel (O(1) ruang kerja di luar array output).",
+      "Keunggulan ini menonjol saat ukuran daftar sangat besar (misalnya rekonsiliasi jutaan transaksi atau merge stream terurut)."
+    ],
+    "explanation": "Jika kedua sumber data sudah terurut (misalnya dari indeks DB atau file ekspor terurut), dua pointer memindai keduanya dalam satu lintasan O(n + m) tanpa alokasi tabel hash yang memicu tekanan memori dan garbage collection.",
+    "tags": ["two-pointers", "space-complexity", "reconciliation"]
+  },
+  {
+    "id": "algo-03-two-ptr-q3",
+    "track": "algorithm",
+    "docId": "algorithm-03-two-pointers",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "scenario": "Kamu menulis loop Two Pointers untuk merekonsiliasi dua daftar ID transaksi terurut `internalIDs` dan `bankIDs`.",
+    "prompt": "Kondisi mana yang menjamin loop selalu berhenti dan kompleksitas waktunya tetap O(n + m)?",
+    "options": [
+      "Pada setiap iterasi, minimal satu pointer (`i` atau `j`) maju satu langkah dan tidak pernah mundur.",
+      "Setelah menemukan kecocokan, reset pointer `j` ke 0 agar ID bank yang duplikat ikut terdeteksi.",
+      "Panggil `bankIDs.sort()` di dalam loop bila `internalIDs[i] > bankIDs[j]`.",
+      "Gunakan dua loop bersarang yang membandingkan tiap elemen `i` dengan semua elemen `j` mulai dari `i`."
+    ],
+    "correctIndex": 0,
+    "keyPoints": [
+      "Total langkah maksimum dibatasi oleh n + m jika `i` dan `j` hanya bergerak maju.",
+      "Mereset pointer `j` ke 0 atau sorting di dalam loop menghancurkan jaminan O(n + m)."
+    ],
+    "explanation": "Alasan Two Pointers berjalan dalam O(n + m) adalah sifat monoton pergerakan pointer: setiap langkah memperkecil jarak ke akhir array dan tidak pernah mengulang posisi yang sudah dilewati.",
+    "tags": ["two-pointers", "termination", "complexity"]
+  },
+  {
+    "id": "algo-07-bfs-dfs-q1",
+    "track": "algorithm",
+    "docId": "algorithm-07-bfs-dfs",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa BFS menjamin menemukan jalur dengan jumlah hop paling sedikit pada unweighted graph, sedangkan DFS tidak?",
+    "keyPoints": [
+      "BFS memakai Queue (FIFO) sehingga menjelajahi seluruh node jarak d sebelum menyentuh node jarak d + 1.",
+      "Karena bergerak lapis demi lapis, node target yang pertama kali ditemukan pasti berada pada jarak hop minimum.",
+      "DFS memakai Stack/rekursi (LIFO) sehingga bisa langsung masuk jauh ke cabang memutar dan mencapai target lebih dulu lewat jalur yang lebih panjang."
+    ],
+    "explanation": "Urutan FIFO menjaga invariansi level/jarak pada graf tak berbobot. Perlu diingat, jaminan ini hanya berlaku untuk jumlah hop (unweighted); untuk graf berbobot positif gunakan Dijkstra.",
+    "tags": ["bfs", "dfs", "shortest-path"]
+  },
+  {
+    "id": "algo-07-bfs-dfs-q2",
+    "track": "algorithm",
+    "docId": "algorithm-07-bfs-dfs",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Apa risiko yang terjadi jika kita menandai `visited` SETELAH `dequeue`, bukan SAAT `enqueue` pada BFS?",
+    "keyPoints": [
+      "Satu node yang bertetangga dengan banyak node di level yang sama dapat di-enqueue berkali-kali sebelum sempat diproses.",
+      "Memori Queue membengkak drastis pada graf padat dan pekerjaan pemeriksaan tetangga menjadi terduplikasi.",
+      "Menandai `visited` tepat saat enqueue memastikan setiap node masuk antrian tepat satu kali."
+    ],
+    "explanation": "Walaupun hasil akhirnya tetap benar jika dicek ulang saat dequeue, menunda penandaan `visited` membuat antrian tumbuh jauh melampaui O(V) pada graf dengan banyak koneksi silang.",
+    "tags": ["bfs", "visited-set", "performance"]
+  },
+  {
+    "id": "algo-07-bfs-dfs-q3",
+    "track": "algorithm",
+    "docId": "algorithm-07-bfs-dfs",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "scenario": "Kamu menganalisis blast radius perubahan modul `auth-core` pada monorepo dengan rantai dependensi sangat dalam (bisa mencapai puluhan ribu node berantai).",
+    "prompt": "Pendekatan traversal paling aman untuk mengumpulkan semua modul terdampak tanpa risiko crash adalah:",
+    "options": [
+      "DFS rekursif tanpa `visited` karena rantai dependensi selalu berbentuk pohon.",
+      "DFS iteratif memakai explicit Stack di heap dan `Hash Set visited` untuk mencegah stack overflow serta siklus.",
+      "Sorting seluruh node secara alfabetis lalu memeriksa tetangga langsung saja.",
+      "Menjalankan BFS dengan menandai `visited` setelah `dequeue` agar urutan penemuan lebih awal."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Explicit Stack berada di heap sehingga aman dari batas kedalaman call stack rekursi.",
+      "Hash Set `visited` wajib digunakan agar dependensi siklik tidak memicu infinite loop."
+    ],
+    "explanation": "Rantai dependensi yang sangat dalam bisa memicu stack overflow pada DFS rekursif, dan dependensi sirkular antar paket bisa terjadi. DFS iteratif dengan explicit Stack dan `visited` menelusuri seluruh modul terdampak dalam O(V + E) secara aman.",
+    "tags": ["dfs", "iterative", "stack-overflow"]
+  }
+]

@@ -1,0 +1,351 @@
+[
+  {
+    "id": "db-01-storage-q1",
+    "track": "database-engineering",
+    "docId": "database-engineering-01-storage-engine-btree-lsm",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa LSM-Tree membutuhkan Bloom Filter pada setiap SSTable?",
+    "hints": [
+      "Pikirkan apa yang terjadi saat mencari key yang ternyata tidak ada di database."
+    ],
+    "keyPoints": [
+      "Data pada LSM-Tree tersebar di banyak file SSTable yang immutable.",
+      "Tanpa Bloom Filter, query untuk key yang tidak ada harus memeriksa disk di setiap SSTable (read amplification tinggi).",
+      "Bloom Filter menjawab secara cepat di memori: \"pasti tidak ada\" (0 false negative) sehingga I/O disk bisa dilewati."
+    ],
+    "explanation": "Bloom Filter memangkas drastis read amplification pada LSM-Tree dengan memori sangat kecil; hanya sedikit false positive yang perlu diverifikasi ke disk.",
+    "tags": ["storage-engine", "lsm-tree", "bloom-filter"]
+  },
+  {
+    "id": "db-01-storage-q2",
+    "track": "database-engineering",
+    "docId": "database-engineering-01-storage-engine-btree-lsm",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Apa yang terjadi pada performa baca dan ruang disk jika proses compaction di LSM-Tree tertinggal jauh di belakang laju penulisan?",
+    "keyPoints": [
+      "Jumlah file SSTable terus menumpuk sehingga latensi baca melonjak (harus memeriksa banyak level/file).",
+      "Versi baris lama dan tombstone (penanda hapus) tidak segera dibersihkan sehingga ruang disk membengkak.",
+      "Pada kasus ekstrem, storage engine memicu write stall/throttle untuk memberi waktu compaction mengejar."
+    ],
+    "explanation": "Kecepatan tulis sequential LSM-Tree tidak gratis; pekerjaan penataan dipindahkan ke compaction latar belakang yang tetap mengonsumsi I/O dan CPU.",
+    "tags": ["storage-engine", "lsm-tree", "compaction"]
+  },
+  {
+    "id": "db-01-storage-q3",
+    "track": "database-engineering",
+    "docId": "database-engineering-01-storage-engine-btree-lsm",
+    "sectionAnchor": "1-teori-cara-kerja",
+    "type": "compare",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "compareSides": ["B-Tree (In-Place)", "LSM-Tree (Append-Only)"],
+    "prompt": "Bandingkan B-Tree vs LSM-Tree untuk memilih storage engine pada IoT telemetry write-heavy dibanding ledger e-commerce read/write seimbang.",
+    "keyPoints": [
+      "B-Tree unggul pada baca terprediksi (point/range lookup) karena satu key berada di satu halaman; namun tulis memicu random I/O dan page split.",
+      "LSM-Tree mengubah tulis menjadi sequential append (MemTable → SSTable) sehingga sangat tinggi write throughput-nya untuk telemetry/log.",
+      "LSM-Tree menanggung read amplification dan beban compaction sehingga perlu Bloom Filter dan tuning compaction."
+    ],
+    "explanation": "Itulah sebabnya sistem OLTP klasik seperti PostgreSQL/InnoDB memakai B-Tree, sedangkan time-series atau ingestion berat seperti RocksDB/Cassandra memakai LSM-Tree.",
+    "tags": ["storage-engine", "b-tree", "lsm-tree", "tradeoff"]
+  },
+  {
+    "id": "db-02-wal-q1",
+    "track": "database-engineering",
+    "docId": "database-engineering-02-wal-crash-recovery-buffer-pool",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa WAL (Write-Ahead Log) harus di-`fsync` ke disk sebelum transaksi mengembalikan status `COMMIT` sukses ke klien?",
+    "keyPoints": [
+      "Halaman data utama biasanya baru diperbarui di RAM (dirty page di Buffer Pool) dan belum ditulis ke disk.",
+      "`write()` tanpa `fsync` hanya masuk ke OS page cache yang ikut hilang saat server mati lampu atau kernel panic.",
+      "Dengan `fsync` WAL terlebih dahulu, durability (huruf D di ACID) terjamin karena perubahan dapat di-replay saat crash recovery."
+    ],
+    "explanation": "Menulis log secara sequential jauh lebih cepat daripada men-flush halaman B-Tree acak ke disk, sekaligus tetap menjamin transaksi ter-commit tidak hilang.",
+    "tags": ["wal", "durability", "fsync", "acid"]
+  },
+  {
+    "id": "db-02-wal-q2",
+    "track": "database-engineering",
+    "docId": "database-engineering-02-wal-crash-recovery-buffer-pool",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Apa yang terjadi pada latensi baca jika ukuran Buffer Pool jauh lebih kecil daripada working set data aktif?",
+    "options": [
+      "Database otomatis mematikan index B-Tree dan hanya memakai WAL untuk query baca.",
+      "Cache hit ratio jatuh sehingga terjadi disk thrashing: halaman terus di-evict dan dibaca ulang dari disk.",
+      "Transaksi menjadi non-blocking karena seluruh pembacaan dialihkan ke standby replica.",
+      "Tidak ada dampak selama query memiliki klausa LIMIT."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Working set yang tidak muat di RAM memicu cache miss berulang pada Buffer Pool.",
+      "IOPS disk melonjak dan tail latency (p95/p99) memburuk tajam."
+    ],
+    "explanation": "Buffer Pool yang terlalu kecil memaksa halaman panas keluar sebelum dipakai lagi. Solusinya bisa berupa menaikkan RAM/pool, memperbaiki index agar lebih sedikit halaman yang disentuh, atau mengarsipkan data dingin.",
+    "tags": ["buffer-pool", "caching", "latency"]
+  },
+  {
+    "id": "db-02-wal-q3",
+    "track": "database-engineering",
+    "docId": "database-engineering-02-wal-crash-recovery-buffer-pool",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "debug",
+    "difficulty": 3,
+    "sourceOrigin": "curated",
+    "prompt": "Identifikasi risiko kehilangan data (durability bug) pada alur commit WAL berikut dan jelaskan perbaikannya.",
+    "codeLanguage": "go",
+    "codeSnippet": "func (w *WAL) Commit(entry []byte) error {\n  if _, err := w.file.Write(entry); err != nil {\n    return err\n  }\n  go func() {\n    _ = w.file.Sync() // flush async di background\n  }()\n  return nil\n}",
+    "hints": [
+      "Kapan `return nil` dikirim ke klien dibanding waktu `Sync()` selesai?"
+    ],
+    "keyPoints": [
+      "`return nil` dijalankan sebelum `w.file.Sync()` selesai sehingga data masih berada di OS page cache.",
+      "Jika listrik mati sebelum goroutine background selesai, transaksi yang sudah dilaporkan sukses ke klien akan hilang.",
+      "Perbaikan: panggil `w.file.Sync()` secara sinkron sebelum mengembalikan sukses (atau gunakan group commit bila butuh throughput tinggi)."
+    ],
+    "explanation": "Untuk menjamin ACID durability, acknowledgment `COMMIT` wajib menunggu hasil `fsync` (kecuali bisnis secara eksplisit menerima loss window seperti `synchronous_commit = off` di PostgreSQL untuk data non-finansial).",
+    "tags": ["wal", "fsync", "crash-recovery"]
+  },
+  {
+    "id": "db-03-mvcc-q1",
+    "track": "database-engineering",
+    "docId": "database-engineering-03-mvcc-vacuum-bloat",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa satu transaksi `SELECT` yang dibiarkan `idle in transaction` selama 6 jam bisa membuat ukuran disk tabel lain membengkak?",
+    "hints": [
+      "Apa yang membatasi `VACUUM` saat memutuskan dead tuple mana yang aman dihapus?"
+    ],
+    "keyPoints": [
+      "Transaksi terbuka menahan snapshot lama (oldest xmin) agar baris yang terlihat saat transaksi dimulai tetap konsisten.",
+      "`VACUUM` tidak boleh membersihkan dead tuple yang lebih baru dari snapshot tertua yang masih aktif.",
+      "Akibatnya dead tuple dari UPDATE/DELETE di tabel lain menumpuk dan menyebabkan table/index bloat."
+    ],
+    "explanation": "Inilah alasan pentingnya memasang `idle_in_transaction_session_timeout` dan memantau `pg_stat_activity` di PostgreSQL produksi.",
+    "tags": ["mvcc", "postgresql", "vacuum", "bloat"]
+  },
+  {
+    "id": "db-03-mvcc-q2",
+    "track": "database-engineering",
+    "docId": "database-engineering-03-mvcc-vacuum-bloat",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "compare",
+    "difficulty": 3,
+    "sourceOrigin": "cek-pemahaman",
+    "compareSides": ["PostgreSQL MVCC", "MySQL InnoDB MVCC"],
+    "prompt": "Apa perbedaan utama cara PostgreSQL dan MySQL InnoDB menyimpan versi baris lama pada MVCC?",
+    "keyPoints": [
+      "PostgreSQL menyimpan versi lama langsung sebagai tuple baru di dalam heap tabel utama (append-only) dan membersihkannya via VACUUM.",
+      "InnoDB memperbarui baris di tempat (in-place) pada clustered index dan menaruh versi lama di Undo Log terpisah.",
+      "Konsekuensinya, update di Postgres juga dapat memicu write amplification ke index sekunder (kecuali HOT update), sementara InnoDB perlu me-reconstruct versi lama dari undo chain."
+    ],
+    "explanation": "Memahami perbedaan arsitektur ini menjelaskan mengapa Postgres sangat sensitif terhadap tuning autovacuum pada tabel high-churn seperti queue table.",
+    "tags": ["mvcc", "postgresql", "mysql", "architecture"]
+  },
+  {
+    "id": "db-03-mvcc-q3",
+    "track": "database-engineering",
+    "docId": "database-engineering-03-mvcc-vacuum-bloat",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa `VACUUM` biasa di PostgreSQL tidak langsung mengecilkan ukuran file di OS (berbeda dengan `VACUUM FULL`)?",
+    "keyPoints": [
+      "`VACUUM` biasa menandai ruang dead tuple sebagai ruang kosong internal yang dapat dipakai ulang oleh INSERT/UPDATE Postgres berikutnya.",
+      "File di OS umumnya tidak dipangkas (kecuali beberapa halaman kosong di paling akhir file).",
+      "`VACUUM FULL` menulis ulang seluruh tabel ke file baru sehingga ukuran disk turun, tetapi mengambil `ACCESS EXCLUSIVE` lock yang memblokir baca dan tulis."
+    ],
+    "explanation": "Di produksi, jangan sembarangan menjalankan `VACUUM FULL` pada tabel besar yang aktif; gunakan autovacuum yang sehat atau alat rewrite online seperti `pg_repack`.",
+    "tags": ["mvcc", "postgresql", "vacuum"]
+  },
+  {
+    "id": "db-04-planner-q1",
+    "track": "database-engineering",
+    "docId": "database-engineering-04-query-planner-join-algorithms",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Kapan Nested Loop Join justru lebih cepat daripada Hash Join?",
+    "options": [
+      "Ketika kedua tabel berukuran puluhan juta baris tanpa index apa pun.",
+      "Ketika sisi luar (outer) menghasilkan sedikit baris dan sisi dalam (inner) memiliki index selektif pada kolom join.",
+      "Ketika hasil join harus diurutkan secara descending tanpa klausa ORDER BY.",
+      "Ketika memori `work_mem` bernilai tidak terbatas."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Nested Loop murah ketika outer set sangat kecil (mis. puluhan baris) dan setiap lookup ke inner cukup O(log n) lewat index.",
+      "Hash Join harus membangun hash table untuk satu tabel penuh sehingga kalah cepat untuk lookup OLTP kecil."
+    ],
+    "explanation": "Tidak ada satu algoritma join terbaik untuk semua kasus; planner memilih antara Nested Loop, Hash Join, dan Merge Join berdasarkan estimasi kardinalitas dan keberadaan index.",
+    "tags": ["query-planner", "join", "indexing"]
+  },
+  {
+    "id": "db-04-planner-q2",
+    "track": "database-engineering",
+    "docId": "database-engineering-04-query-planner-join-algorithms",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Apa yang terjadi pada Hash Join jika ukuran hash table melebihi batas `work_mem`?",
+    "keyPoints": [
+      "Database memecah proses join ke dalam beberapa batch dan menumpahkan (spill) sebagian data sementara ke disk (temp files).",
+      "Latensi query melonjak drastis karena operasi yang seharusnya di RAM berubah menjadi I/O disk.",
+      "Ini terlihat pada `EXPLAIN (ANALYZE, BUFFERS)` sebagai `Batches: > 1` dan tingginya `temp read/written`."
+    ],
+    "explanation": "Menaikkan `work_mem` secara global terlalu tinggi juga berbahaya karena dialokasikan per node operasi × jumlah koneksi aktif (risiko OOM).",
+    "tags": ["query-planner", "hash-join", "work-mem"]
+  },
+  {
+    "id": "db-04-planner-q3",
+    "track": "database-engineering",
+    "docId": "database-engineering-04-query-planner-join-algorithms",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa selisih besar antara `estimated rows` dan `actual rows` di `EXPLAIN ANALYZE` hampir selalu menghasilkan query plan yang buruk?",
+    "keyPoints": [
+      "Cost-based planner memilih strategi join dan akses (Index vs Seq Scan) berdasarkan estimasi jumlah baris.",
+      "Jika estimasi jauh lebih kecil (mis. karena statistik basi setelah bulk import), planner dapat memilih Nested Loop yang berujung jutaan lookup berulang.",
+      "Menjalankan `ANALYZE` (atau memperbaiki korelasi statistik) memperbarui histogram agar estimasi kembali akurat."
+    ],
+    "explanation": "Saat men-debug query lambat, selalu bandingkan `rows=` estimasi terhadap `actual rows` sebelum langsung menambah index baru.",
+    "tags": ["query-planner", "explain-analyze", "statistics"]
+  },
+  {
+    "id": "db-05-pooling-q1",
+    "track": "database-engineering",
+    "docId": "database-engineering-05-connection-pooling-concurrency",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa menaikkan `max_connections` dari 100 menjadi 2.000 di PostgreSQL tanpa pooler justru menurunkan throughput saat beban puncak?",
+    "keyPoints": [
+      "Setiap koneksi PostgreSQL adalah proses OS terpisah dengan overhead memori dan context switch.",
+      "Terlalu banyak koneksi aktif bersamaan memicu perebutan CPU, CPU cache thrashing, dan kontensi lock internal.",
+      "Connection pooler (mis. PgBouncer) menjaga koneksi fisik ke DB tetap kecil dan dekat kapasitas optimal core/disk sambil mengantrekan klien."
+    ],
+    "explanation": "Server database bekerja paling cepat ketika jumlah query aktif paralel dibatasi secara sehat sesuai core CPU dan kapasitas I/O, bukan dibanjiri ribuan koneksi.",
+    "tags": ["connection-pooling", "postgresql", "throughput"]
+  },
+  {
+    "id": "db-05-pooling-q2",
+    "track": "database-engineering",
+    "docId": "database-engineering-05-connection-pooling-concurrency",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa fitur `LISTEN/NOTIFY` atau session-level temporary table bermasalah pada mode **Transaction Pooling** di PgBouncer?",
+    "options": [
+      "Karena PgBouncer mengenkripsi ulang seluruh query sehingga perintah DDL ditolak.",
+      "Karena koneksi backend dikembalikan ke pool segera setelah transaksi selesai, sehingga transaksi berikutnya dari klien bisa mendapat backend berbeda tanpa state sesi lama.",
+      "Karena Transaction Pooling hanya mendukung query SELECT tanpa transaksi tulis.",
+      "Karena temporary table selalu disimpan di browser klien."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Transaction Pooling memetakan koneksi backend hanya selama satu blok BEGIN…COMMIT.",
+      "State tingkat sesi (`SET`, prepared statement tanpa dukungan khusus, `LISTEN`, temp table) tidak terikat konsisten ke klien yang sama."
+    ],
+    "explanation": "Gunakan session pooling khusus untuk workload yang membutuhkan state sesi persisten, atau pastikan aplikasi tetap stateless per transaksi.",
+    "tags": ["connection-pooling", "pgbouncer", "transaction-pooling"]
+  },
+  {
+    "id": "db-05-pooling-q3",
+    "track": "database-engineering",
+    "docId": "database-engineering-05-connection-pooling-concurrency",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "debug",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Temukan anti-pattern konkurensi database pada handler checkout berikut dan jelaskan perbaikannya.",
+    "codeLanguage": "ts",
+    "codeSnippet": "await db.transaction(async (tx) => {\n  await tx.insert(orders).values({ id, status: 'pending' });\n  const charge = await paymentGateway.charge(amount); // HTTP 1.5s - 10s\n  await tx.update(orders).set({ status: charge.ok ? 'paid' : 'failed' }).where(eq(orders.id, id));\n});",
+    "hints": [
+      "Apa yang terjadi pada koneksi pool dan row lock selama HTTP call berlangsung?"
+    ],
+    "keyPoints": [
+      "Transaksi menahan koneksi DB dari pool dan row/snapshot lock selama panggilan HTTP eksternal yang lambat atau timeout.",
+      "Saat gateway melambat, seluruh pool koneksi cepat habis (connection exhaustion) dan layanan lain ikut lumpuh.",
+      "Perbaikan: commit status `pending` dulu, panggil HTTP gateway di luar transaksi, lalu update hasil di transaksi pendek terpisah (dengan idempotency key / outbox)."
+    ],
+    "explanation": "Aturan dasar transaksi database: jangan pernah melakukan I/O jaringan eksternal di dalam blok `BEGIN...COMMIT`.",
+    "tags": ["connection-pooling", "transactions", "resilience"]
+  },
+  {
+    "id": "db-06-specialized-q1",
+    "track": "database-engineering",
+    "docId": "database-engineering-06-specialized-engines",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa `WHERE title LIKE '%sepatu%'` tidak bisa memakai B-Tree index standar?",
+    "keyPoints": [
+      "B-Tree mengurutkan string berdasarkan karakter dari kiri ke kanan (prefix).",
+      "Wildcard di awal (`%`) menghilangkan awalan yang diketahui sehingga tidak ada titik awal pencarian di pohon.",
+      "Untuk pencarian substring/teks bebas dibutuhkan Inverted Index (FTS) atau Trigram (GIN `pg_trgm`)."
+    ],
+    "explanation": "B-Tree hanya efektif untuk equality dan prefix search (`LIKE 'sepatu%'`); pola substring membutuhkan struktur indeks khusus seperti Inverted Index.",
+    "tags": ["indexing", "b-tree", "full-text-search"]
+  },
+  {
+    "id": "db-06-specialized-q2",
+    "track": "database-engineering",
+    "docId": "database-engineering-06-specialized-engines",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "compare",
+    "difficulty": 3,
+    "sourceOrigin": "cek-pemahaman",
+    "compareSides": ["HNSW (ANN Vector Index)", "Exact Sequential Scan"],
+    "prompt": "Apa trade-off utama index vektor HNSW dibandingkan Exact Scan?",
+    "keyPoints": [
+      "HNSW (Approximate Nearest Neighbor) jauh lebih cepat pada dataset vektor besar karena menelusuri graf berlapis, tetapi hasil tidak dijamin 100% akurat (trade-off recall vs latency).",
+      "HNSW memakan RAM dan waktu build index yang besar.",
+      "Exact Scan menjamin recall 100%, nol memori index ekstra, tetapi latensi tumbuh linear O(n) sehingga lambat di skala jutaan vektor."
+    ],
+    "explanation": "Untuk dataset kecil beberapa ribu baris, exact scan sering sudah cukup cepat dan lebih sederhana; HNSW dipakai saat latensi query menjadi bottleneck pada skala besar.",
+    "tags": ["vector-search", "hnsw", "tradeoff"]
+  },
+  {
+    "id": "db-06-specialized-q3",
+    "track": "database-engineering",
+    "docId": "database-engineering-06-specialized-engines",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa menghapus data lama dengan `DROP TABLE` / detach time-partition jauh lebih murah daripada `DELETE FROM metrics WHERE created_at < ...`?",
+    "options": [
+      "Karena `DELETE` mengunci seluruh cluster database selama seminggu.",
+      "Karena `DROP` partisi hanya menghapus metadata dan file fisik sekali tanpa menghasilkan jutaan dead tuple, churn WAL, maupun pekerjaan VACUUM.",
+      "Karena tabel partisi disimpan di memori volatile sehingga tidak menyentuh disk.",
+      "Karena `DELETE` tidak mendukung klausa perbandingan tanggal."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "`DELETE` massal menulis banyak log WAL, memperbarui index per baris, dan meninggalkan dead tuple yang memicu bloat.",
+      "`DROP` partisi langsung membebaskan ruang disk ke OS dalam waktu sangat singkat."
+    ],
+    "explanation": "Time-based partitioning adalah praktik standar untuk log, metrik, dan event agar siklus retensi data tetap cepat dan tidak membebani vacuum.",
+    "tags": ["partitioning", "time-series", "vacuum"]
+  }
+]

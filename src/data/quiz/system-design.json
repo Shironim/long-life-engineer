@@ -1,0 +1,235 @@
+[
+  {
+    "id": "sysdesign-02-index-q1",
+    "track": "system-design",
+    "docId": "system-design-02-database-sql-indexing",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa memberi index pada semua kolom di sebuah tabel justru merugikan performa tulis (INSERT/UPDATE/DELETE) dan penyimpanan?",
+    "keyPoints": [
+      "Setiap index tambahan adalah struktur B-Tree terpisah yang memakan ruang disk dan memori cache.",
+      "Setiap operasi INSERT, UPDATE kolom terindeks, atau DELETE harus ikut memperbarui seluruh B-Tree terkait.",
+      "Index hanya layak ditambahkan berdasarkan pola query baca yang nyata dan terukur lewat EXPLAIN ANALYZE."
+    ],
+    "explanation": "Index mempercepat pembacaan dengan mengorbankan write amplification dan kapasitas penyimpanan. Terlalu banyak index juga memboroskan buffer pool sehingga halaman tabel aktif lebih cepat tergusur dari RAM.",
+    "tags": ["database", "indexing", "write-amplification"]
+  },
+  {
+    "id": "sysdesign-02-index-q2",
+    "track": "system-design",
+    "docId": "system-design-02-database-sql-indexing",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Jika kamu memiliki composite index `(tenant_id, status)`, apakah query `WHERE status = 'OPEN'` dapat memakainya secara optimal? Jelaskan alasannya.",
+    "keyPoints": [
+      "Tidak optimal karena melanggar aturan leftmost prefix pada B-Tree composite index.",
+      "Data di dalam B-Tree diurutkan berdasarkan `tenant_id` terlebih dahulu, baru `status` di dalam masing-masing tenant.",
+      "Tanpa filter pada `tenant_id`, database tidak bisa melompat langsung ke satu rentang `status = 'OPEN'` dan sering kali jatuh ke Sequential Scan."
+    ],
+    "explanation": "Struktur composite index seperti buku telepon yang diurutkan per kota (`tenant_id`) lalu nama (`status`). Mencari nama tanpa mengetahui kotanya memaksa pemindaian seluruh bagian.",
+    "tags": ["database", "composite-index", "leftmost-prefix"]
+  },
+  {
+    "id": "sysdesign-02-index-q3",
+    "track": "system-design",
+    "docId": "system-design-02-database-sql-indexing",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "scenario": "Halaman riwayat transaksi memiliki 5 juta baris dan endpoint `GET /me/orders?status=PAID&page=500` memakan waktu 2,4 detik karena memakai `LIMIT 20 OFFSET 10000`.",
+    "prompt": "Mengapa mengganti OFFSET ke Keyset (Cursor) Pagination membuat latensi konsisten cepat di halaman yang dalam?",
+    "options": [
+      "Keyset Pagination mematikan index sehingga database dapat membaca tabel secara paralel penuh.",
+      "Dengan filter `(created_at, id) < ($3, $4)`, database langsung melompat ke posisi cursor lewat B-Tree tanpa membaca lalu membuang 10.000 baris sebelumnya.",
+      "Keyset Pagination menyimpan seluruh hasil halaman 1–1000 secara otomatis di RAM PostgreSQL.",
+      "Mengubah OFFSET menjadi cursor menurunkan ukuran setiap baris JSON yang dikirim ke browser."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "OFFSET tetap memaksa DB membaca dan membuang N baris awal sebelum mengembalikan 20 baris.",
+      "Cursor komposit `(created_at, id)` memanfaatkan composite index untuk mulai membaca tepat dari batas halaman terakhir."
+    ],
+    "explanation": "Biaya `OFFSET` tumbuh linear terhadap nomor halaman karena database harus memindai lalu membuang baris-baris yang dilewati. Keyset Pagination memakai penanda deterministik (ditambah `id` sebagai pemecah seri) sehingga biaya tetap ~O(log n + limit).",
+    "tags": ["database", "pagination", "indexing"]
+  },
+  {
+    "id": "sysdesign-03-acid-q1",
+    "track": "system-design",
+    "docId": "system-design-03-transactions-acid-locks",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa mengecek `if (product.stock >= qty)` di kode aplikasi lalu menjalankan `UPDATE products SET stock = stock - qty` tetap bisa membuat stok minus saat trafik bersamaan?",
+    "keyPoints": [
+      "Pola read-then-write ini bukan operasi atomik sehingga rentan terhadap race condition (time-of-check to time-of-use).",
+      "Dua request bersamaan dapat sama-sama membaca `stock = 1`, sama-sama lolos validasi aplikasi, lalu keduanya mengeksekusi pengurangan.",
+      "Pengecekan dan pengurangan harus disatukan secara atomik di database (kondisi WHERE atau lock) dan dijaga oleh constraint `CHECK (stock >= 0)`."
+    ],
+    "explanation": "Di antara pembacaan di memori aplikasi dan penulisan SQL, transaksi lain bisa mengubah nilai baris yang sama. Validasi di kode aplikasi saja tidak cukup untuk menjaga invariansi konkurensi.",
+    "tags": ["transactions", "race-condition", "atomicity"]
+  },
+  {
+    "id": "sysdesign-03-acid-q2",
+    "track": "system-design",
+    "docId": "system-design-03-transactions-acid-locks",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Bagaimana cara paling sederhana mencegah Deadlock ketika satu transaksi harus mengunci lebih dari satu baris di tabel yang sama?",
+    "keyPoints": [
+      "Tetapkan urutan penguncian yang deterministik secara global di seluruh kode.",
+      "Contoh: saat transfer antara dua akun, selalu urutkan ID secara ascending lalu kunci dengan `ORDER BY id ASC FOR UPDATE`.",
+      "Urutan konsisten memutus kondisi tunggu melingkar (circular wait) antara dua transaksi."
+    ],
+    "explanation": "Deadlock muncul saat Transaksi 1 mengunci A lalu menunggu B, sementara Transaksi 2 mengunci B lalu menunggu A. Bila keduanya selalu meminta lock dari ID terkecil ke terbesar, salah satunya akan berhasil mendapatkan A lebih dulu dan yang lain menunggu dengan tertib.",
+    "tags": ["transactions", "deadlock", "locking"]
+  },
+  {
+    "id": "sysdesign-03-acid-q3",
+    "track": "system-design",
+    "docId": "system-design-03-transactions-acid-locks",
+    "sectionAnchor": "4-studi-kasus-nyata-flash-sale-stok-terbatas-tanpa-overselling",
+    "type": "mcq",
+    "difficulty": 3,
+    "sourceOrigin": "curated",
+    "scenario": "Saat flash sale 100 unit barang diserbu 5.000 request/detik pada satu baris produk yang sama, tim melihat connection pool database penuh dan latensi meledak.",
+    "prompt": "Pernyataan mana yang paling tepat membandingkan `SELECT ... FOR UPDATE` vs Atomic Conditional Update (`WHERE stock >= $1`)?",
+    "options": [
+      "`SELECT ... FOR UPDATE` membebaskan koneksi pool lebih cepat karena lock dipegang di memori browser.",
+      "Atomic Conditional Update menggabungkan cek dan pengurangan dalam satu statement SQL tanpa menahan lock selama round-trip aplikasi; jika beban ekstrem tetap bisa dipadukan dengan reservasi atomik di Redis dan `CHECK (stock >= 0)` di DB.",
+      "Atomic Conditional Update tidak menjamin konsistensi sehingga harus selalu dibungkus `SELECT` di luar transaksi.",
+      "Menghapus `CHECK (stock >= 0)` akan menyelesaikan kontensi karena PostgreSQL tidak perlu memvalidasi nilai kolom."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Pessimistic lock menahan baris dan koneksi selama seluruh durasi transaksi aplikasi.",
+      "Atomic conditional update memindahkan kondisi stok langsung ke klausa WHERE dalam satu statement atomik.",
+      "Constraint `CHECK (stock >= 0)` tetap penting sebagai jaring pengaman terakhir di skema DB."
+    ],
+    "explanation": "Pada `FOR UPDATE` yang disertai logika aplikasi di antara baca dan tulis, ribuan request antre menahan koneksi pool. Atomic conditional update mempersingkat durasi penguncian baris ke satu statement saja dan tetap konsisten bila dikombinasikan dengan constraint skema.",
+    "tags": ["transactions", "locking", "flash-sale"]
+  },
+  {
+    "id": "sysdesign-04-cache-q1",
+    "track": "system-design",
+    "docId": "system-design-04-caching",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa setiap item di Redis Cache sebaiknya selalu diberi TTL, bahkan jika kita sudah menghapus cache secara manual saat data di-update?",
+    "keyPoints": [
+      "Penghapusan manual bisa gagal karena error jaringan, bug jalur update baru, atau crash di antara commit DB dan delete cache.",
+      "TTL menjadi jaring pengaman agar data basi (stale data) memiliki batas umur maksimum dan akhirnya dibersihkan otomatis.",
+      "TTL juga membantu mencegah memori cache dipenuhi key lama yang sudah jarang dipakai."
+    ],
+    "explanation": "Invalidasi manual meningkatkan freshness, tetapi kegagalan parsial atau race condition saat cache miss tetap bisa meninggalkan data lama di Redis. TTL membatasi durasi ketidakcocokan dan menjaga kapasitas memori.",
+    "tags": ["caching", "ttl", "stale-data"]
+  },
+  {
+    "id": "sysdesign-04-cache-q2",
+    "track": "system-design",
+    "docId": "system-design-04-caching",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Apa itu Cache Stampede (Thundering Herd) dan bagaimana teknik Singleflight serta TTL Jitter mencegahnya?",
+    "keyPoints": [
+      "Cache Stampede terjadi saat cache populer kedaluwarsa dan ratusan/ribuan request bersamaan mengalami cache miss lalu menghantam DB serentak.",
+      "Singleflight (request coalescing) memastikan hanya 1 query DB berjalan per key pada satu proses dan hasilnya dibagikan ke pemanggil lain yang menunggu.",
+      "TTL Jitter menambahkan jeda acak pada waktu kedaluwarsa sehingga banyak key tidak habis di detik yang sama."
+    ],
+    "explanation": "Tanpa mitigasi, masa kedaluwarsa cache berubah menjadi spike trafik ke database yang berpotensi memicu cascading failure. Jitter menyebar waktu miss secara waktu, sedangkan singleflight menggabungkan miss yang terjadi pada key yang sama.",
+    "tags": ["caching", "stampede", "singleflight"]
+  },
+  {
+    "id": "sysdesign-04-cache-q3",
+    "track": "system-design",
+    "docId": "system-design-04-caching",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "scenario": "Tim backend ingin mempercepat halaman checkout dengan menyimpan saldo wallet dan sisa stok ke Redis (TTL 5 menit) lalu memvalidasi transaksi hanya dari cache tersebut.",
+    "prompt": "Evaluasi arsitektur yang paling tepat untuk keputusan tersebut adalah:",
+    "options": [
+      "Aman selama Redis memakai kebijakan eviksi `allkeys-lru` agar key saldo selalu tersedia.",
+      "Tidak aman: saldo dan stok checkout menuntut konsistensi real-time mutlak sehingga validasi akhir harus membaca/memodifikasi sumber otoritatif (database transaksi).",
+      "Aman jika TTL diperpendek dari 5 menit menjadi 10 detik saja tanpa mekanisme lain.",
+      "Masalah dapat diselesaikan sepenuhnya dengan menambah ukuran RAM cluster Redis."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Caching menukar konsistensi real-time demi latensi rendah dan pengurangan beban DB.",
+      "Operasi finansial atau pengurangan stok kritis membutuhkan validasi otoritatif di sumber kebenaran."
+    ],
+    "explanation": "Sekecil apa pun TTL-nya, jendela stale data tetap ada dan bisa menyebabkan double-spend atau overselling. Cache tepat untuk data read-heavy yang mentoleransi sedikit keterlambatan (seperti profil atau URL redirect statis), bukan sebagai satu-satunya penentu kebenaran transaksi uang/stok.",
+    "tags": ["caching", "consistency", "trade-off"]
+  },
+  {
+    "id": "sysdesign-06-queue-q1",
+    "track": "system-design",
+    "docId": "system-design-06-async-queue-worker",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa setiap job yang diproses oleh Background Worker di Message Queue wajib didesain agar idempotent?",
+    "keyPoints": [
+      "Sebagian besar message queue menjamin at-least-once delivery, bukan exactly-once.",
+      "Job yang sama dapat dikirim ulang jika worker selesai mengerjakan efek samping tetapi crash sebelum mengirim ACK ke queue.",
+      "Dengan pengecekan status di DB atau idempotency key, eksekusi ulang menghasilkan efek akhir yang sama tanpa duplikasi."
+    ],
+    "explanation": "Duplikasi pengiriman adalah perilaku normal di sistem terdistribusi saat timeout atau kegagalan jaringan terjadi. Tanpa idempotency, worker bisa mengirim email dua kali, membuat invoice ganda, atau menagih pelanggan berulang.",
+    "tags": ["queue", "idempotency", "at-least-once"]
+  },
+  {
+    "id": "sysdesign-06-queue-q2",
+    "track": "system-design",
+    "docId": "system-design-06-async-queue-worker",
+    "sectionAnchor": "5-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Apa fungsi Dead-Letter Queue (DLQ) ketika sebuah job gagal diproses secara terus-menerus?",
+    "keyPoints": [
+      "Setelah mencapai batas maksimum retry, job dipindahkan ke DLQ agar tidak terus memblokir antrian utama (poison message).",
+      "Payload dan konteks kegagalan tetap tersimpan sehingga tidak hilang diam-diam dan dapat diinspeksi engineer.",
+      "Setelah bug diperbaiki, job dari DLQ dapat di-replay kembali dengan aman (selama worker idempotent)."
+    ],
+    "explanation": "Tanpa DLQ, satu pesan berpayload korup akan di-retry tanpa henti dan memakan kapasitas worker atau menunda job sehat di belakangnya.",
+    "tags": ["queue", "dlq", "resilience"]
+  },
+  {
+    "id": "sysdesign-06-queue-q3",
+    "track": "system-design",
+    "docId": "system-design-06-async-queue-worker",
+    "sectionAnchor": "3-contoh-lebih-kompleks-transactional-outbox-mencegah-db-commit-sukses-tapi-enqueue-gagal",
+    "type": "mcq",
+    "difficulty": 3,
+    "sourceOrigin": "curated",
+    "scenario": "Pada kode checkout, sistem menjalankan `db.commit()` untuk mengubah order menjadi `PAID`, lalu pada baris berikutnya memanggil `queue.enqueue('send_receipt')`.",
+    "prompt": "Apa risiko utama pola dual-write ini dan bagaimana pola Transactional Outbox menyelesaikannya?",
+    "options": [
+      "Risikonya adalah queue terlalu cepat; Outbox menambahkan `sleep()` sebelum memanggil queue.",
+      "Jika koneksi ke queue putus tepat setelah `db.commit()`, order berstatus `PAID` tetapi event kwitansi hilang. Outbox menyimpan record event di tabel DB dalam transaksi ACID yang sama, lalu proses relay mem-publish-nya.",
+      "Outbox menggantikan database relasional dengan message queue sehingga hanya ada satu penyimpanan.",
+      "Dual-write aman asalkan timeout HTTP client dinaikkan menjadi 60 detik."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Dual-write ke DB dan queue tidak bersifat atomik sehingga rentan kehilangan event saat gangguan jaringan.",
+      "Transactional Outbox menyatukan perubahan data bisnis dan pencatatan event dalam satu transaksi SQL."
+    ],
+    "explanation": "Karena DB commit dan publish ke Redis/RabbitMQ berada di sistem berbeda, keduanya bisa gagal sebagian. Menulis baris `outbox_events` dalam transaksi SQL yang sama menjamin setiap order `PAID` pasti memiliki event siap dikirim oleh relay (lalu worker tetap harus idempotent karena relay memakai at-least-once).",
+    "tags": ["queue", "transactional-outbox", "dual-write"]
+  }
+]

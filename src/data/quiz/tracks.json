@@ -1,0 +1,32 @@
+[
+  {
+    "id": "algorithm",
+    "label": "Algorithm",
+    "description": "Big-O, Binary Search, Two Pointers, dan BFS/DFS beserta jebakan kompleksitas nyata.",
+    "file": "algorithm.json"
+  },
+  {
+    "id": "system-design",
+    "label": "System Design",
+    "description": "SQL Indexing, ACID & Locking, Caching, dan Async Queue / Transactional Outbox.",
+    "file": "system-design.json"
+  },
+  {
+    "id": "data-structure",
+    "label": "Data Structure",
+    "description": "Array, String, Hash Map/Set, Linked List, Stack/Queue, Tree/BST, Heap, dan Graph.",
+    "file": "data-structure.json"
+  },
+  {
+    "id": "database-engineering",
+    "label": "Database Engineering",
+    "description": "B-Tree vs LSM-Tree, WAL & Buffer Pool, MVCC/Vacuum, Query Planner, Pooling, dan engine khusus.",
+    "file": "database-engineering.json"
+  },
+  {
+    "id": "systems-concurrency-testing",
+    "label": "OS, Concurrency & Testing",
+    "description": "Cache locality, Event Loop, Mutex/Deadlock, Worker Pool/Backpressure, dan strategi testing deterministik.",
+    "file": "systems-concurrency-testing.json"
+  }
+]
