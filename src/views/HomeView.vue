@@ -1,65 +1,158 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, type Component } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowRight, BookOpen, Boxes, BrainCircuit, BriefcaseBusiness, Building2, Calculator, Cpu, Database, Globe, Layers, Network, ShieldCheck, Workflow } from 'lucide-vue-next'
-import { documentByPath, documentById, documentUrl, documents } from '../lib/content'
-import { useReaderState } from '../lib/reader-state'
+import {
+  ArrowRight,
+  BookOpen,
+  Boxes,
+  Brain,
+  BrainCircuit,
+  BriefcaseBusiness,
+  Building2,
+  Calculator,
+  Cpu,
+  Database,
+  Globe,
+  Layers,
+  Network,
+  ShieldCheck,
+  Workflow,
+} from 'lucide-vue-next'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { Separator } from '@/components/ui/separator'
+import { documentById, documentByPath, documentUrl, documents, type DocumentPage } from '@/lib/content'
+import { quizManifest } from '@/lib/quiz-content'
+import { useQuizState } from '@/lib/quiz-state'
+import { useReaderState } from '@/lib/reader-state'
+
+interface LearningPathItem {
+  title: string
+  description: string
+  icon: Component
+  page: DocumentPage | undefined
+}
 
 const { completed, lastRead } = useReaderState()
+const { dueReviewCount } = useQuizState()
+
 const total = computed(() => documents.length)
 const done = computed(() => documents.filter(doc => completed.value.has(doc.id)).length)
 const resume = computed(() => lastRead.value ? documentById.get(lastRead.value) : null)
-const paths = [
-  { title: 'Computational Thinking', description: 'Decomposition, pattern recognition, abstraction, algorithmic thinking, evaluasi, dan studi kasus lintas bidang.', icon: BrainCircuit, page: documentByPath.get('computational-thinking/README.md'), tone: 'cyan' },
-  { title: 'Data Structure', description: 'Array, hash map, stack, queue, tree, heap, dan graph beserta studi kasus nyatanya.', icon: Boxes, page: documentByPath.get('data-structure/README.md'), tone: 'blue' },
-  { title: 'Algorithm', description: 'Big-O, search, two pointers, sliding window, graph, DP, hingga algoritma industri.', icon: Cpu, page: documentByPath.get('algorithm/README.md'), tone: 'violet' },
-  { title: 'Math for SWE', description: 'Modulo, logaritma, kombinatorik, statistik, vektor, geometri, dan floating-point.', icon: Calculator, page: documentByPath.get('math/README.md'), tone: 'rose' },
-  { title: 'Design Pattern', description: 'SOLID, factory, builder, DI, adapter, decorator, strategy, observer, dan state machine.', icon: Layers, page: documentByPath.get('design-pattern/README.md'), tone: 'amber' },
-  { title: 'System Design', description: 'Alur HTTP, indexing SQL, ACID, caching, load balancing, queue, dan observability.', icon: Network, page: documentByPath.get('system-design/README.md'), tone: 'teal' },
-  { title: 'Database Engineering', description: 'B-Tree vs LSM-Tree, WAL & buffer pool, MVCC/vacuum, query planner, connection pooling, dan vector/TSDB.', icon: Database, page: documentByPath.get('database-engineering/README.md'), tone: 'cyan' },
-  { title: 'Data Engineering', description: 'OLTP vs OLAP, Parquet, star schema & SCD, ETL/ELT, CDC, streaming, lakehouse, dan data quality.', icon: Workflow, page: documentByPath.get('data-engineering/README.md'), tone: 'amber' },
-  { title: 'OS, Concurrency & Testing', description: 'Virtual memory, CPU cache, epoll/event loop, mutex/deadlock, worker pool, test doubles, dan deterministic testing.', icon: ShieldCheck, page: documentByPath.get('systems-concurrency-testing/README.md'), tone: 'rose' },
-  { title: 'Frontend Engineering', description: 'Rendering pipeline, event loop & web workers, state/async flow, Core Web Vitals, dan browser security.', icon: Globe, page: documentByPath.get('frontend-engineering/README.md'), tone: 'indigo' },
-  { title: 'Study Case', description: 'Bedah arsitektur WhatsApp, Discord, Gmail, Uber/Gojek, dan Stripe di skala industri.', icon: Building2, page: documentByPath.get('study-case/README.md'), tone: 'emerald' },
-  { title: 'Interview SWE', description: 'Strategi coding interview, work trial, system design playbook, code review, dan STAR behavioral.', icon: BriefcaseBusiness, page: documentByPath.get('interview-swe/README.md'), tone: 'indigo' },
-  { title: 'Glossary', description: 'Kamus istilah teknis SWE lintas bidang: arsitektur kode, backend & data, DevOps, UI/UX, hingga kolaborasi tim.', icon: BookOpen, page: documentByPath.get('glossary/README.md'), tone: 'slate' },
+
+const paths: LearningPathItem[] = [
+  { title: 'Computational Thinking', description: 'Decomposition, pattern recognition, abstraction, algorithmic thinking, evaluasi, dan studi kasus lintas bidang.', icon: BrainCircuit, page: documentByPath.get('computational-thinking/README.md') },
+  { title: 'Data Structure', description: 'Array, hash map, stack, queue, tree, heap, dan graph beserta studi kasus nyatanya.', icon: Boxes, page: documentByPath.get('data-structure/README.md') },
+  { title: 'Algorithm', description: 'Big-O, search, two pointers, sliding window, graph, DP, hingga algoritma industri.', icon: Cpu, page: documentByPath.get('algorithm/README.md') },
+  { title: 'Math for SWE', description: 'Modulo, logaritma, kombinatorik, statistik, vektor, geometri, dan floating-point.', icon: Calculator, page: documentByPath.get('math/README.md') },
+  { title: 'Design Pattern', description: 'SOLID, factory, builder, DI, adapter, decorator, strategy, observer, dan state machine.', icon: Layers, page: documentByPath.get('design-pattern/README.md') },
+  { title: 'System Design', description: 'Alur HTTP, indexing SQL, ACID, caching, load balancing, queue, dan observability.', icon: Network, page: documentByPath.get('system-design/README.md') },
+  { title: 'Database Engineering', description: 'B-Tree vs LSM-Tree, WAL & buffer pool, MVCC/vacuum, query planner, connection pooling, dan vector/TSDB.', icon: Database, page: documentByPath.get('database-engineering/README.md') },
+  { title: 'Data Engineering', description: 'OLTP vs OLAP, Parquet, star schema & SCD, ETL/ELT, CDC, streaming, lakehouse, dan data quality.', icon: Workflow, page: documentByPath.get('data-engineering/README.md') },
+  { title: 'OS, Concurrency & Testing', description: 'Virtual memory, CPU cache, epoll/event loop, mutex/deadlock, worker pool, test doubles, dan deterministic testing.', icon: ShieldCheck, page: documentByPath.get('systems-concurrency-testing/README.md') },
+  { title: 'Frontend Engineering', description: 'Rendering pipeline, event loop & web workers, state/async flow, Core Web Vitals, dan browser security.', icon: Globe, page: documentByPath.get('frontend-engineering/README.md') },
+  { title: 'Study Case', description: 'Bedah arsitektur WhatsApp, Discord, Gmail, Uber/Gojek, dan Stripe di skala industri.', icon: Building2, page: documentByPath.get('study-case/README.md') },
+  { title: 'Interview SWE', description: 'Strategi coding interview, work trial, system design playbook, code review, dan STAR behavioral.', icon: BriefcaseBusiness, page: documentByPath.get('interview-swe/README.md') },
+  { title: 'Glossary', description: 'Kamus istilah teknis SWE lintas bidang: arsitektur kode, backend & data, DevOps, UI/UX, hingga kolaborasi tim.', icon: BookOpen, page: documentByPath.get('glossary/README.md') },
 ]
 </script>
 
 <template>
-  <main class="home-page">
-    <div class="hero-mark">RUANG BELAJAR</div>
-    <h1>Belajar pelan-pelan,<br /><span>kuatkan fundamental SWE.</span></h1>
-    <p class="hero-copy">Teori, cara berpikir komputasional, mekanisme di balik layar, contoh pseudocode hingga kode nyata, dan studi kasus produksi.</p>
+  <div class="mx-auto w-full max-w-[1080px] py-2 pb-10 sm:py-4 lg:py-6">
+    <Badge variant="accent" class="rounded-full border border-border px-3 py-1.5 text-xs font-extrabold tracking-[0.15em]">
+      RUANG BELAJAR
+    </Badge>
 
-    <div class="hero-actions">
-      <RouterLink v-if="paths[0].page" :to="documentUrl(paths[0].page)" class="primary-button">
-        Mulai dari Computational Thinking <ArrowRight :size="18" aria-hidden="true" />
-      </RouterLink>
-      <RouterLink v-if="resume" :to="documentUrl(resume)" class="secondary-button">
-        Lanjutkan bacaan
-      </RouterLink>
+    <h1 class="mt-5 max-w-[820px] text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+      Belajar pelan-pelan,<br />
+      <span class="text-accent-foreground">kuatkan fundamental SWE.</span>
+    </h1>
+
+    <p class="mt-5 max-w-[660px] text-base leading-relaxed text-muted-foreground sm:text-lg">
+      Teori, cara berpikir komputasional, mekanisme di balik layar, contoh pseudocode hingga kode nyata, dan studi kasus produksi.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <Button v-if="paths[0]?.page" as-child size="lg">
+        <RouterLink :to="documentUrl(paths[0].page)">
+          Mulai dari Computational Thinking
+          <ArrowRight data-icon="inline-end" aria-hidden="true" />
+        </RouterLink>
+      </Button>
+
+      <Button as-child variant="outline" size="lg">
+        <RouterLink to="/kuis">
+          <Brain data-icon="inline-start" aria-hidden="true" />
+          {{ dueReviewCount > 0 ? `Review Kuis (${dueReviewCount} jatuh tempo)` : 'Latihan Kuis' }}
+        </RouterLink>
+      </Button>
+
+      <Button v-if="resume" as-child variant="outline" size="lg">
+        <RouterLink :to="documentUrl(resume)">
+          Lanjutkan bacaan
+        </RouterLink>
+      </Button>
     </div>
 
-    <div class="home-stats" aria-label="Progres belajar">
-      <div><strong>{{ total }}</strong><span>materi tersedia</span></div>
-      <div><strong>{{ done }}</strong><span>selesai dibaca</span></div>
-      <div><strong>{{ paths.length }}</strong><span>jalur & studi kasus</span></div>
-    </div>
-
-    <section class="home-section" aria-labelledby="choose-title">
-      <div class="section-heading">
-        <div><span class="eyebrow">PILIH JALURMU</span><h2 id="choose-title">Mulai dari mana?</h2></div>
-        <p>Kamu bisa berpindah jalur kapan saja. Progres tersimpan di browser ini.</p>
+    <div class="mt-14 flex flex-col gap-6 sm:mt-20">
+      <Separator />
+      <div class="grid grid-cols-2 gap-6 sm:flex sm:flex-wrap sm:items-center sm:gap-14 lg:gap-20" aria-label="Progres belajar">
+        <div class="flex flex-col gap-0.5">
+          <strong class="text-2xl font-extrabold tracking-tight tabular-nums sm:text-3xl">{{ total }}</strong>
+          <span class="text-xs text-muted-foreground sm:text-sm">materi tersedia</span>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <strong class="text-2xl font-extrabold tracking-tight tabular-nums sm:text-3xl">{{ done }}</strong>
+          <span class="text-xs text-muted-foreground sm:text-sm">selesai dibaca</span>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <strong class="text-2xl font-extrabold tracking-tight tabular-nums sm:text-3xl">{{ quizManifest.totalCount }}</strong>
+          <span class="text-xs text-muted-foreground sm:text-sm">soal kuis aktif</span>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <strong class="text-2xl font-extrabold tracking-tight tabular-nums sm:text-3xl">{{ paths.length }}</strong>
+          <span class="text-xs text-muted-foreground sm:text-sm">jalur &amp; studi kasus</span>
+        </div>
       </div>
-      <div class="path-grid">
-        <RouterLink v-for="path in paths" :key="path.title" :to="path.page ? documentUrl(path.page) : '/'" class="path-card" :class="`tone-${path.tone}`">
-          <div class="path-icon"><component :is="path.icon" :size="24" aria-hidden="true" /></div>
-          <h3>{{ path.title }}</h3>
-          <p>{{ path.description }}</p>
-          <span class="path-action">Buka materi <ArrowRight :size="16" aria-hidden="true" /></span>
+      <Separator />
+    </div>
+
+    <section class="mt-16 flex flex-col gap-6" aria-labelledby="choose-title">
+      <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        <div class="flex flex-col gap-1.5">
+          <span class="text-xs font-extrabold tracking-[0.16em] text-accent-foreground">PILIH JALURMU</span>
+          <h2 id="choose-title" class="text-3xl font-extrabold tracking-tight">Mulai dari mana?</h2>
+        </div>
+        <p class="max-w-xs text-sm leading-relaxed text-muted-foreground">
+          Kamu bisa berpindah jalur kapan saja. Progres tersimpan di browser ini.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <RouterLink
+          v-for="path in paths"
+          :key="path.title"
+          :to="path.page ? documentUrl(path.page) : '/'"
+          class="group block no-underline focus-visible:outline-none"
+        >
+          <Card class="flex h-full min-h-[220px] flex-col transition-all group-hover:-translate-y-0.5 group-hover:border-primary group-focus-visible:ring-3 group-focus-visible:ring-ring/50">
+            <CardHeader class="gap-3">
+              <div class="grid size-12 place-items-center rounded-xl bg-accent text-accent-foreground">
+                <component :is="path.icon" class="size-6" aria-hidden="true" />
+              </div>
+              <CardTitle class="text-lg tracking-tight">{{ path.title }}</CardTitle>
+              <CardDescription class="leading-relaxed">{{ path.description }}</CardDescription>
+            </CardHeader>
+            <CardFooter class="mt-auto">
+              <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-foreground">
+                Buka materi
+                <ArrowRight class="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </CardFooter>
+          </Card>
         </RouterLink>
       </div>
     </section>
-  </main>
+  </div>
 </template>
