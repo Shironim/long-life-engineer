@@ -85,3 +85,11 @@ Istilah-istilah di domain ini membahas **kontrol akses aplikasi**, **perlindunga
 ## NSA CNSA Suite 2.0 (*Post-Quantum Cryptography*)
 
 - **Inti Konsep:** Standar algoritma kriptografi modern (termasuk persiapan *post-quantum cryptography*) untuk melindungi data sensitif jangka panjang terhadap ancaman komputer kuantum di masa depan.
+
+---
+
+## Keamanan Antarmuka Web (UI Security)
+
+- **Clickjacking (*UI Redressing*):** Teknik serangan di mana halaman target disematkan di dalam `<iframe>` transparan di atas halaman jebakan agar pengguna tanpa sadar mengeklik tombol sensitif. *Mitigasi:* kirim header HTTP `Content-Security-Policy: frame-ancestors 'none'` (atau `'self'`) dan `X-Frame-Options: DENY`.
+- **Reverse Tabnabbing (`window.opener`):** Celah pada tautan eksternal `target="_blank"` di browser/konteks lama ketika tab baru bisa mengubah alamat tab asal melalui `window.opener`. *Mitigasi:* selalu sertakan `rel="noopener noreferrer"` pada tautan eksternal tab baru.
+- **Sensitive Data in URL & Salah Atribut `autocomplete`:** Menaruh token, OTP, password, atau PII di query string URL membuatnya tersimpan di riwayat browser, log proxy, dan header `Referer`. Pada form sensitif, gunakan `autocomplete` yang tepat (`current-password`, `new-password`, `one-time-code`) dan kirim data rahasia lewat body `POST`, bukan URL.

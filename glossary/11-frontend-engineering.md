@@ -83,3 +83,107 @@ Istilah-istilah di domain ini membahas **mekanisme teknis browser dan web runtim
 - **Inti Konsep:**
   - **Component Library:** Kumpulan komponen UI kode siap pakai (`Button`, `Modal`, `Table`, `Input`) yang mengimplementasikan *Design System* (lihat [12. UI/UX Design, Visual Craft & Hukum UX](12-ui-ux-design-dan-hukum-ux.md)).
   - **Component Variants:** API variasi resmi satu komponen (misal `variant="primary" | "secondary" | "ghost" | "destructive"`, `size="sm" | "md" | "lg"`) alih-alih menimpa class CSS ad-hoc di tiap pemakaian.
+
+---
+
+## Viewport Units (`vh`, `svh`, `lvh`, `dvh`) & Visual Viewport
+
+- **Inti Konsep:**
+  - **`100vh` (Legacy):** Sering mengabaikan tinggi bilah alamat (*address bar*) browser mobile yang bisa menyusut/muncul, sehingga tombol CTA di bagian bawah terpotong atau memicu scroll tak perlu.
+  - **`svh` (*Small Viewport Height*):** Tinggi layar saat *address bar* sedang **tampil penuh** (batas aman minimum).
+  - **`lvh` (*Large Viewport Height*):** Tinggi layar saat *address bar* sedang **tersembunyi**.
+  - **`dvh` (*Dynamic Viewport Height*):** Otomatis berubah mengikuti kondisi bilah browser secara langsung—ideal untuk `min-h-dvh` pada layout penuh dan tinggi modal/sheet di mobile.
+  - **Visual Viewport API (`window.visualViewport`):** Mengukur area layar yang benar-benar terlihat saat pengguna memperbesar (*pinch-zoom*) atau saat **virtual keyboard** ponsel muncul.
+- **Konteks di Dunia Kerja:** *"Ganti `min-h-screen` (`100vh`) jadi `min-h-dvh` supaya tombol Simpan di mobile Safari tidak ketutup toolbar bawah."*
+
+---
+
+## Sticky Hover (`hover`/`pointer`), Overscroll Behavior, Scroll Snap & Scrollbar Gutter
+
+- **Inti Konsep:**
+  - **Sticky Hover (`@media (hover: hover)` & `pointer: coarse/fine`):** Pada layar sentuh, efek `:hover` sering "nyangkut" setelah tombol diketuk. Bungkus efek hover murni dengan `@media (hover: hover)` agar hanya aktif pada perangkat mouse/trackpad (`pointer: fine`).
+  - **Overscroll Behavior (`overscroll-behavior: contain`) & *Scroll Chaining*:** Mencegah *scroll* di dalam modal, dropdown, atau *drawer* "bocor" terus menggerakkan halaman utama di belakangnya saat mencapai ujung.
+  - **Scroll Snap (`scroll-snap-type` & `scroll-snap-align`):** Mengunci posisi berhenti *carousel* atau slide horizontal/vertikal secara presisi tanpa library JS berat.
+  - **Scrollbar Gutter (`scrollbar-gutter: stable`):** Mencadangkan ruang scrollbar sejak awal sehingga halaman tidak "bergeser sedikit ke kiri" ketika scrollbar muncul/hilang (misal saat membuka modal).
+  - **`scroll-padding-top` & `scroll-margin-top`:** Memberi jarak aman otomatis saat browser menggulir ke target anchor (`#section`) atau elemen fokus keyboard agar tidak tertutup **sticky header** / *fixed header* (WCAG 2.4.11).
+
+---
+
+## CSS Subgrid, Aspect Ratio Lock, & `object-fit` / Focal Point
+
+- **Inti Konsep:**
+  - **CSS Subgrid (`grid-template-rows: subgrid`):** Mengizinkan elemen anak di dalam kartu grid ikut menempel ke jalur grid induk, sehingga judul, deskripsi, dan tombol footer antar-kartu berdampingan selalu sejajar vertikal.
+  - **Aspect Ratio Lock (`aspect-ratio`):** Mengunci rasio dimensi gambar/video (misal `16/9`, `1/1`, `4/3`) sejak sebelum aset selesai dimuat agar menekan **CLS**.
+  - **`object-fit` & Focal Point (`object-position`):** Mengatur cara gambar mengisi bingkai (`cover` memotong agar penuh, `contain` menampilkan seluruh gambar) sekaligus menentukan titik fokus (misal `object-top` agar wajah pada foto potret tidak terpotong).
+
+---
+
+## Webfont Loading (System Font Stack, FOUT vs FOIT) & Theme Flash (FOUC Dark Mode)
+
+- **Inti Konsep:**
+  - **System Font Stack:** Memakai font bawaan OS (`ui-sans-serif, system-ui, -apple-system, ...`) sehingga waktu muat teks instan (`0ms` download) tanpa pergeseran layout.
+  - **FOUT (*Flash of Unstyled Text*) vs FOIT (*Flash of Invisible Text*):** Saat *custom webfont* masih diunduh, **FOUT** menampilkan font cadangan terlebih dahulu lalu berganti (lebih ramah keterbacaan), sedangkan **FOIT** menyembunyikan teks sementara hingga font selesai (bisa meninggalkan layar kosong).
+  - **Theme Flash (*FOUC Dark Mode*):** Kedipan layar terang sesaat pada mode gelap saat halaman baru dimuat karena script pembaca tema berjalan terlambat setelah CSS dirender. Diatasi dengan script *inline* kecil di `<head>` yang memasang class/atribut tema sebelum *paint* pertama.
+
+---
+
+## Image Placeholder Strategies (LQIP, BlurHash, Dominant Color)
+
+- **Inti Konsep:** Tiga teknik menjaga persepsi kecepatan (*perceived speed*) saat gambar beresolusi besar masih diunduh:
+  - **LQIP (*Low-Quality Image Placeholder*):** Menampilkan versi thumbnail super kecil (sering *inline base64*) yang di-blur sampai gambar asli siap.
+  - **BlurHash:** Mengubah gambar menjadi string pendek (~20–30 karakter) yang bisa dirender di client menjadi gradasi warna buram tanpa request jaringan tambahan.
+  - **Dominant Color:** Mengisi ruang bingkai dengan satu warna dominan foto sampai aset selesai dimuat (dipadukan dengan `aspect-ratio` agar bebas CLS).
+
+---
+
+## Anti-Pattern & Edge-Case CSS / Layout / Rendering
+
+- **Flex/Grid Blowout (*Min-Width Zero Trap*):** Item `flex` atau track `1fr` CSS Grid secara bawaan memiliki `min-width: auto`, sehingga menolak menyusut di bawah lebar kontennya dan mendorong halaman melebar. *Solusi:* pasang `min-w-0` pada flex child atau `minmax(0, 1fr)` pada grid track.
+- **`100vw` Scrollbar Overflow:** Menggunakan `100vw` pada desktop yang memiliki scrollbar vertikal menghasilkan scroll horizontal tipis karena `100vw` ikut menghitung lebar scrollbar. *Solusi:* gunakan `w-full` (`100%`).
+- **Unbreakable Token Overflow:** Satu string panjang tanpa spasi (URL, UUID, hash commit, API key) menjebol batas kartu/kolom. *Solusi:* `overflow-wrap: anywhere` dipadukan dengan `min-w-0`.
+- **Stacking Context Trap:** `z-index: 9999` tetap kalah tertumpuk karena elemen induknya membentuk *stacking context* baru (akibat `transform`, `opacity < 1`, `filter`, atau `isolation: isolate`). *Solusi:* render overlay melalui *portal* ke root atau tata skala `z-index` pada *context* yang sama.
+- **`overflow: hidden` Clipping Bug:** Memasang `overflow: hidden` pada kontainer induk diam-diam mematikan `position: sticky` serta memotong *tooltip*, *dropdown*, dan *focus ring*. *Solusi:* gunakan `overflow-x: clip` bila hanya ingin memotong sumbu horizontal tanpa merusak `sticky`.
+- **Fixed-Height Clipping & Reflow Breakage (WCAG 1.4.10):** Menggunakan `height` kaku (`h-10`) alih-alih `min-h-10` menyebabkan teks terpotong saat browser di-zoom `200%`, font sistem diperbesar, teks terjemahan lebih panjang 30–40%, atau viewport menyempit ke `320px`.
+- **Nested Scrollbars / Double Scroll:** Dua area scroll bertumpuk pada ruang yang sama sehingga pengguna sering salah menggulir kontainer.
+- **iOS Auto-Zoom on Focus:** Elemen `<input>`, `<select>`, atau `<textarea>` dengan ukuran font `< 16px` membuat Safari iOS memperbesar halaman secara otomatis saat diketuk. *Solusi:* gunakan `text-base md:text-sm` (`16px` di mobile).
+- **Layout Shift on Hover (*Bold-on-Hover Jitter*):** Mengubah `font-weight` (misal `400 → 700`) atau ketebalan `border` saat `:hover` sehingga ukuran elemen melebar dan menggeser elemen di sebelahnya.
+- **Skeleton-to-Content Mismatch:** Dimensi *skeleton loader* tidak sesuai ukuran komponen asli, memicu lonjakan layout (*CLS*) tepat saat data selesai dimuat.
+- **Spinner Flash (*Loading Flicker*):** Indikator *loading* berkedip sangat singkat (`< 100ms`) pada respon cepat sehingga justru membuat UI terasa lambat/patah.
+- **Subpixel Blurring / Half-Pixel Shimmer:** Garis `1px` atau ikon terlihat kabur/bergetar akibat posisi atau skala jatuh pada koordinat pecahan piksel.
+- **Color Banding:** Gradasi warna halus (sering pada *dark mode*) tampak bergaris patah-patah karena kurangnya *dithering/grain* ringan.
+- **Hydration Mismatch Flash:** Tampilan awal SSR berkedip atau berubah mendadak begitu JavaScript client mengambil alih karena perbedaan data, tema, atau format tanggal antara server dan browser.
+- **Hydration Clock / Locale Skew:** Perbedaan zona waktu atau *locale* antara mesin server (SSR) dan browser pengguna memicu *hydration mismatch* pada tanggal, waktu relatif, maupun angka.
+- **SVG Intrinsic Blowout:** Ikon `<svg>` tanpa dimensi/container eksplisit membesar memenuhi seluruh layar ketika stylesheet terlambat atau gagal dimuat.
+
+---
+
+## Anti-Pattern Mobile Touch, Scroll & Input Runtime
+
+- **Click-Through (*Ghost Click*):** Setelah menutup modal/dropdown lewat gestur sentuh, event klik sintetis yang menyusul beberapa milidetik kemudian ikut menekan elemen di belakangnya.
+- **Backdrop Scroll Leak:** Halaman di belakang modal/sheet tetap bisa digulir pada iOS Safari meskipun `overflow: hidden` sudah dipasang pada `body`.
+- **Pull-to-Refresh Hijack:** Menarik daftar atau area *drag* ke bawah pada aplikasi web mobile malah memicu *reload* halaman oleh browser jika `overscroll-behavior-y` tidak diatur.
+- **Scrollbar Jump (*Layout Shift on Overlay Open*):** Saat modal terbuka dan menyembunyikan scrollbar, seluruh konten halaman di belakang bergeser `~15px` ke samping (*solusi:* `scrollbar-gutter: stable`).
+- **Scroll-Anchor Drift:** Pada daftar yang menyisipkan item baru di bagian atas (misal *chat* atau *log*), posisi bacaan pengguna melompat turun bila *scroll anchoring* (`overflow-anchor`) tidak terjaga.
+- **Caret Jump (*Controlled Input Masking Bug*):** Memformat isi input secara langsung (nomor telepon/mata uang) tanpa menyimpan dan memulihkan posisi kursor (`selectionStart`) membuat kursor selalu meloncat ke ujung kanan saat mengedit di tengah.
+- **300ms Tap Delay / `touch-action` Overkill:** Jeda ketuk pada web mobile lama, atau sebaliknya memasang `touch-action: none` terlalu luas hingga mematikan *scroll* vertikal.
+
+---
+
+## Anti-Pattern & Edge-Case State Runtime (Frontend)
+
+- **Silent Failure (*Swallowed Error*):** Request gagal atau validasi ditolak, tetapi blok `catch` menelannya tanpa menampilkan pesan error maupun tombol *retry* di UI.
+- **Zombie Loading (*Infinite Spinner*):** Indikator *loading* berputar selamanya karena jalur error atau *timeout* lupa mereset state loading (selalu reset di blok `finally`).
+- **Zero vs Null Confusion:** Nilai numerik valid `0` diperlakukan sebagai kosong (*falsy* seperti `value || '—'`) sehingga salah tampil sebagai `"—"` atau *empty state* (*solusi:* gunakan *nullish coalescing* `??`).
+- **Stale UI / Ghost State:** Modal, drawer, atau tab sempat menampilkan data milik item sebelumnya saat dibuka ulang sebelum request baru selesai (reset atau gunakan *request sequence/AbortController*).
+- **Optimistic Rollback Drift:** *Optimistic UI* langsung menampilkan status berhasil, tetapi lupa mengembalikan (*rollback*) tampilan ketika server mengembalikan error.
+- **Partial / Torn UI State:** Sebagian tampilan sudah diperbarui sementara komponen kembarnya masih menampilkan angka lama (misal daftar item sudah berkurang, tetapi *badge counter* di header belum ikut turun).
+- **Memory Leak on Unmount:** `addEventListener`, `setInterval`, `ResizeObserver`, atau `URL.createObjectURL` tidak dibersihkan saat komponen ditutup (`onUnmounted` / *cleanup*), sehingga aplikasi SPA makin lambat dan boros memori.
+
+---
+
+## Edge-Case i18n & Localization (Teknis)
+
+- **i18n String Concatenation & Pluralization Bug:** Merangkai kalimat langsung di kode (`"Ada " + n + " item baru"`) merusak tata bahasa saat diterjemahkan dan memunculkan bentuk jamak keliru (*"1 items"*). *Solusi:* gunakan template pesan terlokalisasi + `Intl.PluralRules`.
+- **BiDi / RTL Mirroring Bug:** Memakai properti arah fisik (`left`/`right`, `pl-*`/`pr-*`) alih-alih properti logis (`start`/`end`, `ps-*`/`pe-*`) membuat layout pecah saat `dir="rtl"`.
+- **Manual Locale Formatting:** Merakit format angka, tanggal, atau mata uang secara manual (`"Rp " + value`) alih-alih memakai `Intl.NumberFormat` dan `Intl.DateTimeFormat`.
+- *Anti-pattern interaksi, aksesibilitas, dan alur UX* berada di [12. UI/UX Design, Visual Craft & Hukum UX](12-ui-ux-design-dan-hukum-ux.md#i-anti-pattern-failure-mode-uiux-a11y); *keamanan UI* (`Clickjacking`, `Reverse Tabnabbing`, `Sensitive Data in URL`) berada di [07. Security & Supply Chain](07-security-dan-supply-chain.md#keamanan-antarmuka-web-ui-security).

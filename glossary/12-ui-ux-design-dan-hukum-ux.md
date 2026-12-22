@@ -2,7 +2,7 @@
 
 Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka yang jelas, rapi, aksesibel, cepat dirasakan, dan bebas tampilan generik—mulai dari *design system*, proses desain, layout, tipografi, warna, kedalaman/permukaan, gerak (*motion*), hukum psikologi UX, *microcopy*, hingga *Design QA*.
 
-> **Batas Domain:** Fokus pada desain visual, interaksi manusia, aksesibilitas, dan penilaian produk UI/UX. Mekanisme kode browser (`SSR/CSR/Hydration`, `Core Web Vitals`, `SWR`, `Debounce/Throttle`, `AbortController`, `Container Queries`) berada di [11. Frontend Engineering](11-frontend-engineering.md).
+> **Batas Domain:** Fokus pada desain produk UI/UX, pola interaksi, hukum psikologi UX, aksesibilitas (WCAG), riset UX, dan *anti-pattern* interaksi. Mekanisme kode browser (`SSR/CSR/Hydration`, `Core Web Vitals`, `SWR`, `Debounce/Throttle`, `AbortController`, `Container Queries`, CSS *overflow/layout bugs*) berada di [11. Frontend Engineering](11-frontend-engineering.md); komposisi seni, teori warna, estetika tipografi, gaya visual web, dan bahasa kritik *design taste* berada di [18. Art Direction, Komposisi & Design Taste](18-art-direction-dan-design-taste.md).
 
 ---
 
@@ -60,6 +60,15 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
   - **Above the Fold & F/Z-Pattern:** Area layar yang langsung terlihat sebelum user scroll, serta pola alami mata memindai teks padat (F) atau halaman visual (Z).
   - **Let the Layout Explain:** Menggunakan tata letak dan kedekatan posisi untuk menjelaskan hubungan antar-elemen tanpa perlu menulis teks instruksi tambahan.
 
+### Full-Bleed vs Contained Layout, Breakout, & Peek Cue
+- **Inti Konsep:**
+  - **Full-Bleed (*Edge-to-Edge*):** Konten, gambar, atau permukaan latar menempel penuh ke tepi layar tanpa margin, border samping, maupun sudut membulat. Pada desain mobile adaptif, teknik ini memaksimalkan lebar baca yang sempit (`375px`) dengan menghilangkan *gutter* luar.
+  - **Contained / Framed Layout:** Kebalikan dari *full-bleed*—konten berada di dalam kotak berbatas (`max-width`, margin, border, atau `border-radius`) yang dikelilingi latar kanvas agar mudah difokuskan di layar desktop/tablet.
+  - **Breakout Layout:** Bagian tertentu (misal tabel lebar, gambar hero, atau blok kode) sengaja menembus batas lebar kolom paragraf (`max-width`) agar mendapat ruang ekstra sementara teks tetap berada di lebar baca ideal.
+  - **Peek Cue (Scroll Bleed):** Pada daftar horizontal di mobile (*carousel*), ujung kartu berikutnya sengaja dibiarkan sedikit mengintip (`16–32px`) di tepi kanan layar sebagai penanda alami bahwa area tersebut bisa digeser.
+- **Konteks di Dunia Kerja:** *"Di desktop pakai contained card supaya kanvas di belakangnya kelihatan, tapi di mobile `< 640px` ubah jadi full-bleed supaya area baca nggak sempit kepotong margin ganda."*
+- **Bedanya dengan Istilah Mirip:** **Full-Bleed** mengatur permukaan menempel ke tepi viewport (atau tepi wadah); **Full-Width (`w-full`)** berarti selebar wadah induknya (masih bisa punya margin luar dari parent). Pastikan tetap memakai `w-full`, bukan `100vw`, agar tidak memicu scroll horizontal akibat lebar scrollbar.
+
 ---
 
 ## C. Typography (Tipografi)
@@ -90,7 +99,7 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
 - **Inti Konsep:**
   - **OKLCH / Perceptual Uniformity:** Ruang warna modern di CSS di mana dua warna berbeda (misal biru dan kuning) dengan nilai kecerahan (`L`) yang sama benar-benar **terlihat sama terangnya** di mata manusia—jauh lebih konsisten daripada HSL/RGB.
   - **Semantic Colour Tokens:** Memberi nama warna berdasarkan fungsi (`--bg-surface`, `--text-danger`, `--border-subtle`), bukan nama warnanya (`--blue-500`).
-  - **Neutral Ramp & Tinted Neutrals:** Skala abu-abu bertingkat dari latar hingga teks, yang diberi sedikit semburat warna merek (*tinted neutrals*, misal abu-abu agak biru dingin) agar terasa harmonis.
+  - **Neutral Ramp & Tinted / Chromatic Neutrals:** Skala abu-abu bertingkat dari latar hingga teks, yang diberi sedikit semburat warna merek (*tinted / chromatic neutrals*, misal abu-abu dingin agak kebiruan atau hangat kekrem-an) agar terasa harmonis alih-alih abu-abu mati.
 
 ### 60-30-10 Rule, Contrast Ratio, Dark Mode Elevation, & Scrims
 - **Inti Konsep:**
@@ -126,7 +135,23 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
   - **Touch Targets (44pt):** Ukuran area sentuh minimal `44×44px` di perangkat sentuh agar jari tidak salah pencet.
   - **Focus Rings:** Garis luar yang jelas saat elemen dipilih via tombol `Tab`.
 
-### Pola Komponen Interaktif Sehari-hari
+### Notification Hierarchy, Two-Tier Empty States, & Destructive Action Tiers
+- **Inti Konsep:**
+  - **Notification Hierarchy Matrix:** Memilih pola pesan berdasarkan urgensi dan apakah memblokir alur kerja:
+    - *Inline Callout / Field Error:* konteks lokal tepat di sebelah form/elemen terkait.
+    - *Banner / Alert:* status tingkat halaman atau bagian (non-blocking, tetap terlihat sampai diselesaikan).
+    - *Toast / Snackbar:* konfirmasi singkat transient (*"Tersimpan"*) — jangan taruh pesan error kritis yang butuh dibaca/disalin di toast yang otomatis hilang.
+    - *Modal / AlertDialog:* keputusan destruktif atau blokir yang wajib mendapat jawaban eksplisit pengguna.
+  - **Two-Tier Empty States:** Membedakan **First-Time / Onboarding Empty State** (belum ada data sama sekali → orientasi singkat + CTA pembuatan pertama) vs **Filtered / Search Zero-Results Empty State** (data ada tapi tidak cocok filter → sebutkan query tanpa basa-basi + tombol *Reset filter*).
+  - **Destructive Action Tiers:** Menyesuaikan proteksi aksi hapus berdasarkan tingkat kerusakan: *Soft Delete + Undo* (risiko rendah), *Two-Step Confirm / AlertDialog* (risiko menengah), hingga *Type-to-Confirm* (mengetik nama repo/proyek untuk penghapusan permanen berisiko tinggi).
+
+### Pola Interaksi Aplikasi Sehari-hari
+- **Inline Editing (*Click-to-Edit*):** Mengubah judul, catatan, atau sel tabel langsung di tempat tanpa berpindah halaman atau membuka modal terpisah (seperti Notion/Linear).
+- **Bulk Selection & Contextual Action Bar:** Memilih banyak baris/kartu lewat checkbox lalu memunculkan bilah aksi massal (*arsip, hapus, beri label*) agar pengguna tidak mengulang aksi satu per satu.
+- **Infinite Scroll "Footer Trap" vs Load More:** *Infinite scroll* bagus untuk *feed* eksplorasi, tetapi bisa menjebak pengguna yang mencoba mencapai *footer* atau mengingat posisi bacaan—pada daftar kerja/dokumen, tombol **"Muat lebih banyak"** atau paginasi eksplisit sering lebih ramah UX.
+- **Drag-and-Drop File Zone & Upload Progress:** Area seret-lepas file dengan validasi ukuran/tipe *inline*, progres unggah per file, dan tombol ulangi (*retry*) jika satu file gagal.
+- **Passkey / Biometric & OTP Auto-Fill UX:** Pengalaman login modern yang mengurangi friksi ketik manual (`inputmode="numeric"`, `autocomplete="one-time-code"` untuk OTP, serta fallback kode manual bila biometrik gagal).
+- **Double-Submit Prevention:** Menonaktifkan tombol atau mengunci request saat form sedang diproses (dilengkapi indikator *pending* yang menjaga lebar tombol agar tidak bergeser) supaya klik berulang tidak mengirim aksi ganda.
 - **Inline Validation & Input Masks:** Validasi error langsung di bawah field begitu user selesai mengetik (bukan setelah submit), serta *input mask* yang otomatis memformat nomor kartu/telepon.
 - **Toasts / Snackbars:** Notifikasi singkat non-mengganggu di sudut layar untuk konfirmasi aksi (*"Tersimpan"*).
 - **Modals / Sheets / Drawers / Popovers & Tooltips:**
@@ -162,6 +187,29 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
 ### Perceived Latency & Response Time Limits
 - **Inti Konsep:** Kecepatan yang *dirasakan* user sering lebih penting daripada kecepatan server mentah (`<100ms` terasa instan; `<1s` alur pikir tetap terjaga; `>10s` butuh progress bar). Gunakan pola **Animate the Result, Not the Wait** (menganimasikan konten saat tiba alih-alih memutar spinner lama).
 
+### Micro-Interaction vs Micro-Animation vs Macro-Animation
+- **Inti Konsep:**
+  - **Micro-Interaction:** Interaksi kecil berfokus pada **satu tugas spesifik** untuk memberi umpan balik fungsional. Menurut anatomi Dan Saffer, micro-interaction punya 4 bagian: **Trigger** (pemicu: klik, hover, sistem), **Rules** (logika perubahan), **Feedback** (respons visual/suara/haptik), dan **Loops & Modes** (apa yang terjadi saat diulang atau status berubah). Contoh: tombol *Like* berdenyut dan angkanya naik, ikon gembok berputar saat tervalidasi, *toggle switch* bergeser dengan perubahan warna.
+  - **Micro-Animation:** Lapisan gerak kecilnya sendiri (durasi singkat `100–300ms`) yang bisa bersifat fungsional maupun dekoratif halus—misal garis bawah link yang memanjang saat di-hover, rotasi ikon panah accordion, atau efek *ripple* saat tombol ditekan.
+  - **Macro-Animation (Page / Context Transition):** Animasi berskala besar yang mengarahkan fokus saat perpindahan konteks utama, seperti transisi antar-halaman, pembukaan *drawer/modal* penuh, atau perpindahan *onboarding*.
+- **Konteks di Dunia Kerja:** *"Simpan berhasil jangan cuma ganti teks; tambahkan micro-interaction singkat—ikon cek muncul dengan micro-animation `180ms` *ease-out* sebelum balik ke label awal."*
+- **Bedanya dengan Istilah Mirip:** **Micro-Interaction** mencakup alur logika pemicu hingga umpan balik pengguna; **Micro-Animation** hanya merujuk pada gerakan visual kecil yang menyertainya.
+
+### Jenis-Jenis Animasi pada Web UI (Animation Patterns & Techniques)
+- **Inti Konsep:**
+  - **State Transition (`transition`):** Animasi sederhana dari kondisi A ke kondisi B akibat perubahan state (`hover`, `focus`, `active`, `open`). Ideal untuk warna, opasitas, skala tombol, dan bayangan.
+  - **Keyframe Animation (`@keyframes`):** Animasi multi-tahap atau berulang tanpa bergantung pada satu perubahan state sederhana—misal *shimmer skeleton*, *pulse* indikator live, *shake* saat form invalid, atau animasi *loading* berputar.
+  - **FLIP Animation (*First, Last, Invert, Play*):** Teknik animasi perpindahan posisi/ukuran elemen layout (misal mengurutkan ulang kartu atau pindah item dari list ke modal) dengan menghitung posisi awal & akhir lalu menganimasikannya memakai `transform` GPU agar tetap mulus `60fps`.
+  - **View Transitions API:** API bawaan browser modern untuk menganimasikan transisi antar-tampilan SPA maupun antar-halaman MPA secara native, termasuk efek *shared element morph* tanpa library berat.
+  - **Scroll-Driven Animation (`scroll()` / `view()`):** Animasi yang progresnya terikat langsung ke posisi scroll (*scroll-linked*, seperti *reading progress bar* di atas artikel), atau dipicu saat elemen masuk viewport (*scroll-triggered reveal*, seperti *fade-up* kartu). Berbeda dari **Parallax** yang menggerakkan latar belakang lebih lambat daripada latar depan untuk ilusi kedalaman—hati-hati karena penggunaan berlebihan bisa memicu pusing (*motion sickness*).
+  - **SVG Path / Stroke Drawing & Icon Morphing:** Menganimasikan garis vektor (`stroke-dasharray` / `stroke-dashoffset`) sehingga ikon terlihat "tergambar", atau mengubah satu ikon menjadi ikon lain (misal tombol menu hamburger berubah mulus menjadi silang `×`).
+  - **Accordion / Height Reveal Animation:** Membuka/menutup panel bertinggi dinamis dengan halus (umumnya menggunakan teknik CSS Grid `grid-template-rows: 0fr → 1fr` atau `interpolate-size: allow-keywords` agar tidak memakai trik `max-height` tebak-tebakan).
+  - **Shimmer / Skeleton Pulse & Progress Indicator:** Gerakan kilau menyapu pada *skeleton loader* serta pembedaan **Determinate** (progres pasti, misal `60%`) vs **Indeterminate** (durasi belum diketahui).
+  - **Number Roll / Animated Counter:** Perubahan angka metrik/saldo yang berhitung naik/turun secara mulus (wajib dipasangkan dengan `tabular-nums` agar lebarnya tidak bergeser!).
+  - **Ripple, Magnetic, & Spotlight Hover:** Efek riak air dari titik klik (dipopulerkan Material Design), tombol yang sedikit tertarik mengikuti kursor (*magnetic*), atau sorotan cahaya radial mengikuti posisi pointer di atas kartu (*spotlight*).
+  - **Anticipation, Overshoot, & Follow-Through:** Prinsip klasik animasi (Disney) dalam UI: tarikan kecil berlawanan arah sebelum melesat (*anticipation*), sedikit melewati titik akhir lalu kembali (*overshoot*), dan elemen pendukung yang berhenti sedikit belakangan (*follow-through*).
+- **Catatan Teknis (Compositor-Only vs Layout Thrashing):** Untuk menjaga `60fps` tanpa *jank*, utamakan properti yang ditangani compositor GPU (**`transform`**, **`opacity`**, dan **`clip-path`**). Hindari menganimasikan properti pemicu hitung ulang layout (**`width`**, **`height`**, **`top`**, **`left`**, **`margin`**, **`padding`**). Lihat metrik dampaknya di [11. Frontend Engineering](11-frontend-engineering.md) (*Core Web Vitals / INP*).
+
 ---
 
 ## G. Hukum UX, Psikologi Produk & Product Judgment
@@ -189,7 +237,18 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
   - **Undo over Confirm:** Lebih baik langsung mengeksekusi aksi dan menyediakan tombol **"Batalkan (Undo)"** selama beberapa detik daripada terus-menerus memunculkan popup *"Apakah Anda yakin?"* yang akhirnya di-klik otomatis tanpa dibaca.
   - **Autosave / No Lost Work & Local-First:** Menyimpan draf otomatis di perangkat lokal secara instan sehingga pekerjaan tidak pernah hilang meski internet putus (*local-first* menyinkronkan ke server di latar belakang).
 
-### Bias Psikologis & Product Judgment
+### Bias Psikologis, Hukum Tambahan & Etika Desain (Dark Patterns)
+- **Hukum UX Tambahan:**
+  - **Serial Position Effect (*Primacy & Recency*):** Item paling **awal** dan paling **akhir** dalam daftar/navigasi paling mudah diingat—alasan menu utama dan tombol CTA penting sering ditempatkan di ujung bar navigasi.
+  - **Postel's Law (*Robustness Principle*):** *"Toleran dalam menerima input, ketat dalam menghasilkan output"*—terima nomor HP dengan spasi/`+62`/`08` dari pengguna, lalu normalkan formatnya secara rapi di sistem.
+  - **Occam's Razor & Pareto Principle (80/20):** Pilih solusi UI paling sederhana yang menjawab masalah, dan prioritaskan 20% fitur yang dipakai 80% waktu pengguna agar layar utama tetap bersih.
+  - **Banner Blindness:** Kecenderungan pengguna mengabaikan area atau kotak yang tampilannya menyerupai iklan (jangan membungkus info penting sistem dengan tampilan menyerupai banner promo).
+- **Dark Patterns (*Deceptive Design*):** Pola desain manipulatif yang menguntungkan bisnis dengan menipu atau mempersulit pengguna (wajib dihindari):
+  - *Confirmshaming:* Tombol tolak bernada merendahkan (*"Tidak terima kasih, saya suka membayar lebih mahal"*).
+  - *Roach Motel:* Mudah masuk/berlangganan, tetapi sangat sulit keluar/berhenti.
+  - *Forced Continuity:* Masa uji coba gratis otomatis berubah menjadi tagihan berbayar tanpa pengingat jelas.
+  - *Hidden Costs:* Biaya tambahan baru muncul di langkah terakhir *checkout*.
+  - *Sneak into Basket:* Item atau asuransi tambahan diam-diam dicentang otomatis di keranjang.
 - **Peak-End Rule, Aesthetic-Usability Effect, Von Restorff, Goal Gradient, & Zeigarnik:**
   - *Peak-End Rule:* Pengguna menilai pengalaman berdasarkan titik puncak emosinya dan bagaimana alur berakhir.
   - *Aesthetic-Usability Effect:* Antarmuka yang terlihat rapi dan indah secara tidak sadar dianggap lebih mudah dipakai oleh pengguna.
@@ -218,15 +277,90 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
 - **Microcopy:** Teks kecil namun krusial di antarmuka—label tombol, pesan error, teks bantuan (*helper text*), *placeholder*, dan konfirmasi hapus—yang menentukan apakah pengguna paham atau bingung.
 - **Voice & Tone, Action-Led / Verb-First Labels, One Verb per Action, Label vs Placeholder, Sentence Case, & Front-Loading:** Gunakan kata kerja spesifik di tombol (*"Simpan Perubahan"* bukan *"OK"*), satu kata kerja untuk satu aksi, jangan jadikan *placeholder* sebagai pengganti *label* (karena hilang saat diketik), gunakan *Sentence case*, dan taruh kata paling penting di awal kalimat (**Front-Loading**).
 
-### Responsive Ergonomics
-- **Thumb Zone, Safe Areas / Notch, Adaptive Navigation, & Responsive Tables:** Menaruh aksi utama di area jangkauan ibu jari ponsel, menghindari area poni/garis navigasi sistem, serta menyesuaikan navigasi dan tabel lebar pada layar sempit.
+### Responsive Ergonomics & Pola Mobile Native
+- **Thumb Zone, Safe Areas / Notch, & One-Handed Reachability:** Menaruh aksi utama di area jangkauan ibu jari ponsel, menghindari area poni/garis navigasi sistem (`env(safe-area-inset-*)` bersama `viewport-fit=cover`), dan mendukung kenyamanan penggunaan satu tangan pada layar besar.
+- **Bottom Navigation Bar vs Navigation Rail vs FAB (*Floating Action Button*):**
+  - *Bottom Navigation Bar:* 3–5 tujuan utama di bagian bawah layar ponsel (mudah dijangkau ibu jari).
+  - *Navigation Rail:* Jalur ikon vertikal tipis di sisi kiri layar tablet/layar sedang.
+  - *FAB:* Satu tombol aksi primer mengambang (misal tombol *Compose* / *Tambah*) — gunakan hemat agar tidak menutupi konten bawah.
+- **Bottom Sheet Snap Points (*Detent*):** Titik berhenti tetap saat panel bawah di mobile digeser (*peek* mengintip, *half* setengah layar, dan *full* layar penuh).
+- **Pull-to-Refresh, Swipe-to-Action, & Swipe-to-Dismiss:** Gestur native mobile untuk menyegarkan daftar atau menggeser item ke arsip/hapus. **Kewajiban a11y (WCAG 2.5.1):** setiap aksi berbasis gestur *swipe* wajib punya padanan tombol satu ketuk agar tetap bisa dipakai pengguna keyboard atau keterbatasan motorik.
+- **Edge-Swipe Back Gesture:** Gestur geser dari tepi kiri/kanan layar untuk kembali ke halaman sebelumnya—hindari menaruh *carousel* atau *drawer* yang membajak area tepi tanpa mempertimbangkan konflik gestur sistem.
+- **Virtual Keyboard Avoidance:** Menyesuaikan posisi tombol CTA atau melakukan *scroll-into-view* pada input aktif ketika keyboard layar ponsel terbuka agar pengguna tetap bisa melihat apa yang diketik dan tombol simpan.
+- **Shrinking / Hide-on-Scroll Header (*Sticky Header*):** Header atas menempel (*sticky/fixed*) yang menyusut atau bersembunyi saat pengguna menggulir ke bawah dan muncul kembali saat menggulir ke atas untuk memaksimalkan ruang baca pada layar kecil. Pasangkan dengan `scroll-padding-top` ([11. Frontend Engineering](11-frontend-engineering.md)) agar anchor/fokus tidak tertutup header.
+- **Permission Priming (*Pre-Prompt*):** Layar atau dialog penjelasan ringan *sebelum* memunculkan popup izin resmi OS (notifikasi, kamera, lokasi) agar pengguna paham alasannya dan tidak langsung menekan "Tolak".
+- **Platform Conventions (iOS vs Android):** Menghormati kebiasaan ekosistem masing-masing—penempatan navigasi *Back*, pola *action sheet/dialog*, serta tipografi sistem (*SF Pro* di iOS vs *Roboto* di Android) agar terasa akrab alih-alih asing.
+- **Adaptive Navigation & Responsive Tables:** Menyesuaikan pola navigasi (misal sidebar → mobile *Sheet*) serta mengubah tabel lebar menjadi tumpukan kartu atau scroll horizontal terkendali di layar sempit.
 
 ### Accessibility (a11y) & WCAG
 - **Inti Konsep:** Praktik merancang dan membangun aplikasi agar dapat digunakan oleh semua orang, termasuk pengguna dengan keterbatasan penglihatan, pendengaran, atau motorik (keyboard-only / *screen reader*). **WCAG** adalah standar pedoman internasionalnya (level A, AA, AAA).
-- **Detail Wajib:** **Semantic HTML & ARIA** (pakai `<button>` sebelum atribut `aria-*`), **Focus Management / Focus Trap** (fokus tetap di dalam modal sampai ditutup), **Color Contrast** (`≥ 4.5:1`), **Skip Links**, **Alt Text**, **Dynamic Type / Text Scaling**, **High Contrast Mode**, **Colour Never the Only Signal** (status error/sukses wajib disertai ikon atau teks), **RTL / Localization**, serta **Text Expansion** (antisipasi teks terjemahan 30–40% lebih panjang).
+- **Detail Wajib:** **Semantic HTML & ARIA** (pakai `<button>` sebelum atribut `aria-*`), **Focus Management / Focus Trap** (fokus tetap di dalam modal sampai ditutup), **Color Contrast** (`≥ 4.5:1` teks normal, `≥ 3:1` teks besar & batas komponen UI), **Skip Links**, **Alt Text**, **Dynamic Type / Text Scaling**, **Colour Never the Only Signal** (status error/sukses wajib disertai ikon atau teks), **RTL / Localization**, serta **Text Expansion** (antisipasi teks terjemahan 30–40% lebih panjang).
+- **Teknis Interaksi Lanjutan (a11y):**
+  - **Live Regions (`aria-live`: `polite` vs `assertive`):** Memberi tahu *screen reader* saat konten berubah dinamis (misal jumlah hasil filter, *toast*, atau error validasi) tanpa memindahkan fokus pengguna. Gunakan `polite` untuk info rutin dan `assertive` hanya untuk error/peringatan mendesak.
+  - **Roving Tabindex:** Pola navigasi tombol panah di dalam *tabs*, *toolbar*, atau *radio group* sehingga pengguna keyboard cukup satu kali `Tab` untuk masuk/keluar grup tersebut (bukan menekan `Tab` puluhan kali).
+  - **`inert` Attribute:** Atribut HTML native untuk menonaktifkan klik, seleksi, fokus, dan keterbacaan *screen reader* pada seluruh halaman di belakang modal/drawer yang sedang terbuka.
+  - **Forced Colors Mode (`forced-colors: active` / Windows High Contrast):** Mode sistem yang mengganti warna dan menghapus `box-shadow`—itulah sebabnya kartu *shadow-only* tetap harus diberi `border: 1px solid transparent` agar tepinya masih tampak.
+  - **Photosensitivity / Flashing Limit (WCAG 2.3.1):** Hindari animasi yang berkedip lebih dari **3 kali per detik** karena dapat memicu gangguan fotosensitif.
+- *Catatan runtime CSS/browser pendukung:* Mekanisme `svh/lvh/dvh`, `hover/pointer` media query (`sticky hover`), `overscroll-behavior`, `scroll-snap`, `scrollbar-gutter`, `subgrid`, `FOUT/FOIT`, dan `FOUC Dark Mode` berada di [11. Frontend Engineering](11-frontend-engineering.md).
+
+### Riset UX, Validasi, & Design Ops
+- **Double Diamond:** Kerangka proses desain terstruktur dalam 4 tahap: **Discover** (eksplorasi masalah) → **Define** (merumuskan masalah utama) → **Develop** (eksplorasi solusi) → **Deliver** (uji & rilis solusi).
+- **Card Sorting & Tree Testing:** Dua metode validasi *Information Architecture (IA)*—*Card Sorting* meminta pengguna mengelompokkan topik ke kategori yang masuk akal bagi mereka; *Tree Testing* menguji apakah pengguna bisa menemukan item di struktur menu teks murni tanpa bantuan desain visual.
+- **First-Click Testing & Five-Second Test:** *First-Click* mengukur apakah klik pertama pengguna sudah benar (indikator kuat keberhasilan alur); *Five-Second Test* menguji pesan utama apa yang tertangkap dalam 5 detik pertama melihat halaman.
+- **SUS (*System Usability Scale*), Task Completion Rate, & Time-on-Task:** Tiga metrik kuantitatif standar evaluasi kegunaan—skor kuesioner persepsi kemudahan (`0–100`), persentase pengguna yang berhasil menyelesaikan tugas, dan durasi penyelesaiannya.
+- **Design Handoff & Design Debt:** *Design Handoff* adalah penyerahan spesifikasi desain (jarak, token, *edge cases*, status *loading/empty/error*) ke tim engineering. *Design Debt* adalah penumpukan inkonsistensi visual, komponen duplikat, dan alur usang akibat kompromi jangka pendek.
 
 ### Polish & Design QA
+- **Content Image Outlines:** Garis tepi netral `1px` di dalam batas foto (`outline: 1px solid` transparan netral) agar foto berlatar putih tidak menyatu hilang dengan kanvas terang (dan tangkapan layar gelap tidak tenggelam di mode gelap).
 - **Pixel Snapping, Image Aspect Ratios, Dark Mode Parity, Favicon / OG Image, Squint Test, Reference Matching, Heuristic Evaluation, Design QA, Visual Regression, & Usability Testing:**
   - *Squint Test:* Memicingkan mata melihat layar untuk mengecek apakah hierarki visual dan area utama masih langsung terbaca.
   - *Dark Mode Parity & Design QA:* Memastikan kualitas mode gelap setara mode terang dan memeriksa kesesuaian implementasi terhadap desain sebelum rilis.
   - *Kenapa Istilah Backend Terasa di UI:* Lonjakan **Tail Latency (p99)**, **Cold Start**, **Backpressure**, dan **Eventual Consistency** memengaruhi pengalaman pengguna; UI harus menyiasatinya dengan feedback yang jujur (indikator sinkronisasi atau *Optimistic UI*—lihat [06. Distributed Systems & System Design](06-distributed-systems-dan-system-design.md) dan [08. DevOps, Cloud, CI/CD & Observability](08-devops-cloud-dan-observability.md)).
+
+---
+
+> **Gaya Visual, Komposisi Seni, & *Design Taste*:** Pembahasan *Minimalism / Flat 2.0*, *Skeuomorphism / Neumorphism / Claymorphism*, *Glassmorphism / Liquid Glass*, *Neo-Brutalism*, *Swiss / Editorial Style*, *Scrollytelling*, *Platform Design Languages*, *Scale Drama*, dan bahasa kritik *taste* telah dipisahkan ke [18. Art Direction, Komposisi & Design Taste](18-art-direction-dan-design-taste.md) agar domain ini tetap fokus pada UX, interaksi, dan aksesibilitas.
+
+---
+
+## I. Anti-Pattern & Failure Mode UI/UX & a11y
+
+Daftar *anti-pattern* dan *edge case* bernama baku yang sering muncul pada antarmuka web maupun mobile—berguna untuk mempercepat *design review* maupun memberi konteks presisi ke *coding agent*.
+
+### Anti-Pattern Visual & Layout
+- **Box Soup (*Card-inside-Card*):** Membungkus kartu di dalam kartu dengan border berlapis dan padding ganda sehingga ruang terasa sesak dan hierarki kabur. *Solusi:* pisahkan konten internal lewat jarak (*spacing*), garis tipis tunggal (*divider*), atau latar lembut.
+- **False Bottom:** Ruang kosong terlalu lebar di tengah halaman yang membuat pengguna mengira halaman sudah berakhir padahal masih ada konten di bawah.
+- **Unscrimmed Text (*Low Contrast over Media*):** Menempatkan teks langsung di atas foto atau gradien terang tanpa lapisan penutup (*scrim*) sehingga rasio kontras gagal terbaca.
+- **Dark-Mode Halation & OLED Smearing:** Memakai teks putih murni (`#FFFFFF`) di atas latar hitam murni (`#000000`) menyebabkan efek silau (*halation*) serta jejak ungu saat digulir pada layar OLED. *Solusi:* gunakan permukaan slate/charcoal gelap dan teks *off-white*.
+- **Mystery Meat Navigation:** Menaruh navigasi atau tombol hanya berupa ikon abstrak tanpa label teks sehingga pengguna harus menebak fungsinya.
+
+### Anti-Pattern Interaksi, Form, & Fokus Keyboard
+- **Dead Click & Rage Click:** Klik pada elemen yang tampak interaktif tetapi tidak merespons (*dead click*), lalu pengguna mengklik berkali-kali karena frustrasi (*rage click*).
+- **Disabled Button Dead-End:** Menonaktifkan tombol (`disabled`) tanpa menjelaskan syarat mana yang belum terpenuhi; warna pucatnya juga sulit dibaca dan tidak bisa difokus untuk melihat penjelasan.
+- **Premature Validation:** Memunculkan error merah segera saat pengguna baru mengetik karakter pertama, bukan setelah keluar dari kolom (*blur*) atau saat *submit*.
+- **Focus Loss & Focus Stealing:** Fokus keyboard jatuh kembali ke `<body>` setelah dialog ditutup atau item dihapus (*focus loss*), atau berpindah paksa secara mengejutkan karena *auto-focus* agresif (*focus stealing*).
+- **Keyboard Trap (WCAG 2.1.2):** Pengguna keyboard bisa masuk ke widget/modal dengan `Tab`, tetapi tidak memiliki jalan keluar.
+- **Hover-Only Action Discovery:** Tombol edit/hapus baru tampil saat `:hover`, sehingga tidak pernah terlihat di layar sentuh maupun navigasi keyboard.
+- **Unreachable Truncation:** Memotong informasi penting (email, ID transaksi, nama file) dengan `...` tanpa menyediakan cara melihat isi penuh di keyboard/mobile (jangan hanya mengandalkan atribut `title` yang khusus mouse).
+- **Unlabelled Icon-Only Control:** Tombol yang hanya memuat ikon tanpa `aria-label` sehingga *screen reader* hanya membacakan *"button"*.
+- **Stacked Modals (*Modal-on-Modal*):** Membuka modal baru di atas modal lain sehingga urutan fokus, layar redup (*scrim*), dan perilaku tombol `Esc` menjadi kacau.
+- **Destructive Default Focus:** Menaruh fokus awal atau gaya tombol utama (*primary*) pada aksi berbahaya (*"Hapus Permanen"*) di dalam dialog konfirmasi.
+- **Link-vs-Button Semantic Misuse:** Memakai `<div @click>` atau `<a href="#">` untuk aksi state (merusak fokus `Tab`, aktivasi `Enter`/`Space`, dan *screen reader*), atau memakai `<button>` untuk navigasi halaman (mematikan fitur klik tengah *buka di tab baru*).
+- **DOM vs Visual Order Mismatch (WCAG 2.4.3):** Memakai `flex-row-reverse` atau CSS `order` untuk mengubah tampilan tanpa menyelaraskan urutan DOM sehingga navigasi `Tab` melompat berlawanan arah mata.
+- **Over-Eager Autofocus (Mobile):** Memasang `autofocus` saat halaman/modal terbuka di ponsel langsung memunculkan *virtual keyboard* yang menutupi separuh layar sebelum pengguna sempat membaca konteks.
+- **Paste Blocking (WCAG 3.3.8):** Memblokir `paste` pada input password, OTP, atau email sehingga memutus alur *password manager* dan menyulitkan aksesibilitas.
+- **Touch-Target Collision (*Fat-Finger Error*):** Dua tombol berdekatan (terutama **Hapus** di sebelah **Simpan**) berjarak terlalu rapat atau memiliki area sentuh diperluas yang saling tumpang tindih.
+- **Unpausable Auto-Advance / Auto-Rotation (WCAG 2.2.2):** *Carousel* atau pengumuman bergerak otomatis tanpa tombol jeda sehingga pengguna tidak sempat membaca.
+- **Ambiguous Icon Reuse:** Satu ikon yang sama (misal `×`) dipakai untuk arti berbeda di satu layar (*Tutup modal*, *Hapus item*, dan *Reset filter*).
+- **Unclear Required vs Optional Fields:** Memberi tanda `*` merah pada hampir semua kolom (atau tidak menandai sama sekali) alih-alih hanya menandai kelompok minoritas (misal *"(Opsional)"*).
+
+### Anti-Pattern Alur, Error Copy, & Notifikasi UX
+- **Toast Flood / Notification Fatigue:** Menumpuk banyak *toast* sekaligus untuk setiap klik kecil, atau meletakkan pesan error penting yang perlu ditindaklanjuti di dalam *toast* yang hilang otomatis sebelum selesai dibaca.
+- **Confirmation Fatigue (*Alert Blindness*):** Terlalu sering memunculkan dialog *"Apakah Anda yakin?"* untuk aksi ringan sehingga pengguna akhirnya selalu mengeklik konfirmasi tanpa membaca (*solusi:* gunakan *Undo*).
+- **Scroll-Jacking:** Mengambil alih kecepatan atau arah *scroll* asli pengguna demi efek pamer visual sehingga navigasi terasa tidak natural dan melelahkan.
+- **Form Data Wipe on Error:** Saat pengiriman form gagal karena validasi atau jaringan, seluruh isian panjang pengguna ikut terhapus kembali kosong.
+- **Lost Filter / Scroll-Restoration Breakage:** Pengguna memfilter daftar dan menggulir ke bawah → membuka halaman detail → menekan tombol **Back** browser → filter ter-reset dan posisi scroll kembali ke atas.
+- **Session Timeout Surprise (WCAG 2.2.1):** Sesi berakhir tanpa peringatan atau opsi perpanjangan sehingga pekerjaan pengguna yang belum disimpan hilang.
+- **Generic Error Copy:** Pesan *"Terjadi kesalahan"* tanpa menyebut penyebab, apakah data sudah tersimpan, dan langkah pemulihan yang jelas.
+- **Print Layout Breakage (`@media print`):** Tabel atau laporan terpotong di tengah halaman, menampilkan sidebar/tombol navigasi, atau kehilangan warna status saat dicetak/disimpan sebagai PDF.
+- *Anti-pattern CSS, layout overflow, rendering, mobile runtime, state, dan i18n* berada di [11. Frontend Engineering](11-frontend-engineering.md#anti-pattern-edge-case-css-layout-rendering); *keamanan UI* (`Clickjacking`, `Reverse Tabnabbing`, `Sensitive Data in URL`) berada di [07. Security & Supply Chain](07-security-dan-supply-chain.md#keamanan-antarmuka-web-ui-security).
