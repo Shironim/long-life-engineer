@@ -12,18 +12,12 @@ import json from 'highlight.js/lib/languages/json'
 import yaml from 'highlight.js/lib/languages/yaml'
 import xml from 'highlight.js/lib/languages/xml'
 import { documentUrl, resolveDocumentLink, type DocumentPage } from './content'
+import { slugifyHeading } from './slugify'
+
+export { slugifyHeading }
 
 for (const [name, grammar] of Object.entries({ javascript, typescript, python, go, sql, bash, json, yaml, xml })) {
   hljs.registerLanguage(name, grammar)
-}
-
-export function slugifyHeading(value: string): string {
-  return value.toLocaleLowerCase('id')
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^\p{L}\p{N}\s-]/gu, '')
-    .trim()
-    .replace(/\s+/g, '-')
 }
 
 const md = new MarkdownIt({ html: false, linkify: true, typographer: true, breaks: false })

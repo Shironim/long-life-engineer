@@ -92,8 +92,18 @@ export const documentById = new Map(documents.map(doc => [doc.id, doc]))
 export const documentByPath = new Map(documents.map(doc => [doc.path, doc]))
 export const sections = sectionOrder.map(name => ({ name, pages: documents.filter(doc => doc.section === name) }))
 
-export function documentUrl(doc: DocumentPage, heading?: string): string {
-  return `/materi/${doc.id}${heading ? `?bagian=${encodeURIComponent(heading)}` : ''}`
+const NUMBER_PREFIX_RE = /^\d{1,3}\s*(?:[—–\-]+|\.)\s+/
+
+export function displayTitle(title: string): string {
+  return title.replace(NUMBER_PREFIX_RE, '').trim() || title
+}
+
+export function documentUrl(doc: DocumentPage, heading?: string, highlight?: string): string {
+  const params = new URLSearchParams()
+  if (heading) params.set('bagian', heading)
+  if (highlight) params.set('cari', highlight)
+  const qs = params.toString()
+  return `/materi/${doc.id}${qs ? `?${qs}` : ''}`
 }
 
 export function resolveDocumentLink(current: DocumentPage, href: string): { doc: DocumentPage; heading?: string } | null {
