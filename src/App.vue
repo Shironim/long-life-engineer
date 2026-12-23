@@ -7,7 +7,13 @@ import SidebarNav from '@/components/SidebarNav.vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet'
 import { Toaster } from '@/components/ui/sonner'
 import { documents } from '@/lib/content'
 import { useQuizState } from '@/lib/quiz-state'
@@ -21,14 +27,17 @@ const isMac = shallowRef(false)
 const { theme, readStored, toggleTheme } = useReaderState()
 const { dueReviewCount, readQuizStored } = useQuizState()
 
-watch(() => route.fullPath, () => {
-  menuOpen.value = false
-})
+watch(
+  () => route.fullPath,
+  () => {
+    menuOpen.value = false
+  },
+)
 
 onMounted(() => {
   readStored()
   readQuizStored()
-  isMac.value = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent)
+  isMac.value = /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent)
 })
 </script>
 
@@ -41,7 +50,9 @@ onMounted(() => {
       Lewati ke konten
     </a>
 
-    <header class="fixed inset-x-0 top-0 z-40 flex h-16 items-center gap-2 border-b border-border bg-card px-3 sm:gap-3 sm:px-4 lg:px-7">
+    <header
+      class="fixed inset-x-0 top-0 z-40 flex h-16 items-center gap-2 border-b border-border bg-card px-3 sm:gap-3 sm:px-4 lg:px-7"
+    >
       <Button
         variant="outline"
         size="icon"
@@ -58,7 +69,9 @@ onMounted(() => {
         class="inline-flex min-h-11 items-center gap-2.5 text-lg font-extrabold tracking-tight whitespace-nowrap text-foreground no-underline sm:min-h-0 sm:text-xl"
         aria-label="Ruang Belajar, beranda"
       >
-        <span class="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground sm:size-8.5">
+        <span
+          class="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground sm:size-8.5"
+        >
           <BookOpenText class="size-5" aria-hidden="true" />
         </span>
         <span>ruang<span class="text-accent-foreground">belajar</span></span>
@@ -93,10 +106,12 @@ onMounted(() => {
           as-child
           :variant="route.path === '/kuis' ? 'secondary' : 'outline'"
           size="sm"
-          :class="cn(
-            'min-h-11 min-w-11 px-3 sm:min-h-8 sm:min-w-0',
-            route.path === '/kuis' && 'border border-primary/40 text-accent-foreground',
-          )"
+          :class="
+            cn(
+              'min-h-11 min-w-11 px-3 sm:min-h-8 sm:min-w-0',
+              route.path === '/kuis' && 'border border-primary/40 text-accent-foreground',
+            )
+          "
         >
           <RouterLink
             to="/kuis"
@@ -104,11 +119,7 @@ onMounted(() => {
           >
             <Brain data-icon="inline-start" aria-hidden="true" />
             <span class="hidden sm:inline">Kuis</span>
-            <Badge
-              v-if="dueReviewCount > 0"
-              class="tabular-nums"
-              :aria-hidden="true"
-            >
+            <Badge v-if="dueReviewCount > 0" class="tabular-nums" :aria-hidden="true">
               {{ dueReviewCount }}
             </Badge>
           </RouterLink>
@@ -135,7 +146,9 @@ onMounted(() => {
       <SheetContent side="left" class="flex w-[min(340px,88vw)] flex-col gap-0 p-0">
         <SheetHeader class="sr-only">
           <SheetTitle>Daftar materi</SheetTitle>
-          <SheetDescription>Pilih materi fundamental Software Engineering untuk dibaca.</SheetDescription>
+          <SheetDescription
+            >Pilih materi fundamental Software Engineering untuk dibaca.</SheetDescription
+          >
         </SheetHeader>
         <SidebarNav @navigate="menuOpen = false" />
       </SheetContent>
@@ -149,10 +162,7 @@ onMounted(() => {
     </aside>
 
     <div class="flex min-h-dvh flex-col pt-16 lg:pl-[286px]">
-      <main
-        id="main-content"
-        class="flex min-w-0 flex-1 flex-col sm:px-4 sm:py-5 lg:px-6 lg:py-6"
-      >
+      <main id="main-content" class="flex min-w-0 flex-1 flex-col sm:px-4 sm:py-5 lg:px-6 lg:py-6">
         <div
           class="mx-auto flex w-full min-w-0 max-w-[1230px] flex-1 flex-col bg-card px-4 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-card-foreground sm:rounded-2xl sm:border sm:border-border sm:px-8 sm:py-9 sm:shadow-xs lg:px-10 lg:py-10"
         >

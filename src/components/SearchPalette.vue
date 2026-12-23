@@ -2,7 +2,8 @@
 import { computed, onMounted, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { refDebounced, useEventListener } from '@vueuse/core'
-import { BookOpen, Brain, Clock, Hash, Home, Search, X } from 'lucide-vue-next'
+import { Brain, Clock, Hash, Home, Search, X } from 'lucide-vue-next'
+import SearchResultList from '@/components/SearchResultList.vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -20,9 +21,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@/components/ui/empty'
 import { Kbd, KbdGroup } from '@/components/ui/kbd'
-import { displayTitle, documentById, documentUrl } from '@/lib/content'
+import { documentById, documentUrl } from '@/lib/content'
 import {
   findDocuments,
   findTerms,
@@ -30,11 +38,11 @@ import {
   getTermById,
   getTermIndex,
   highlightPhraseForTerm,
-  splitHighlightParts,
   type DocumentSearchResult,
   type TermEntry,
   type TermSearchResult,
 } from '@/lib/term-search'
+import { readStorageJson, removeStorageKey, writeStorageJson } from '@/lib/storage'
 import { cn } from '@/lib/utils'
 
 const RECENT_KEY = 'learning.recentTerms'
@@ -53,24 +61,26 @@ const totalTerms = computed(() => getTermIndex().length)
 const domains = computed(() => getGlossaryDomains())
 const hasQuery = computed(() => debouncedQuery.value.trim().length > 0)
 
-const termResults = computed(() => (
-  hasQuery.value ? findTerms(debouncedQuery.value, 20, selectedDomain.value || undefined) : []
-))
-const docResults = computed(() => (
-  hasQuery.value && !selectedDomain.value ? findDocuments(debouncedQuery.value, 8) : []
-))
+const termResults = computed(() =>
+  hasQuery.value ? findTerms(debouncedQuery.value, 20, selectedDomain.value || undefined) : [],
+)
+const docResults = computed(() =>
+  hasQuery.value && !selectedDomain.value ? findDocuments(debouncedQuery.value, 8) : [],
+)
 const hasResults = computed(() => termResults.value.length > 0 || docResults.value.length > 0)
 
 const recentTerms = computed<TermEntry[]>(() =>
   recentIds.value
-    .map(id => getTermById(id))
+    .map((id) => getTermById(id))
     .filter((entry): entry is TermEntry => entry !== undefined)
-    .filter(entry => !selectedDomain.value || entry.domain === selectedDomain.value),
+    .filter((entry) => !selectedDomain.value || entry.domain === selectedDomain.value),
 )
 
 const domainPreviewTerms = computed<TermEntry[]>(() => {
   if (!selectedDomain.value) return []
-  return getTermIndex().filter(entry => entry.domain === selectedDomain.value).slice(0, 12)
+  return getTermIndex()
+    .filter((entry) => entry.domain === selectedDomain.value)
+    .slice(0, 12)
 })
 
 const SUGGESTED_QUERIES = [
@@ -86,7 +96,7 @@ const featuredTerms = computed<TermSearchResult[]>(() => {
   const seen = new Set<string>()
   const picked: TermSearchResult[] = []
   for (const label of SUGGESTED_QUERIES) {
-    const hit = findTerms(label, 1)[0]
+    const hit = findTerms(label, 1).at(0)
     if (hit && !seen.has(hit.entry.id)) {
       seen.add(hit.entry.id)
       picked.push(hit)
@@ -96,33 +106,21 @@ const featuredTerms = computed<TermSearchResult[]>(() => {
 })
 
 function loadRecent(): void {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]') as unknown
-    recentIds.value = Array.isArray(parsed)
-      ? parsed.filter((id): id is string => typeof id === 'string').slice(0, MAX_RECENT)
-      : []
-  } catch {
-    recentIds.value = []
-  }
+  const parsed = readStorageJson(RECENT_KEY)
+  recentIds.value = Array.isArray(parsed)
+    ? parsed.filter((id): id is string => typeof id === 'string').slice(0, MAX_RECENT)
+    : []
 }
 
 function recordRecent(id: string): void {
-  const next = [id, ...recentIds.value.filter(existing => existing !== id)].slice(0, MAX_RECENT)
+  const next = [id, ...recentIds.value.filter((existing) => existing !== id)].slice(0, MAX_RECENT)
   recentIds.value = next
-  try {
-    localStorage.setItem(RECENT_KEY, JSON.stringify(next))
-  } catch {
-    // storage unavailable
-  }
+  writeStorageJson(RECENT_KEY, next)
 }
 
 function clearRecent(): void {
   recentIds.value = []
-  try {
-    localStorage.removeItem(RECENT_KEY)
-  } catch {
-    // storage unavailable
-  }
+  removeStorageKey(RECENT_KEY)
 }
 
 function shortPillLabel(domain: string): string {
@@ -142,9 +140,12 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
   }
 })
 
-watch(() => route.fullPath, () => {
-  open.value = false
-})
+watch(
+  () => route.fullPath,
+  () => {
+    open.value = false
+  },
+)
 
 watch(open, (isOpen) => {
   if (isOpen) loadRecent()
@@ -188,7 +189,8 @@ function goTo(path: string): void {
       <DialogHeader class="sr-only">
         <DialogTitle>Cari istilah dan materi</DialogTitle>
         <DialogDescription>
-          Cari nama istilah glosarium atau materi pembelajaran, mendukung toleransi salah ketik dan filter domain.
+          Cari nama istilah glosarium atau materi pembelajaran, mendukung toleransi salah ketik dan
+          filter domain.
         </DialogDescription>
       </DialogHeader>
 
@@ -208,12 +210,14 @@ function goTo(path: string): void {
           <button
             type="button"
             :aria-pressed="!selectedDomain"
-            :class="cn(
-              'inline-flex min-h-8 shrink-0 items-center rounded-full border px-2.5 text-xs font-semibold transition-colors',
-              !selectedDomain
-                ? 'border-primary bg-primary text-primary-foreground'
-                : 'border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground',
-            )"
+            :class="
+              cn(
+                'inline-flex min-h-8 shrink-0 items-center rounded-full border px-2.5 text-xs font-semibold transition-colors',
+                !selectedDomain
+                  ? 'border-primary bg-primary text-primary-foreground'
+                  : 'border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground',
+              )
+            "
             @click="selectedDomain = ''"
           >
             Semua
@@ -224,12 +228,14 @@ function goTo(path: string): void {
             type="button"
             :title="domain"
             :aria-pressed="selectedDomain === domain"
-            :class="cn(
-              'inline-flex min-h-8 shrink-0 items-center rounded-full border px-2.5 text-xs font-semibold transition-colors',
-              selectedDomain === domain
-                ? 'border-primary bg-primary text-primary-foreground'
-                : 'border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground',
-            )"
+            :class="
+              cn(
+                'inline-flex min-h-8 shrink-0 items-center rounded-full border px-2.5 text-xs font-semibold transition-colors',
+                selectedDomain === domain
+                  ? 'border-primary bg-primary text-primary-foreground'
+                  : 'border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground',
+              )
+            "
             @click="toggleDomain(domain)"
           >
             {{ shortPillLabel(domain) }}
@@ -280,13 +286,18 @@ function goTo(path: string): void {
               <CommandItem value="nav-kuis" class="gap-2.5 py-2.5" @select="goTo('/kuis')">
                 <Brain class="text-muted-foreground" aria-hidden="true" />
                 <span class="font-medium">Kuis Active Recall</span>
-                <span class="ml-auto text-xs text-muted-foreground">Latihan &amp; ulasan berkala</span>
+                <span class="ml-auto text-xs text-muted-foreground"
+                  >Latihan &amp; ulasan berkala</span
+                >
               </CommandItem>
             </CommandGroup>
 
             <CommandSeparator />
 
-            <CommandGroup v-if="featuredTerms.length" :heading="`Istilah populer (${totalTerms} terindeks)`">
+            <CommandGroup
+              v-if="featuredTerms.length"
+              :heading="`Istilah populer (${totalTerms} terindeks)`"
+            >
               <CommandItem
                 v-for="item in featuredTerms"
                 :key="item.entry.id"
@@ -331,90 +342,13 @@ function goTo(path: string): void {
           </template>
 
           <template v-else-if="hasResults">
-            <CommandGroup v-if="termResults.length" :heading="`Istilah Glosarium (${termResults.length})`">
-              <CommandItem
-                v-for="item in termResults"
-                :key="item.entry.id"
-                :value="`term-${item.entry.id}`"
-                class="items-start gap-2.5 py-2.5"
-                @select="openTerm(item)"
-              >
-                <Hash class="mt-0.5 text-accent-foreground" aria-hidden="true" />
-                <div class="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="font-medium text-foreground">
-                      <template
-                        v-for="(part, idx) in splitHighlightParts(item.entry.term, debouncedQuery)"
-                        :key="`term-${item.entry.id}-${idx}-${part.match ? 'm' : 't'}`"
-                      >
-                        <mark
-                          v-if="part.match"
-                          class="rounded-xs bg-warning-soft px-0.5 text-foreground"
-                        >{{ part.text }}</mark>
-                        <template v-else>{{ part.text }}</template>
-                      </template>
-                    </span>
-                    <Badge v-if="item.matchKind === 'fuzzy'" variant="secondary" class="text-[11px]">
-                      Cocok mirip
-                    </Badge>
-                    <Badge v-else-if="item.matchKind === 'definition'" variant="outline" class="text-[11px] text-muted-foreground">
-                      Di definisi
-                    </Badge>
-                    <Badge variant="outline" class="max-w-[190px] truncate text-[11px] font-medium">
-                      {{ item.entry.domain }}
-                    </Badge>
-                  </div>
-                  <p v-if="item.entry.snippet" class="line-clamp-1 text-xs text-muted-foreground">
-                    <template
-                      v-for="(part, idx) in splitHighlightParts(item.entry.snippet, debouncedQuery)"
-                      :key="`snip-${item.entry.id}-${idx}-${part.match ? 'm' : 't'}`"
-                    >
-                      <mark
-                        v-if="part.match"
-                        class="rounded-xs bg-warning-soft px-0.5 text-foreground"
-                      >{{ part.text }}</mark>
-                      <template v-else>{{ part.text }}</template>
-                    </template>
-                  </p>
-                </div>
-              </CommandItem>
-            </CommandGroup>
-
-            <CommandSeparator v-if="termResults.length && docResults.length" />
-
-            <CommandGroup v-if="docResults.length" :heading="`Materi & Studi Kasus (${docResults.length})`">
-              <CommandItem
-                v-for="doc in docResults"
-                :key="doc.docId"
-                :value="`doc-${doc.docId}`"
-                class="items-start gap-2.5 py-2.5"
-                @select="openDoc(doc)"
-              >
-                <BookOpen class="mt-0.5 text-muted-foreground" aria-hidden="true" />
-                <div class="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="font-medium text-foreground">
-                      <template
-                        v-for="(part, idx) in splitHighlightParts(displayTitle(doc.title), debouncedQuery)"
-                        :key="`doc-${doc.docId}-${idx}-${part.match ? 'm' : 't'}`"
-                      >
-                        <mark
-                          v-if="part.match"
-                          class="rounded-xs bg-warning-soft px-0.5 text-foreground"
-                        >{{ part.text }}</mark>
-                        <template v-else>{{ part.text }}</template>
-                      </template>
-                    </span>
-                    <Badge variant="outline" class="text-[11px] font-medium">
-                      {{ doc.section }}
-                    </Badge>
-                  </div>
-                  <p v-if="doc.excerpt" class="line-clamp-1 text-xs text-muted-foreground">
-                    {{ doc.excerpt }}
-                  </p>
-                </div>
-              </CommandItem>
-            </CommandGroup>
+            <SearchResultList
+              :query="debouncedQuery"
+              :term-results="termResults"
+              :doc-results="docResults"
+              @select-term="openTerm"
+              @select-doc="openDoc"
+            />
           </template>
 
           <Empty v-else class="border-0 py-10">
@@ -435,7 +369,9 @@ function goTo(path: string): void {
           </Empty>
         </CommandList>
 
-        <div class="hidden items-center justify-between border-t border-border bg-muted/50 px-3 py-2 text-xs text-muted-foreground sm:flex">
+        <div
+          class="hidden items-center justify-between border-t border-border bg-muted/50 px-3 py-2 text-xs text-muted-foreground sm:flex"
+        >
           <div class="flex items-center gap-3">
             <span class="inline-flex items-center gap-1.5">
               <KbdGroup>

@@ -5,9 +5,22 @@ import { BookOpen, Check, ChevronRight, Hash, Search } from 'lucide-vue-next'
 import { Badge } from '@/components/ui/badge'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
-import { displayTitle, documentById, documentUrl, sections, type DocumentPage, type Section } from '@/lib/content'
-import { findDocuments, findTerms, highlightPhraseForTerm, type TermSearchResult } from '@/lib/term-search'
+import {
+  displayTitle,
+  documentById,
+  documentUrl,
+  sections,
+  type DocumentPage,
+  type Section,
+} from '@/lib/content'
+import {
+  findDocuments,
+  findTerms,
+  highlightPhraseForTerm,
+  type TermSearchResult,
+} from '@/lib/term-search'
 import { useReaderState } from '@/lib/reader-state'
+import { readStorageJson, writeStorageJson } from '@/lib/storage'
 import { cn } from '@/lib/utils'
 
 defineEmits<{ navigate: [] }>()
@@ -27,15 +40,13 @@ const currentSection = computed<Section | null>(() => {
 })
 
 function loadOpenSections(): void {
-  try {
-    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') as unknown
-    if (Array.isArray(raw)) {
-      const valid = new Set(sections.map(s => s.name))
-      const parsed = raw.filter((item): item is Section => typeof item === 'string' && valid.has(item as Section))
-      openSections.value = new Set(parsed)
-    }
-  } catch {
-    openSections.value = new Set(DEFAULT_OPEN)
+  const raw = readStorageJson(STORAGE_KEY)
+  if (Array.isArray(raw)) {
+    const valid = new Set(sections.map((s) => s.name))
+    const parsed = raw.filter(
+      (item): item is Section => typeof item === 'string' && valid.has(item as Section),
+    )
+    openSections.value = new Set(parsed)
   }
   if (currentSection.value && !openSections.value.has(currentSection.value)) {
     const next = new Set(openSections.value)
@@ -45,11 +56,7 @@ function loadOpenSections(): void {
 }
 
 function persistOpenSections(next: Set<Section>): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...next]))
-  } catch {
-    // storage unavailable
-  }
+  writeStorageJson(STORAGE_KEY, [...next])
 }
 
 function toggleSection(name: Section): void {
@@ -73,15 +80,18 @@ function scrollActiveIntoView(): void {
   })
 }
 
-watch(() => route.params.id, () => {
-  if (currentSection.value && !openSections.value.has(currentSection.value)) {
-    const next = new Set(openSections.value)
-    next.add(currentSection.value)
-    openSections.value = next
-    persistOpenSections(next)
-  }
-  scrollActiveIntoView()
-})
+watch(
+  () => route.params.id,
+  () => {
+    if (currentSection.value && !openSections.value.has(currentSection.value)) {
+      const next = new Set(openSections.value)
+      next.add(currentSection.value)
+      openSections.value = next
+      persistOpenSections(next)
+    }
+    scrollActiveIntoView()
+  },
+)
 
 onMounted(() => {
   loadOpenSections()
@@ -92,14 +102,17 @@ const hasQuery = computed(() => query.value.trim().length > 0)
 const matchingTerms = computed(() => (hasQuery.value ? findTerms(query.value, 5) : []))
 const filtered = computed(() => {
   if (!hasQuery.value) return null
-  return new Set(findDocuments(query.value, 200).map(doc => doc.docId))
+  return new Set(findDocuments(query.value, 200).map((doc) => doc.docId))
 })
-const visibleSections = computed(() => sections
-  .map(section => ({
-    ...section,
-    pages: filtered.value ? section.pages.filter(doc => filtered.value!.has(doc.id)) : section.pages,
-  }))
-  .filter(section => section.pages.length))
+const visibleSections = computed(() => {
+  const activeFilter = filtered.value
+  return sections
+    .map((section) => ({
+      ...section,
+      pages: activeFilter ? section.pages.filter((doc) => activeFilter.has(doc.id)) : section.pages,
+    }))
+    .filter((section) => section.pages.length)
+})
 
 function termUrl(result: TermSearchResult): string {
   const doc = documentById.get(result.entry.docId)
@@ -108,8 +121,8 @@ function termUrl(result: TermSearchResult): string {
 }
 
 function progress(name: Section): string {
-  const pages = sections.find(section => section.name === name)?.pages || []
-  const done = pages.filter(page => completed.value.has(page.id)).length
+  const pages = sections.find((section) => section.name === name)?.pages || []
+  const done = pages.filter((page) => completed.value.has(page.id)).length
   return `${done}/${pages.length}`
 }
 
@@ -121,7 +134,9 @@ function isActive(page: DocumentPage): boolean {
 <template>
   <div class="flex h-full flex-col">
     <div class="flex flex-col gap-2 px-5 pt-6 pb-4">
-      <span class="text-xs font-extrabold tracking-[0.16em] text-accent-foreground">PERPUSTAKAAN</span>
+      <span class="text-xs font-extrabold tracking-[0.16em] text-accent-foreground"
+        >PERPUSTAKAAN</span
+      >
       <p class="text-sm leading-relaxed text-muted-foreground">
         Belajar satu konsep, lalu lihat bagaimana konsep itu dipakai.
       </p>
@@ -143,7 +158,10 @@ function isActive(page: DocumentPage): boolean {
     </div>
 
     <nav ref="navRef" aria-label="Daftar materi" class="flex-1 overflow-y-auto px-2.5 pb-7">
-      <div v-if="matchingTerms.length" class="mb-4 flex flex-col gap-1 border-b border-sidebar-border pb-3">
+      <div
+        v-if="matchingTerms.length"
+        class="mb-4 flex flex-col gap-1 border-b border-sidebar-border pb-3"
+      >
         <div class="flex items-center justify-between gap-2 px-3 pt-1 pb-1">
           <span class="text-xs font-extrabold tracking-widest text-accent-foreground uppercase">
             Istilah Cocok
@@ -170,7 +188,11 @@ function isActive(page: DocumentPage): boolean {
         </ul>
       </div>
 
-      <div v-for="section in visibleSections" :key="section.name" class="mb-2 flex flex-col gap-0.5">
+      <div
+        v-for="section in visibleSections"
+        :key="section.name"
+        class="mb-2 flex flex-col gap-0.5"
+      >
         <button
           type="button"
           :aria-expanded="isSectionOpen(section.name)"
@@ -179,17 +201,22 @@ function isActive(page: DocumentPage): boolean {
         >
           <span class="flex min-w-0 items-center gap-1.5">
             <ChevronRight
-              :class="cn(
-                'size-3.5 shrink-0 text-foreground/70 transition-transform',
-                isSectionOpen(section.name) && 'rotate-90',
-              )"
+              :class="
+                cn(
+                  'size-3.5 shrink-0 text-foreground/70 transition-transform',
+                  isSectionOpen(section.name) && 'rotate-90',
+                )
+              "
               aria-hidden="true"
             />
             <span class="truncate text-xs font-extrabold tracking-widest text-foreground uppercase">
               {{ section.name }}
             </span>
           </span>
-          <Badge variant="outline" class="shrink-0 tabular-nums text-[11px] font-bold text-foreground">
+          <Badge
+            variant="outline"
+            class="shrink-0 tabular-nums text-[11px] font-bold text-foreground"
+          >
             {{ progress(section.name) }}
           </Badge>
         </button>
@@ -199,16 +226,26 @@ function isActive(page: DocumentPage): boolean {
             <RouterLink
               :to="documentUrl(page)"
               :aria-current="isActive(page) ? 'page' : undefined"
-              :class="cn(
-                'flex min-h-11 items-start gap-2.5 rounded-lg py-2.5 pr-2.5 pl-6 text-[13.5px] leading-snug no-underline transition-colors lg:min-h-10',
-                isActive(page)
-                  ? 'bg-sidebar-accent font-bold text-sidebar-accent-foreground'
-                  : 'font-semibold text-foreground hover:bg-muted',
-              )"
+              :class="
+                cn(
+                  'flex min-h-11 items-start gap-2.5 rounded-lg py-2.5 pr-2.5 pl-6 text-[13.5px] leading-snug no-underline transition-colors lg:min-h-10',
+                  isActive(page)
+                    ? 'bg-sidebar-accent font-bold text-sidebar-accent-foreground'
+                    : 'font-semibold text-foreground hover:bg-muted',
+                )
+              "
               @click="$emit('navigate')"
             >
-              <Check v-if="completed.has(page.id)" class="mt-0.5 size-4 shrink-0 text-success" aria-label="Selesai" />
-              <BookOpen v-else class="mt-0.5 size-4 shrink-0 text-foreground/75" aria-hidden="true" />
+              <Check
+                v-if="completed.has(page.id)"
+                class="mt-0.5 size-4 shrink-0 text-success"
+                aria-label="Selesai"
+              />
+              <BookOpen
+                v-else
+                class="mt-0.5 size-4 shrink-0 text-foreground/75"
+                aria-hidden="true"
+              />
               <span>{{ displayTitle(page.title) }}</span>
             </RouterLink>
           </li>
@@ -221,7 +258,9 @@ function isActive(page: DocumentPage): boolean {
             <Search aria-hidden="true" />
           </EmptyMedia>
           <EmptyTitle class="text-sm">Tidak ada istilah atau materi yang cocok</EmptyTitle>
-          <EmptyDescription class="text-xs">Coba kata kunci lain untuk mencari istilah atau topik.</EmptyDescription>
+          <EmptyDescription class="text-xs"
+            >Coba kata kunci lain untuk mencari istilah atau topik.</EmptyDescription
+          >
         </EmptyHeader>
       </Empty>
     </nav>

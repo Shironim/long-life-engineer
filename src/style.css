@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
@@ -24,16 +24,16 @@
   --destructive: oklch(0.52 0.195 16);
   --destructive-foreground: oklch(0.99 0 0);
   --border: oklch(0.925 0.014 264);
-  --input: oklch(0.90 0.018 264);
+  --input: oklch(0.9 0.018 264);
   --ring: oklch(0.52 0.18 275);
 
   /* Custom domain semantic tokens */
   --success: oklch(0.49 0.125 166);
   --success-soft: oklch(0.965 0.028 166);
   --success-border: oklch(0.79 0.09 166);
-  --warning: oklch(0.50 0.135 68);
+  --warning: oklch(0.5 0.135 68);
   --warning-soft: oklch(0.975 0.032 82);
-  --warning-border: oklch(0.80 0.105 78);
+  --warning-border: oklch(0.8 0.105 78);
   --danger-soft: oklch(0.962 0.026 16);
   --danger-border: oklch(0.78 0.095 16);
   --info: oklch(0.48 0.13 240);
@@ -59,7 +59,7 @@
 }
 
 .dark,
-:root[data-theme="dark"] {
+:root[data-theme='dark'] {
   color-scheme: dark;
   --background: oklch(0.205 0.028 264);
   --foreground: oklch(0.955 0.014 264);
@@ -68,7 +68,7 @@
   --popover: oklch(0.25 0.034 264);
   --popover-foreground: oklch(0.955 0.014 264);
   --primary: oklch(0.745 0.14 275);
-  --primary-foreground: oklch(0.20 0.035 275);
+  --primary-foreground: oklch(0.2 0.035 275);
   --secondary: oklch(0.31 0.048 270);
   --secondary-foreground: oklch(0.94 0.018 264);
   --muted: oklch(0.285 0.038 264);
@@ -76,20 +76,20 @@
   --accent: oklch(0.315 0.056 272);
   --accent-foreground: oklch(0.79 0.125 275);
   --destructive: oklch(0.75 0.14 14);
-  --destructive-foreground: oklch(0.20 0.04 14);
+  --destructive-foreground: oklch(0.2 0.04 14);
   --border: oklch(0.35 0.038 264);
   --input: oklch(0.37 0.042 264);
   --ring: oklch(0.745 0.14 275);
 
   --success: oklch(0.81 0.12 164);
   --success-soft: oklch(0.28 0.045 166);
-  --success-border: oklch(0.50 0.088 166);
+  --success-border: oklch(0.5 0.088 166);
   --warning: oklch(0.83 0.13 82);
   --warning-soft: oklch(0.29 0.048 76);
   --warning-border: oklch(0.55 0.095 78);
   --danger-soft: oklch(0.275 0.055 12);
-  --danger-border: oklch(0.50 0.115 12);
-  --info: oklch(0.80 0.11 240);
+  --danger-border: oklch(0.5 0.115 12);
+  --info: oklch(0.8 0.11 240);
   --info-soft: oklch(0.285 0.048 245);
 
   --inline-code-bg: oklch(0.31 0.036 330);
@@ -98,7 +98,7 @@
   --sidebar: oklch(0.25 0.034 264);
   --sidebar-foreground: oklch(0.955 0.014 264);
   --sidebar-primary: oklch(0.745 0.14 275);
-  --sidebar-primary-foreground: oklch(0.20 0.035 275);
+  --sidebar-primary-foreground: oklch(0.2 0.035 275);
   --sidebar-accent: oklch(0.315 0.056 272);
   --sidebar-accent-foreground: oklch(0.79 0.125 275);
   --sidebar-border: oklch(0.35 0.038 264);
@@ -167,7 +167,14 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
   }
@@ -180,7 +187,9 @@
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
@@ -264,7 +273,11 @@
     border-radius: 5px;
     color: var(--inline-code-fg);
     background: var(--inline-code-bg);
-    font: 0.86em/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+    font:
+      0.86em/1.6 ui-monospace,
+      SFMono-Regular,
+      Consolas,
+      monospace;
     overflow-wrap: anywhere;
   }
   .markdown-body table {
@@ -321,12 +334,23 @@
     margin: 0;
     padding: 1.0625rem 1.1875rem 1.25rem;
     color: var(--code-fg);
-    font: 0.84375rem/1.7 ui-monospace, SFMono-Regular, Consolas, monospace;
+    font:
+      0.84375rem/1.7 ui-monospace,
+      SFMono-Regular,
+      Consolas,
+      monospace;
     tab-size: 2;
   }
   .markdown-body .code-shell code {
     font: inherit;
     white-space: pre;
+  }
+  .markdown-body .code-shell code.language-text,
+  .markdown-body .code-shell code.language-plaintext,
+  .markdown-body .code-shell code.language-prompt {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    word-break: normal;
   }
   .markdown-body .code-shell .hljs {
     background: transparent;
@@ -359,7 +383,9 @@
     background: var(--warning-soft);
     color: var(--foreground);
     box-shadow: 0 0 0 1px var(--warning-border);
-    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+    transition:
+      background-color 0.4s ease,
+      box-shadow 0.4s ease;
   }
   .markdown-body mark.search-hit.is-fading {
     background: transparent;
