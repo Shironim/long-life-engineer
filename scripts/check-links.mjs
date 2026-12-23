@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 
 const ROOT = resolve(process.cwd())
-const IGNORE_DIRS = new Set(['node_modules', 'dist', '.git', 'books'])
+const IGNORE_DIRS = new Set(['node_modules', 'dist', '.git', 'books', 'okf-pilot'])
 
 function collectMarkdownFiles(dir) {
   const files = []
@@ -18,8 +18,15 @@ function collectMarkdownFiles(dir) {
   return files
 }
 
+function stripFrontmatter(content) {
+  const normalized = content.replace(/\r\n/g, '\n')
+  if (!normalized.startsWith('---\n')) return normalized
+  const endIndex = normalized.indexOf('\n---\n', 4)
+  return endIndex === -1 ? normalized : normalized.slice(endIndex + 5)
+}
+
 function stripCodeBlocks(content) {
-  return content.replace(/```[\s\S]*?```/g, '')
+  return stripFrontmatter(content).replace(/```[\s\S]*?```/g, '')
 }
 
 const mdFiles = collectMarkdownFiles(ROOT)
