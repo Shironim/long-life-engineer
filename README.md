@@ -16,8 +16,9 @@ Catatan belajar terstruktur untuk memperkuat fondasi Software Engineering dari t
 10. **[Frontend Engineering](frontend-engineering/README.md)** — Browser Rendering Pipeline (Layout/Paint/Composite), Event Loop & Web Workers, State Management & Async Flow (`AbortController`), Core Web Vitals (`LCP/INP/CLS`), serta Browser Storage & Security (`XSS/CSP/CSRF`).
 11. **[Study Case](study-case/README.md)** — Bedah arsitektur skala industri (WhatsApp, Discord, Gmail, Uber/Gojek, Stripe) yang menggabungkan pilar-pilar di atas.
 12. **[Interview SWE](interview-swe/README.md)** — Peta proses rekrutmen, strategi *live coding* & *work trial*, *system design playbook*, *debugging/code review*, dan komunikasi *behavioral* (STAR).
-13. **[Glossary](glossary/README.md)** — Kamus istilah teknis Software Engineering lintas bidang: arsitektur & desain kode, backend & data, DevOps & reliabilitas, frontend & UI/UX, serta kolaborasi, Git, testing, dan produk.
-14. **[Practice](practice/README.md)** — Ruang latihan menulis solusi algoritma & benchmark mandiri berbasis TypeScript (`node --test`).
+13. **[Glossary](glossary/README.md)** — Kamus istilah teknis Software Engineering lintas bidang: arsitektur & desain kode, backend & data, DevOps & reliabilitas, frontend & UI/UX, agentic SEO & discoverability, serta kolaborasi, Git, testing, dan produk.
+14. **[Prompt Library](prompt-library/README.md)** — Kumpulan prompt konkret siap pakai untuk 25 skill global (tanpa placeholder kosong) beserta resep orkestrasi multi-skill.
+15. **[Practice](practice/README.md)** — Ruang latihan menulis solusi algoritma & benchmark mandiri berbasis TypeScript (`node --test`).
 
 ## Jalur Belajar (Urutan Disarankan)
 
