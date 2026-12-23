@@ -56,3 +56,9 @@ Thumbs.db
 .aws/
 .codex/
 books/
+
+# Strata AST cache
+.strata/
+
+# Septum local database and cache
+.septum/

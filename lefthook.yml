@@ -1,0 +1,32 @@
+pre-commit:
+  piped: true
+  commands:
+    secrets:
+      run: gitleaks git --pre-commit --staged --redact --verbose
+    prettier:
+      glob: '*.{js,ts,mjs,cjs,vue,json,css}'
+      exclude: "(^src/components/ui/|^src/data/quiz/|^package-lock\\.json$|^okf-pilot/)"
+      run: npx prettier --write {staged_files}
+      stage_fixed: true
+    eslint:
+      glob: '*.{js,ts,mjs,cjs,vue}'
+      exclude: '(^src/components/ui/|^okf-pilot/)'
+      env:
+        ESLINT_FAST: '1'
+      run: npx eslint --max-warnings=0 --no-warn-ignored {staged_files}
+
+commit-msg:
+  commands:
+    conventional:
+      run: |
+        msg=$(head -n1 {1})
+        echo "$msg" | grep -qE '^(Merge |Revert |fixup! |squash! |amend! )' && exit 0
+        echo "$msg" | grep -qE '^(feat|fix|refactor|docs|test|chore|build|ci|perf|revert)(\([a-z0-9._-]+\))?!?: .+' || {
+          echo "Invalid commit message. Use Conventional Commits: <type>(<scope>): <subject>"
+          exit 1
+        }
+
+pre-push:
+  commands:
+    ci:
+      run: npm run ci

@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+books
+okf-pilot
+src/components/ui
+src/data/quiz
+package-lock.json
+scripts/check-observability.mjs
+**/*.md

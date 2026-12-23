@@ -1,0 +1,83 @@
+{
+  "version": "1.0",
+  "settings": {
+    "concern_rules": [],
+    "enforcement": "strict",
+    "folder_labels": {},
+    "ignore_patterns": [
+      "node_modules/**",
+      "vendor/**",
+      "dist/**",
+      "build/**",
+      "out/**",
+      "target/**",
+      "coverage/**",
+      ".venv/**",
+      "venv/**",
+      "__pycache__/**",
+      "tests/**",
+      "test/**",
+      "__tests__/**",
+      "e2e/**",
+      "playwright/**",
+      "scripts/**",
+      "bin/**",
+      ".git/**",
+      ".septum/**",
+      ".strata/**",
+      ".agents/**",
+      "okf-pilot/**",
+      "books/**",
+      "practice/**",
+      "src/components/ui/**",
+      "eslint.config.mjs",
+      "vite.config.ts"
+    ],
+    "layer_policy": []
+  },
+  "domains": {
+    "components": {
+      "root": "src/components",
+      "allowed_dependencies": ["lib"],
+      "forbidden_dependencies": ["views"],
+      "archetypes": {
+        "ui": "ui/**"
+      }
+    },
+    "lib": {
+      "root": "src/lib",
+      "allowed_dependencies": ["data"],
+      "forbidden_dependencies": ["components", "views"],
+      "archetypes": {
+        "source": "**/*.*"
+      }
+    },
+    "data": {
+      "root": "src/data",
+      "allowed_dependencies": [],
+      "forbidden_dependencies": ["components", "views", "lib"],
+      "archetypes": {
+        "quiz": "quiz/**"
+      }
+    },
+    "root": {
+      "root": "src",
+      "allowed_dependencies": ["components", "lib", "views"],
+      "forbidden_dependencies": [],
+      "archetypes": {
+        "components": "components/**",
+        "data": "data/**",
+        "lib": "lib/**",
+        "views": "views/**"
+      }
+    },
+    "views": {
+      "root": "src/views",
+      "allowed_dependencies": ["components", "lib"],
+      "forbidden_dependencies": [],
+      "archetypes": {
+        "source": "**/*.*"
+      }
+    }
+  }
+}

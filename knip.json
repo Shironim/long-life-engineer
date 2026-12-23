@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": ["src/main.ts", "scripts/*.mjs", "practice/*.test.ts", "tests/*.test.ts"],
+  "project": [
+    "src/**/*.{ts,vue}",
+    "scripts/*.mjs",
+    "practice/*.ts",
+    "tests/*.ts",
+    "!src/components/ui/**"
+  ],
+  "ignoreDependencies": [
+    "class-variance-authority",
+    "reka-ui",
+    "tailwindcss",
+    "tw-animate-css",
+    "@types/dompurify",
+    "@types/katex"
+  ]
+}
