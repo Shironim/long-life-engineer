@@ -99,7 +99,7 @@ for (const def of trackDefs) {
 const sortedDocCounts = Object.fromEntries(
   Object.keys(docCounts)
     .sort((a, b) => a.localeCompare(b))
-    .map(key => [key, docCounts[key]]),
+    .map((key) => [key, docCounts[key]]),
 )
 
 const manifest = {

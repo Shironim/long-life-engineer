@@ -14,17 +14,17 @@ import type {
 } from './quiz-types.ts'
 
 export const QUIZ_STORAGE_KEY = 'learning.quiz.v1'
-export const MAX_HISTORY_ENTRIES = 1000
-export const MAX_INTERVAL_DAYS = 180
-export const LEECH_LAPSE_THRESHOLD = 4
-export const LEECH_OVERCONF_THRESHOLD = 2
+const MAX_HISTORY_ENTRIES = 1000
+const MAX_INTERVAL_DAYS = 180
+const LEECH_LAPSE_THRESHOLD = 4
+const LEECH_OVERCONF_THRESHOLD = 2
 export const FOCUS_BACKLOG_THRESHOLD = 20
 const DAY_MS = 24 * 60 * 60 * 1000
 const MIN_EASE = 1.3
 const MAX_EASE = 3.0
 const DEFAULT_EASE = 2.5
 
-export const DEFAULT_QUIZ_SETTINGS: QuizSettings = {
+const DEFAULT_QUIZ_SETTINGS: QuizSettings = {
   sessionSize: 8,
   dailyNewCap: 10,
   snoozeNewCards: false,
@@ -49,7 +49,7 @@ export function createEmptyQuizStore(): QuizStoreV1 {
   }
 }
 
-export function formatLocalDateKey(timestamp: number): string {
+function formatLocalDateKey(timestamp: number): string {
   const date = new Date(timestamp)
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, '0')
@@ -73,20 +73,27 @@ export function capRatingForHint(rating: QuizRating, hintUsed: boolean): QuizRat
 
 export function isLeechCard(card: QuizCardProgress | undefined): boolean {
   if (!card) return false
-  return card.lapses >= LEECH_LAPSE_THRESHOLD || card.overconfidentMisses >= LEECH_OVERCONF_THRESHOLD
+  return (
+    card.lapses >= LEECH_LAPSE_THRESHOLD || card.overconfidentMisses >= LEECH_OVERCONF_THRESHOLD
+  )
 }
 
 export function getLeechCards(cards: Record<string, QuizCardProgress>): QuizCardProgress[] {
   return Object.values(cards)
     .filter(isLeechCard)
-    .sort((a, b) =>
-      b.overconfidentMisses - a.overconfidentMisses
-      || b.lapses - a.lapses
-      || b.lastReviewedAt - a.lastReviewedAt,
+    .sort(
+      (a, b) =>
+        b.overconfidentMisses - a.overconfidentMisses ||
+        b.lapses - a.lapses ||
+        b.lastReviewedAt - a.lastReviewedAt,
     )
 }
 
-export function suggestRatingForMcq(isCorrect: boolean, confidence: QuizConfidence, hintUsed = false): QuizRating {
+export function suggestRatingForMcq(
+  isCorrect: boolean,
+  confidence: QuizConfidence,
+  hintUsed = false,
+): QuizRating {
   if (!isCorrect) return 'again'
   if (hintUsed) return 'hard'
   if (confidence === 'low') return 'hard'
@@ -127,7 +134,8 @@ export function computeNextCardProgress(
   } else if (rating === 'hard') {
     reps = prevReps + 1
     box = prevBox
-    intervalDays = prevReps === 0 ? 1 : Math.min(MAX_INTERVAL_DAYS, Math.max(2, Math.round(prevInterval * 1.2)))
+    intervalDays =
+      prevReps === 0 ? 1 : Math.min(MAX_INTERVAL_DAYS, Math.max(2, Math.round(prevInterval * 1.2)))
     ease = clamp(prevEase - 0.15, MIN_EASE, MAX_EASE)
   } else if (rating === 'good') {
     reps = prevReps + 1
@@ -135,13 +143,21 @@ export function computeNextCardProgress(
     if (reps === 1) intervalDays = 1
     else if (reps === 2) intervalDays = 3
     else if (reps === 3) intervalDays = 7
-    else intervalDays = Math.min(MAX_INTERVAL_DAYS, Math.max(prevInterval + 1, Math.round(prevInterval * prevEase)))
+    else
+      intervalDays = Math.min(
+        MAX_INTERVAL_DAYS,
+        Math.max(prevInterval + 1, Math.round(prevInterval * prevEase)),
+      )
   } else {
     reps = prevReps + 1
     box = Math.min(5, prevBox + 2)
     if (reps === 1) intervalDays = 4
     else if (reps === 2) intervalDays = 7
-    else intervalDays = Math.min(MAX_INTERVAL_DAYS, Math.max(prevInterval + 2, Math.round(prevInterval * prevEase * 1.3)))
+    else
+      intervalDays = Math.min(
+        MAX_INTERVAL_DAYS,
+        Math.max(prevInterval + 2, Math.round(prevInterval * prevEase * 1.3)),
+      )
     ease = clamp(prevEase + 0.15, MIN_EASE, MAX_EASE)
   }
 
@@ -191,7 +207,14 @@ export function applyReviewToStore(
   const effectiveCorrect = hintUsed && effectiveRating === 'hard' ? false : isCorrect
   const prevCard = store.cards[question.id]
   const wasNew = !prevCard
-  const nextCard = computeNextCardProgress(prevCard, question.id, question.track, effectiveRating, confidence, nowMs)
+  const nextCard = computeNextCardProgress(
+    prevCard,
+    question.id,
+    question.track,
+    effectiveRating,
+    confidence,
+    nowMs,
+  )
   const overconf = isOverconfidentMiss(confidence, effectiveRating)
 
   const log: QuizReviewLog = {
@@ -212,9 +235,10 @@ export function applyReviewToStore(
   }
 
   const history = [...store.history, log]
-  const trimmedHistory = history.length > MAX_HISTORY_ENTRIES
-    ? history.slice(history.length - MAX_HISTORY_ENTRIES)
-    : history
+  const trimmedHistory =
+    history.length > MAX_HISTORY_ENTRIES
+      ? history.slice(history.length - MAX_HISTORY_ENTRIES)
+      : history
 
   return {
     store: {
@@ -263,7 +287,10 @@ export interface SessionBuildOptions {
   seed?: number
 }
 
-export function filterQuizQuestions(questions: QuizQuestion[], filters?: QuizSessionFilters): QuizQuestion[] {
+function filterQuizQuestions(
+  questions: QuizQuestion[],
+  filters?: QuizSessionFilters,
+): QuizQuestion[] {
   if (!filters) return questions
   return questions.filter((q) => {
     if (filters.difficulty && filters.difficulty !== 'all' && q.difficulty !== filters.difficulty) {
@@ -303,33 +330,34 @@ export function buildSessionQueue(options: SessionBuildOptions): QuizQuestion[] 
 
   if (mode === 'doc' && docId) {
     return eligible
-      .filter(q => q.docId === docId)
+      .filter((q) => q.docId === docId)
       .sort((a, b) => compareByUrgency(a, b, store.cards, nowMs))
       .slice(0, cappedLimit)
   }
 
   if (mode === 'track' && track) {
-    const filtered = eligible.filter(q => q.track === track)
+    const filtered = eligible.filter((q) => q.track === track)
     return prioritizeTrackQuestions(filtered, store.cards, nowMs, random).slice(0, cappedLimit)
   }
 
   if (mode === 'interleaved') {
-    const pool = completedDocIds && completedDocIds.size > 0
-      ? (() => {
-          const read = eligible.filter(q => completedDocIds.has(q.docId))
-          return read.length >= 2 ? read : eligible
-        })()
-      : eligible
+    const pool =
+      completedDocIds && completedDocIds.size > 0
+        ? (() => {
+            const read = eligible.filter((q) => completedDocIds.has(q.docId))
+            return read.length >= 2 ? read : eligible
+          })()
+        : eligible
 
     const due = pool
-      .filter(q => {
+      .filter((q) => {
         const card = store.cards[q.id]
         return card !== undefined && card.dueAt <= nowMs
       })
       .sort((a, b) => compareByUrgency(a, b, store.cards, nowMs))
 
     const rest = shuffle(
-      pool.filter(q => {
+      pool.filter((q) => {
         const card = store.cards[q.id]
         return card === undefined || card.dueAt > nowMs
       }),
@@ -341,7 +369,7 @@ export function buildSessionQueue(options: SessionBuildOptions): QuizQuestion[] 
 
   // Default: 'due' mode (spaced repetition with daily new-card cap + focus snooze + track interleaving)
   const dueCards = eligible
-    .filter(q => {
+    .filter((q) => {
       const card = store.cards[q.id]
       return card !== undefined && card.dueAt <= nowMs
     })
@@ -354,7 +382,7 @@ export function buildSessionQueue(options: SessionBuildOptions): QuizQuestion[] 
 
   const newCards = interleaveByTrack(
     shuffle(
-      eligible.filter(q => store.cards[q.id] === undefined),
+      eligible.filter((q) => store.cards[q.id] === undefined),
       random,
     ),
   ).slice(0, remainingNewBudget)
@@ -363,7 +391,7 @@ export function buildSessionQueue(options: SessionBuildOptions): QuizQuestion[] 
   return [...interleavedDue, ...newCards].slice(0, cappedLimit)
 }
 
-export function interleaveByTrack(questions: QuizQuestion[]): QuizQuestion[] {
+function interleaveByTrack(questions: QuizQuestion[]): QuizQuestion[] {
   const buckets = new Map<QuizTrack, QuizQuestion[]>()
   for (const q of questions) {
     const list = buckets.get(q.track) ?? []
@@ -396,11 +424,14 @@ function prioritizeTrackQuestions(
   random: () => number,
 ): QuizQuestion[] {
   const due = questions
-    .filter(q => cards[q.id] && cards[q.id].dueAt <= nowMs)
+    .filter((q) => cards[q.id] && cards[q.id].dueAt <= nowMs)
     .sort((a, b) => compareByUrgency(a, b, cards, nowMs))
-  const fresh = shuffle(questions.filter(q => !cards[q.id]), random)
+  const fresh = shuffle(
+    questions.filter((q) => !cards[q.id]),
+    random,
+  )
   const scheduled = questions
-    .filter(q => cards[q.id] && cards[q.id].dueAt > nowMs)
+    .filter((q) => cards[q.id] && cards[q.id].dueAt > nowMs)
     .sort((a, b) => cards[a.id].dueAt - cards[b.id].dueAt)
 
   return [...due, ...fresh, ...scheduled]
@@ -499,7 +530,7 @@ export function parseQuizStore(raw: string | null): QuizStoreV1 {
   return sanitizeQuizStore(parsed) ?? createEmptyQuizStore()
 }
 
-export function sanitizeQuizStore(value: unknown): QuizStoreV1 | null {
+function sanitizeQuizStore(value: unknown): QuizStoreV1 | null {
   if (!isPlainObject(value) || value.schemaVersion !== 1) return null
 
   const cards: Record<string, QuizCardProgress> = {}
@@ -519,12 +550,17 @@ export function sanitizeQuizStore(value: unknown): QuizStoreV1 | null {
   }
 
   const rawSettings = isPlainObject(value.settings) ? value.settings : {}
-  const sessionSize = VALID_SESSION_SIZES.has(rawSettings.sessionSize as QuizSettings['sessionSize'])
+  const sessionSize = VALID_SESSION_SIZES.has(
+    rawSettings.sessionSize as QuizSettings['sessionSize'],
+  )
     ? (rawSettings.sessionSize as QuizSettings['sessionSize'])
     : DEFAULT_QUIZ_SETTINGS.sessionSize
-  const dailyNewCap = isFiniteNumber(rawSettings.dailyNewCap) && rawSettings.dailyNewCap >= 1 && rawSettings.dailyNewCap <= 50
-    ? Math.floor(rawSettings.dailyNewCap)
-    : DEFAULT_QUIZ_SETTINGS.dailyNewCap
+  const dailyNewCap =
+    isFiniteNumber(rawSettings.dailyNewCap) &&
+    rawSettings.dailyNewCap >= 1 &&
+    rawSettings.dailyNewCap <= 50
+      ? Math.floor(rawSettings.dailyNewCap)
+      : DEFAULT_QUIZ_SETTINGS.dailyNewCap
   const snoozeNewCards = Boolean(rawSettings.snoozeNewCards)
 
   return {
@@ -535,7 +571,9 @@ export function sanitizeQuizStore(value: unknown): QuizStoreV1 | null {
   }
 }
 
-export function parseImportedQuizStore(raw: string): { ok: true; store: QuizStoreV1 } | { ok: false; error: string } {
+export function parseImportedQuizStore(
+  raw: string,
+): { ok: true; store: QuizStoreV1 } | { ok: false; error: string } {
   let parsed: unknown
   try {
     parsed = JSON.parse(raw)
@@ -557,7 +595,12 @@ function sanitizeCard(expectedId: string, item: unknown): QuizCardProgress | nul
   if (!isPlainObject(item)) return null
   if (typeof item.cardId !== 'string' || item.cardId !== expectedId) return null
   if (!isValidTrackId(item.track)) return null
-  if (!isFiniteNumber(item.dueAt) || !isFiniteNumber(item.lastReviewedAt) || !isFiniteNumber(item.firstReviewedAt)) return null
+  if (
+    !isFiniteNumber(item.dueAt) ||
+    !isFiniteNumber(item.lastReviewedAt) ||
+    !isFiniteNumber(item.firstReviewedAt)
+  )
+    return null
   if (!isFiniteNumber(item.intervalDays) || item.intervalDays < 1) return null
   if (!VALID_CONFIDENCES.has(item.lastConfidence as QuizConfidence)) return null
   if (!VALID_RATINGS.has(item.lastRating as QuizRating)) return null
@@ -568,9 +611,13 @@ function sanitizeCard(expectedId: string, item: unknown): QuizCardProgress | nul
     box: isFiniteNumber(item.box) ? clamp(Math.floor(item.box), 0, 5) : 0,
     reps: isFiniteNumber(item.reps) ? Math.max(0, Math.floor(item.reps)) : 0,
     lapses: isFiniteNumber(item.lapses) ? Math.max(0, Math.floor(item.lapses)) : 0,
-    overconfidentMisses: isFiniteNumber(item.overconfidentMisses) ? Math.max(0, Math.floor(item.overconfidentMisses)) : 0,
+    overconfidentMisses: isFiniteNumber(item.overconfidentMisses)
+      ? Math.max(0, Math.floor(item.overconfidentMisses))
+      : 0,
     intervalDays: clamp(Math.round(item.intervalDays), 1, MAX_INTERVAL_DAYS),
-    ease: isFiniteNumber(item.ease) ? Number(clamp(item.ease, MIN_EASE, MAX_EASE).toFixed(2)) : DEFAULT_EASE,
+    ease: isFiniteNumber(item.ease)
+      ? Number(clamp(item.ease, MIN_EASE, MAX_EASE).toFixed(2))
+      : DEFAULT_EASE,
     dueAt: item.dueAt,
     lastReviewedAt: item.lastReviewedAt,
     firstReviewedAt: item.firstReviewedAt,
@@ -581,7 +628,12 @@ function sanitizeCard(expectedId: string, item: unknown): QuizCardProgress | nul
 
 function sanitizeLog(item: unknown): QuizReviewLog | null {
   if (!isPlainObject(item)) return null
-  if (typeof item.id !== 'string' || typeof item.cardId !== 'string' || typeof item.docId !== 'string') return null
+  if (
+    typeof item.id !== 'string' ||
+    typeof item.cardId !== 'string' ||
+    typeof item.docId !== 'string'
+  )
+    return null
   if (!isValidTrackId(item.track)) return null
   if (!VALID_TYPES.has(String(item.type) as QuizQuestionType)) return null
   if (typeof item.dateKey !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(item.dateKey)) return null

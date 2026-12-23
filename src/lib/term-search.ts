@@ -9,7 +9,7 @@ import {
   type TermSearchResult,
 } from './term-search-core'
 
-export type { HighlightPart, TermEntry, TermSearchResult, DocumentSearchResult } from './term-search-core'
+export type { TermEntry, TermSearchResult, DocumentSearchResult } from './term-search-core'
 export { highlightPhraseForTerm, splitHighlightParts } from './term-search-core'
 
 let cachedTermEntries: TermEntry[] | null = null
@@ -26,7 +26,7 @@ export function getTermIndex(): TermEntry[] {
 
 export function getTermById(id: string): TermEntry | undefined {
   if (!cachedTermById) {
-    cachedTermById = new Map(getTermIndex().map(entry => [entry.id, entry]))
+    cachedTermById = new Map(getTermIndex().map((entry) => [entry.id, entry]))
   }
   return cachedTermById.get(id)
 }

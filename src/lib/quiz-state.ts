@@ -20,6 +20,7 @@ import type {
   QuizStoreV1,
   QuizTrack,
 } from './quiz-types.ts'
+import { readStorageText, writeStorageText } from './storage.ts'
 
 const store = shallowRef<QuizStoreV1>(createEmptyQuizStore())
 const loaded = shallowRef(false)
@@ -28,19 +29,11 @@ const clockNow = shallowRef(Date.now())
 function persist(next: QuizStoreV1): void {
   store.value = next
   clockNow.value = Date.now()
-  try {
-    localStorage.setItem(QUIZ_STORAGE_KEY, serializeQuizStore(next))
-  } catch {
-    // Storage unavailable (private mode or quota exceeded); in-memory state stays usable.
-  }
+  writeStorageText(QUIZ_STORAGE_KEY, serializeQuizStore(next))
 }
 
 function readQuizStored(): void {
-  try {
-    store.value = parseQuizStore(localStorage.getItem(QUIZ_STORAGE_KEY))
-  } catch {
-    store.value = createEmptyQuizStore()
-  }
+  store.value = parseQuizStore(readStorageText(QUIZ_STORAGE_KEY))
   clockNow.value = Date.now()
   loaded.value = true
 }
@@ -61,7 +54,15 @@ function recordReview(
   options?: { hintUsed?: boolean },
 ) {
   ensureLoaded()
-  const result = applyReviewToStore(store.value, question, confidence, rating, isCorrect, Date.now(), options)
+  const result = applyReviewToStore(
+    store.value,
+    question,
+    confidence,
+    rating,
+    isCorrect,
+    Date.now(),
+    options,
+  )
   persist(result.store)
   return result
 }
@@ -87,7 +88,9 @@ function exportBackupJson(): string {
   return serializeQuizStore(store.value)
 }
 
-function importBackupJson(raw: string): { ok: true; cardCount: number } | { ok: false; error: string } {
+function importBackupJson(
+  raw: string,
+): { ok: true; cardCount: number } | { ok: false; error: string } {
   ensureLoaded()
   const parsed = parseImportedQuizStore(raw)
   if (!parsed.ok) return parsed
@@ -111,7 +114,12 @@ function trackDueCount(track: QuizTrack): number {
   const now = clockNow.value
   let count = 0
   for (const card of Object.values(store.value.cards)) {
-    if (card.track === track && card.dueAt <= now && quizManifest.questionTracks[card.cardId] === track) count += 1
+    if (
+      card.track === track &&
+      card.dueAt <= now &&
+      quizManifest.questionTracks[card.cardId] === track
+    )
+      count += 1
   }
   return count
 }
@@ -128,7 +136,11 @@ const dueReviewCount = computed(() => countDueReviews(activeCards.value, clockNo
 const leechCards = computed(() => getLeechCards(activeCards.value))
 const learnedCount = computed(() => Object.keys(activeCards.value).length)
 const newReviewedToday = computed(() => countNewCardsReviewedToday(store.value, clockNow.value))
-const remainingNewToday = computed(() => store.value.settings.snoozeNewCards ? 0 : Math.max(0, store.value.settings.dailyNewCap - newReviewedToday.value))
+const remainingNewToday = computed(() =>
+  store.value.settings.snoozeNewCards
+    ? 0
+    : Math.max(0, store.value.settings.dailyNewCap - newReviewedToday.value),
+)
 const unseenCount = computed(() => Math.max(0, quizManifest.totalCount - learnedCount.value))
 const calibrationStats = computed(() => computeCalibrationStats(store.value.history))
 

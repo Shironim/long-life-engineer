@@ -22,11 +22,15 @@ const CONTENT_DIRS = [
 ]
 
 function idFrom(path) {
-  return path.toLowerCase().replace(/\.md$/, '').replace(/[^a-z0-9]+/g, '-')
+  return path
+    .toLowerCase()
+    .replace(/\.md$/, '')
+    .replace(/[^a-z0-9]+/g, '-')
 }
 
 function slugifyHeading(value) {
-  return value.toLocaleLowerCase('id')
+  return value
+    .toLocaleLowerCase('id')
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^\p{L}\p{N}\s-]/gu, '')
@@ -104,13 +108,13 @@ const actualDifficultyCounts = { 1: 0, 2: 0, 3: 0 }
 const actualTags = new Set()
 const actualIds = []
 
-const expectedTrackIds = trackDefs.map(t => t.id)
-const manifestTrackIds = manifest.tracks.map(t => t.id)
+const expectedTrackIds = trackDefs.map((t) => t.id)
+const manifestTrackIds = manifest.tracks.map((t) => t.id)
 if (JSON.stringify(expectedTrackIds) !== JSON.stringify(manifestTrackIds)) {
   errors.push('manifest.tracks tidak sinkron dengan tracks.json. Jalankan npm run sync:quiz.')
 }
 
-const validTracks = new Set(manifest.tracks.map(t => t.id))
+const validTracks = new Set(manifest.tracks.map((t) => t.id))
 const validDifficulties = new Set([1, 2, 3])
 const validOrigins = new Set(['cek-pemahaman', 'curated'])
 const selfGradedTypes = new Set(['recall', 'debug', 'compare'])
@@ -137,7 +141,9 @@ for (const trackMeta of manifest.tracks) {
 
   actualTrackCounts.set(trackMeta.id, items.length)
   if (trackMeta.count !== items.length) {
-    errors.push(`manifest.tracks[${trackMeta.id}].count = ${trackMeta.count}, tetapi isi file = ${items.length}`)
+    errors.push(
+      `manifest.tracks[${trackMeta.id}].count = ${trackMeta.count}, tetapi isi file = ${items.length}`,
+    )
   }
 
   for (const [index, q] of items.entries()) {
@@ -189,11 +195,19 @@ for (const trackMeta of manifest.tracks) {
       errors.push(`${label}: explanation terlalu pendek atau kosong.`)
     }
 
-    if (!Array.isArray(q.keyPoints) || q.keyPoints.length < 2 || q.keyPoints.some(p => typeof p !== 'string' || !p.trim())) {
+    if (
+      !Array.isArray(q.keyPoints) ||
+      q.keyPoints.length < 2 ||
+      q.keyPoints.some((p) => typeof p !== 'string' || !p.trim())
+    ) {
       errors.push(`${label}: keyPoints minimal 2 poin non-kosong.`)
     }
 
-    if (!Array.isArray(q.tags) || q.tags.length < 1 || q.tags.some(t => typeof t !== 'string' || !t.trim())) {
+    if (
+      !Array.isArray(q.tags) ||
+      q.tags.length < 1 ||
+      q.tags.some((t) => typeof t !== 'string' || !t.trim())
+    ) {
       errors.push(`${label}: tags minimal 1 tag non-kosong.`)
     } else {
       for (const tag of q.tags) actualTags.add(tag.trim())
@@ -201,10 +215,10 @@ for (const trackMeta of manifest.tracks) {
 
     if (q.hints !== undefined) {
       if (
-        !Array.isArray(q.hints)
-        || q.hints.length < 1
-        || q.hints.length > 2
-        || q.hints.some(h => typeof h !== 'string' || h.trim().length < 8)
+        !Array.isArray(q.hints) ||
+        q.hints.length < 1 ||
+        q.hints.length > 2 ||
+        q.hints.some((h) => typeof h !== 'string' || h.trim().length < 8)
       ) {
         errors.push(`${label}: hints harus berisi 1–2 petunjuk non-kosong (minimal 8 karakter).`)
       }
@@ -215,11 +229,15 @@ for (const trackMeta of manifest.tracks) {
       if (!Array.isArray(q.options) || q.options.length < 3 || q.options.length > 5) {
         errors.push(`${label}: mcq options harus 3–5 opsi.`)
       } else {
-        const trimmed = q.options.map(o => typeof o === 'string' ? o.trim() : '')
-        if (trimmed.some(o => !o) || new Set(trimmed).size !== trimmed.length) {
+        const trimmed = q.options.map((o) => (typeof o === 'string' ? o.trim() : ''))
+        if (trimmed.some((o) => !o) || new Set(trimmed).size !== trimmed.length) {
           errors.push(`${label}: mcq options tidak boleh kosong atau duplikat.`)
         }
-        if (!Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex >= q.options.length) {
+        if (
+          !Number.isInteger(q.correctIndex) ||
+          q.correctIndex < 0 ||
+          q.correctIndex >= q.options.length
+        ) {
           errors.push(`${label}: correctIndex di luar rentang opsi.`)
         }
       }
@@ -235,21 +253,27 @@ for (const trackMeta of manifest.tracks) {
       }
       if (q.type === 'compare') {
         if (
-          !Array.isArray(q.compareSides)
-          || q.compareSides.length !== 2
-          || q.compareSides.some(side => typeof side !== 'string' || !side.trim())
+          !Array.isArray(q.compareSides) ||
+          q.compareSides.length !== 2 ||
+          q.compareSides.some((side) => typeof side !== 'string' || !side.trim())
         ) {
-          errors.push(`${label}: tipe compare wajib memiliki compareSides berupa 2 string non-kosong.`)
+          errors.push(
+            `${label}: tipe compare wajib memiliki compareSides berupa 2 string non-kosong.`,
+          )
         }
       }
     } else {
-      errors.push(`${label}: type '${q.type}' tidak valid (harus 'recall', 'mcq', 'debug', atau 'compare').`)
+      errors.push(
+        `${label}: type '${q.type}' tidak valid (harus 'recall', 'mcq', 'debug', atau 'compare').`,
+      )
     }
   }
 }
 
 if (manifest.totalCount !== actualIds.length) {
-  errors.push(`manifest.totalCount = ${manifest.totalCount}, tetapi total aktual = ${actualIds.length}.`)
+  errors.push(
+    `manifest.totalCount = ${manifest.totalCount}, tetapi total aktual = ${actualIds.length}.`,
+  )
 }
 
 const manifestDocKeys = Object.keys(manifest.docCounts || {}).sort()
@@ -259,7 +283,9 @@ if (JSON.stringify(manifestDocKeys) !== JSON.stringify(actualDocKeys)) {
 } else {
   for (const key of actualDocKeys) {
     if (manifest.docCounts[key] !== actualDocCounts.get(key)) {
-      errors.push(`manifest.docCounts[${key}] = ${manifest.docCounts[key]}, aktual = ${actualDocCounts.get(key)}.`)
+      errors.push(
+        `manifest.docCounts[${key}] = ${manifest.docCounts[key]}, aktual = ${actualDocCounts.get(key)}.`,
+      )
     }
   }
 }
@@ -275,7 +301,9 @@ if (JSON.stringify(manifest.typeCounts || {}) !== JSON.stringify(actualTypeCount
 }
 
 if (JSON.stringify(manifest.difficultyCounts || {}) !== JSON.stringify(actualDifficultyCounts)) {
-  errors.push('manifest.difficultyCounts tidak sinkron dengan isi file soal. Jalankan npm run sync:quiz.')
+  errors.push(
+    'manifest.difficultyCounts tidak sinkron dengan isi file soal. Jalankan npm run sync:quiz.',
+  )
 }
 
 const sortedActualTags = Array.from(actualTags).sort((a, b) => a.localeCompare(b))
@@ -292,5 +320,9 @@ for (const [id, track] of actualQuestionTracks.entries()) {
 
 if (errors.length > 0) fail(errors)
 
-const summary = Array.from(actualTrackCounts.entries()).map(([t, c]) => `${t}: ${c}`).join(', ')
-console.log(`OK: ${actualIds.length} soal kuis valid di ${manifest.tracks.length} trek (${summary}).`)
+const summary = Array.from(actualTrackCounts.entries())
+  .map(([t, c]) => `${t}: ${c}`)
+  .join(', ')
+console.log(
+  `OK: ${actualIds.length} soal kuis valid di ${manifest.tracks.length} trek (${summary}).`,
+)

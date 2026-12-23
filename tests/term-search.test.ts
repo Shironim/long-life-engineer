@@ -16,10 +16,17 @@ import {
 
 function loadGlossaryDocs(): IndexableDocument[] {
   const dir = path.resolve(process.cwd(), 'glossary')
-  const files = fs.readdirSync(dir).filter(name => name.endsWith('.md')).sort()
-  return files.map(name => {
+  const files = fs
+    .readdirSync(dir)
+    .filter((name) => name.endsWith('.md'))
+    .sort()
+  return files.map((name) => {
     const markdown = fs.readFileSync(path.join(dir, name), 'utf8')
-    const title = markdown.match(/^#\s+(.+)$/m)?.[1]?.replace(/[`*_]/g, '').trim() || name
+    const title =
+      markdown
+        .match(/^#\s+(.+)$/m)?.[1]
+        ?.replace(/[`*_]/g, '')
+        .trim() || name
     return {
       id: `glossary-${name.replace(/\.md$/, '')}`,
       path: `glossary/${name}`,
@@ -72,7 +79,7 @@ describe('term-search-core indexing', () => {
     ]
 
     const index = buildTermIndex(docs)
-    const names = index.map(entry => entry.term)
+    const names = index.map((entry) => entry.term)
 
     assert.ok(!names.includes('Should Not Index'))
     assert.ok(!names.includes('A. Kategori Besar'))
@@ -83,11 +90,11 @@ describe('term-search-core indexing', () => {
     assert.ok(names.includes('Alpha & Beta (Gamma)'))
     assert.ok(names.includes('Delta (Sub Italic)'))
 
-    const delta = index.find(entry => entry.term === 'Delta (Sub Italic)')
+    const delta = index.find((entry) => entry.term === 'Delta (Sub Italic)')
     assert.equal(delta?.headingSlug, slugifyHeading('Alpha & Beta (Gamma)'))
     assert.equal(delta?.isSubTerm, true)
 
-    const dups = index.filter(entry => entry.term === 'Topik Duplikat')
+    const dups = index.filter((entry) => entry.term === 'Topik Duplikat')
     assert.equal(dups.length, 2)
     assert.equal(dups[0].headingSlug, 'topik-duplikat')
     assert.equal(dups[1].headingSlug, 'topik-duplikat-1')
@@ -101,13 +108,28 @@ describe('term-search-core indexing', () => {
       assert.ok(entry.docId.startsWith('glossary-'))
     }
 
-    assert.equal(searchTerms(index, 'clickjacking', 1)[0]?.entry.term, 'Clickjacking (UI Redressing)')
-    assert.equal(searchTerms(index, 'ui redressing', 1)[0]?.entry.term, 'Clickjacking (UI Redressing)')
+    assert.equal(
+      searchTerms(index, 'clickjacking', 1)[0]?.entry.term,
+      'Clickjacking (UI Redressing)',
+    )
+    assert.equal(
+      searchTerms(index, 'ui redressing', 1)[0]?.entry.term,
+      'Clickjacking (UI Redressing)',
+    )
     assert.equal(searchTerms(index, 'ubiquitous', 1)[0]?.entry.term, 'Ubiquitous Language')
     assert.equal(searchTerms(index, 'soc', 1)[0]?.entry.term, 'Separation of Concerns (SoC)')
-    assert.equal(searchTerms(index, 'lsm-tree', 1)[0]?.entry.term, 'B-Tree vs LSM-Tree (Storage Engine)')
-    assert.equal(searchTerms(index, 'sticky header', 1)[0]?.entry.headingSlug, 'responsive-ergonomics-pola-mobile-native')
-    assert.equal(searchTerms(index, 'theme flash', 2)[1]?.entry.term, 'Theme Flash (FOUC Dark Mode)')
+    assert.equal(
+      searchTerms(index, 'lsm-tree', 1)[0]?.entry.term,
+      'B-Tree vs LSM-Tree (Storage Engine)',
+    )
+    assert.equal(
+      searchTerms(index, 'sticky header', 1)[0]?.entry.headingSlug,
+      'responsive-ergonomics-pola-mobile-native',
+    )
+    assert.equal(
+      searchTerms(index, 'theme flash', 2)[1]?.entry.term,
+      'Theme Flash (FOUC Dark Mode)',
+    )
   })
 })
 
@@ -167,11 +189,11 @@ describe('document ranking, highlight splitting, and phrase selection', () => {
   it('splits highlight parts safely without losing characters or breaking on regex symbols', () => {
     const sample = 'C++ & Clickjacking (UI Redressing)'
     const parts = splitHighlightParts(sample, 'clickjacking (ui')
-    assert.equal(parts.map(p => p.text).join(''), sample)
-    assert.ok(parts.some(p => p.match && p.text.toLowerCase() === 'clickjacking'))
+    assert.equal(parts.map((p) => p.text).join(''), sample)
+    assert.ok(parts.some((p) => p.match && p.text.toLowerCase() === 'clickjacking'))
 
     const regexSafe = splitHighlightParts('Biaya $10 + (pajak) * 2', '$10 + (')
-    assert.equal(regexSafe.map(p => p.text).join(''), 'Biaya $10 + (pajak) * 2')
+    assert.equal(regexSafe.map((p) => p.text).join(''), 'Biaya $10 + (pajak) * 2')
   })
 
   it('chooses clean primary term for fuzzy hits and preserves substring query for exact hits', () => {
@@ -191,6 +213,6 @@ describe('document ranking, highlight splitting, and phrase selection', () => {
     const targetDomain = 'Security & Supply Chain'
     const filtered = searchTerms(index, 'security', 20, targetDomain)
     assert.ok(filtered.length > 0)
-    assert.ok(filtered.every(hit => hit.entry.domain === targetDomain))
+    assert.ok(filtered.every((hit) => hit.entry.domain === targetDomain))
   })
 })

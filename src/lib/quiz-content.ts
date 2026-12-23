@@ -21,7 +21,7 @@ const cache = new Map<QuizTrack, QuizQuestion[]>()
 export async function loadTrackQuestions(track: QuizTrack): Promise<QuizQuestion[]> {
   const cached = cache.get(track)
   if (cached) return cached
-  const meta = quizManifest.tracks.find(item => item.id === track)
+  const meta = quizManifest.tracks.find((item) => item.id === track)
   const loader = meta ? fileToLoader.get(meta.file) : undefined
   if (!loader) {
     throw new Error(`Bank soal untuk trek '${track}' tidak ditemukan.`)
@@ -33,9 +33,7 @@ export async function loadTrackQuestions(track: QuizTrack): Promise<QuizQuestion
 }
 
 export async function loadAllQuizQuestions(): Promise<QuizQuestion[]> {
-  const groups = await Promise.all(
-    quizManifest.tracks.map(track => loadTrackQuestions(track.id)),
-  )
+  const groups = await Promise.all(quizManifest.tracks.map((track) => loadTrackQuestions(track.id)))
   return groups.flat()
 }
 
@@ -47,8 +45,8 @@ export async function loadQuestionsForDoc(docId: string): Promise<QuizQuestion[]
     const track = quizManifest.questionTracks[qId]
     if (track) tracksNeeded.add(track)
   }
-  const groups = await Promise.all(Array.from(tracksNeeded, track => loadTrackQuestions(track)))
-  return groups.flat().filter(q => q.docId === docId)
+  const groups = await Promise.all(Array.from(tracksNeeded, (track) => loadTrackQuestions(track)))
+  return groups.flat().filter((q) => q.docId === docId)
 }
 
 export function getQuizCountForDoc(docId: string): number {
@@ -56,5 +54,13 @@ export function getQuizCountForDoc(docId: string): number {
 }
 
 export function getTrackLabel(track: QuizTrack): string {
-  return quizManifest.tracks.find(item => item.id === track)?.label ?? track
+  return quizManifest.tracks.find((item) => item.id === track)?.label ?? track
+}
+
+export function percent(value: number, total: number): number {
+  return total > 0 ? Math.round((value / total) * 100) : 0
+}
+
+export function formatOptionLetter(index: number): string {
+  return String.fromCharCode(65 + index)
 }

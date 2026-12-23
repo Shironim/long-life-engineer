@@ -10,7 +10,7 @@ export type QuizQuestionType = 'recall' | 'mcq' | 'debug' | 'compare'
 
 export type QuizDifficulty = 1 | 2 | 3
 
-export type QuizSourceOrigin = 'cek-pemahaman' | 'curated'
+type QuizSourceOrigin = 'cek-pemahaman' | 'curated'
 
 export type QuizConfidence = 'low' | 'medium' | 'high'
 
@@ -42,10 +42,10 @@ export interface QuizQuestion {
 export interface QuizSessionFilters {
   difficulty?: QuizDifficulty | 'all'
   type?: QuizQuestionType | 'all'
-  tag?: string | 'all'
+  tag?: string
 }
 
-export interface QuizTrackManifest {
+interface QuizTrackManifest {
   id: QuizTrack
   label: string
   description: string
