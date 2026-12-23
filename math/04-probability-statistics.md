@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 04 — Probabilitas, Statistik & Wilson Score
+description: Statistik dan Probabilitas mengubah data mentah menjadi sinyal keputusan yang jujur. Di kode produksi, rumus statistik dipakai untuk mendeteksi anomali latensi, mengurutkan rating produk secara adil, dan menghindari kebo
+tags:
+  - math
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 04 — Probabilitas, Statistik & Wilson Score
 
 **Statistik dan Probabilitas** mengubah data mentah menjadi sinyal keputusan yang jujur. Di kode produksi, rumus statistik dipakai untuk **mendeteksi anomali latensi**, **mengurutkan rating produk secara adil**, dan **menghindari kebohongan nilai rata-rata**.

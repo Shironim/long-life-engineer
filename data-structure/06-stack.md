@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 06 — Stack
+description: "Stack adalah struktur data linear dengan prinsip LIFO (Last-In, First-Out): elemen yang terakhir masuk adalah elemen yang pertama keluar. Kamu hanya berinteraksi dengan satu ujung yang disebut top."
+tags:
+  - data-structure
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 06 — Stack
 
 Stack adalah struktur data linear dengan prinsip **LIFO (*Last-In, First-Out*)**: elemen yang terakhir masuk adalah elemen yang pertama keluar. Kamu hanya berinteraksi dengan satu ujung yang disebut **top**.

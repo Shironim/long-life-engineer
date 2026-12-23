@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 01 — Browser Rendering Pipeline
+description: "Mengapa mengubah properti CSS top/left saat animasi sering membuat halaman terasa patah-patah (jank), sedangkan mengubah transform berjalan mulus di 60–120 FPS? Jawabannya terletak pada urutan Critical Rendering Path di "
+tags:
+  - frontend-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 01 — Browser Rendering Pipeline
 
 Mengapa mengubah properti CSS `top`/`left` saat animasi sering membuat halaman terasa patah-patah (*jank*), sedangkan mengubah `transform` berjalan mulus di 60–120 FPS? Jawabannya terletak pada urutan **Critical Rendering Path** di dalam mesin browser.

@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 08 — Object Storage & CDN
+description: "Menyimpan gambar, PDF, atau video langsung di disk lokal server aplikasi (atau sebagai BLOB di database SQL) membuat server sulit di-scale, membebani backup database, dan memakan RAM/bandwidth aplikasi. Solusinya adalah "
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 08 — Object Storage & CDN
 
 Menyimpan gambar, PDF, atau video langsung di disk lokal server aplikasi (atau sebagai `BLOB` di database SQL) membuat server sulit di-*scale*, membebani backup database, dan memakan RAM/bandwidth aplikasi. Solusinya adalah **Object Storage** dan **CDN**.

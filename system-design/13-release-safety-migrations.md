@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 13 — Release Reliability, Safe Migrations & Verifikasi Kode Produksi
+description: Menulis fitur hingga berjalan di komputer lokal baru separuh jalan. Di produksi—terutama saat tim merilis perubahan cepat atau memakai kode hasil generasi AI—sebagian besar gangguan layanan (outage) terjadi saat proses d
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 13 — Release Reliability, Safe Migrations & Verifikasi Kode Produksi
 
 Menulis fitur hingga berjalan di komputer lokal baru separuh jalan. Di produksi—terutama saat tim merilis perubahan cepat atau memakai kode hasil generasi AI—sebagian besar gangguan layanan (*outage*) terjadi **saat proses deploy** atau akibat **perubahan skema database yang tidak kompatibel**. Bab ini membahas cara memastikan rilis aman, dapat dibatalkan cepat, dan bebas jebakan tersembunyi.

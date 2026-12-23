@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 04 — Sliding Window
+description: Sliding Window adalah teknik untuk memproses sub-array atau substring yang bersebelahan (contiguous) dengan menjaga batas jendela [left, right] yang bergeser maju secara bertahap—menghindari perhitungan ulang dari nol se
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 04 — Sliding Window
 
 **Sliding Window** adalah teknik untuk memproses sub-array atau substring yang **bersebelahan (*contiguous*)** dengan menjaga batas jendela `[left, right]` yang bergeser maju secara bertahap—menghindari perhitungan ulang dari nol sehingga kompleksitas turun dari **`O(n × k)` menjadi `O(n)`**.

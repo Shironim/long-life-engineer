@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 13. AI & Agent Engineering
+description: Istilah-istilah di domain ini mencakup cara mengarahkan model bahasa (LLM), merancang konteks (context engineering), membangun sistem pencarian (RAG), mengorkestrasi AI agent, mengevaluasi kualitas (evals), hingga mengam
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 13. AI & Agent Engineering
 
 Istilah-istilah di domain ini mencakup cara mengarahkan model bahasa (LLM), merancang konteks (*context engineering*), membangun sistem pencarian (*RAG*), mengorkestrasi *AI agent*, mengevaluasi kualitas (*evals*), hingga mengamankan serta mengendalikan biaya dan latensi di produksi.
@@ -59,6 +71,7 @@ Istilah-istilah di domain ini mencakup cara mengarahkan model bahasa (LLM), mera
   - **Instruction Following & Steerability:** Seberapa patuh dan mudah dikendalikan perilaku model mengikuti aturan developer.
   - **Prompt Sensitivity / Brittleness:** Sifat prompt yang rapuh—mengubah satu kata atau spasi saja bisa mengubah hasil secara drastis.
   - **Model Drift:** Perubahan perilaku/kualitas model dari waktu ke waktu (misal akibat pembaruan diam-diam di sisi penyedia atau pergeseran pola data input).
+  - **Probabilistic Output:** Sifat keluaran LLM yang diambil dari distribusi probabilitas token—prompt yang kabur mendorong model menghasilkan jawaban rata-rata generik, sedangkan gabungan instruksi terstruktur + *Ubiquitous Language* + guardrail mempersempit ruang solusi ke artefak rekayasa yang spesifik.
 
 ---
 
@@ -213,6 +226,18 @@ Istilah-istilah di domain ini mencakup cara mengarahkan model bahasa (LLM), mera
   - **Trace Review & Error Analysis:** Membaca log langkah demi langkah agent untuk mengategorikan jenis kesalahan (**Failure Taxonomy**: salah retrieval, salah format, atau halusinasi).
   - **Red Teaming & Adversarial Test Cases:** Pengujian agresif dengan input jebakan untuk memancing model melanggar aturan atau membocorkan data.
   - **Edge-Case Coverage & Synthetic Test Data:** Memakai LLM untuk membangkitkan variasi skenario uji ekstrem guna memperluas cakupan tes.
+
+### Fact vs Assumption, Root Constraint, Minimal Viable Design, & Falsifiable Test
+- **Inti Konsep:** Kerangka berpikir *first-principles* untuk keputusan teknis berisiko tinggi atau masalah buntu:
+  - **Fact vs Assumption:** Memisahkan secara tegas hal yang sudah terverifikasi langsung (log, metrik, kode, benchmark) dari dugaan atau kebiasaan lama yang belum diuji.
+  - **Root Constraint:** Batas fisika, bisnis, atau regulasi paling mendasar yang tidak bisa ditawar.
+  - **Minimal Viable Design & Falsifiable Test:** Merancang opsi paling sederhana hanya dari fakta, lalu menentukan satu eksperimen termurah yang dapat **membuktikan salah** (*falsifiable*) rancangan tersebut sebelum tim berkomitmen penuh.
+
+### Sub-Question Decomposition, Primary Source Verification, & Unresolved Conflicts
+- **Inti Konsep:** Disiplin riset teknis mendalam agar perbandingan teknologi bebas bias ringkasan sekunder:
+  - **Sub-Question Decomposition:** Memecah pertanyaan besar menjadi sub-pertanyaan ortogonal (arsitektur, batas skala/biaya, risiko *vendor lock-in*, kesiapan produksi).
+  - **Primary Source Verification:** Memverifikasi klaim langsung ke sumber primer (dokumentasi resmi, spesifikasi protokol, release notes, benchmark terbuka).
+  - **Unresolved Conflicts:** Bagian eksplisit yang mencatat fakta atau hasil benchmark yang masih saling bertentangan atau belum terverifikasi alih-alih memaksakan kesimpulan semu.
 
 ---
 

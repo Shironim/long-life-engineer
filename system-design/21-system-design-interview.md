@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 21 — Menjawab pertanyaan interview
+description: Gunakan empat langkah sebagai pembagian waktu yang fleksibel.
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 21 — Menjawab pertanyaan interview
 
 | Pola soal | Pertanyaan yang harus dijawab | Mekanisme yang bisa dibahas |

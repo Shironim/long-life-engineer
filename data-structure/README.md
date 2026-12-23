@@ -1,3 +1,15 @@
+---
+type: Section Index
+title: Data Structure (Struktur Data Fundamental)
+description: Struktur data adalah cara mengatur dan menyimpan data di memori agar operasi yang paling sering dilakukan—seperti membaca, mencari, menyisipkan, atau menghapus—berjalan seefisien mungkin. Memilih struktur data yang tepat
+tags:
+  - data-structure
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # Data Structure (Struktur Data Fundamental)
 
 Struktur data adalah cara mengatur dan menyimpan data di memori agar operasi yang paling sering dilakukan—seperti membaca, mencari, menyisipkan, atau menghapus—berjalan seefisien mungkin. Memilih struktur data yang tepat sering kali lebih berdampak daripada mengoptimalkan kode di dalam loop.

@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 07 — Studi Kasus Mendalam Lintas Bidang & Software Development
+description: Di dunia nyata, keempat pilar Computational Thinking (Decomposition, Pattern Recognition, Abstraction, Algorithmic Thinking) ditambah Evaluation & Generalization tidak bekerja secara terpisah—semuanya menyatu menjadi sat
+tags:
+  - computational-thinking
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 07 — Studi Kasus Mendalam Lintas Bidang & Software Development
 
 Di dunia nyata, keempat pilar Computational Thinking (**Decomposition, Pattern Recognition, Abstraction, Algorithmic Thinking**) ditambah **Evaluation & Generalization** tidak bekerja secara terpisah—semuanya menyatu menjadi satu siklus berpikir utuh.

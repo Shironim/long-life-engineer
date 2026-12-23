@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 07 — Queue & Deque
+description: "Queue adalah struktur data FIFO (First-In, First-Out): elemen yang pertama masuk adalah yang pertama keluar, seperti antrian kasir. Deque (Double-Ended Queue) adalah perluasannya yang mengizinkan tambah dan hapus dari ke"
+tags:
+  - data-structure
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 07 — Queue & Deque
 
 Queue adalah struktur data **FIFO (*First-In, First-Out*)**: elemen yang pertama masuk adalah yang pertama keluar, seperti antrian kasir. **Deque (*Double-Ended Queue*)** adalah perluasannya yang mengizinkan tambah dan hapus dari **kedua ujung** (depan dan belakang) dalam `O(1)`.

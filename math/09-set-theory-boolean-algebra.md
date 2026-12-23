@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 09 — Teori Himpunan, Hukum De Morgan & Jaccard Similarity
+description: Teori Himpunan dan Aljabar Boolean mengatur cara kita menyaring data, menyederhanakan kondisi logika if / SQL WHERE, dan mengukur kemiripan dua kumpulan item (Jaccard Similarity).
+tags:
+  - math
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 09 — Teori Himpunan, Hukum De Morgan & Jaccard Similarity
 
 **Teori Himpunan** dan **Aljabar Boolean** mengatur cara kita menyaring data, menyederhanakan kondisi logika `if` / SQL `WHERE`, dan mengukur kemiripan dua kumpulan item (*Jaccard Similarity*).

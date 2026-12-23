@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 01 — Factory Pattern
+description: Factory memusatkan logika pembuatan objek atau pemilihan implementasi di satu tempat, sehingga kode pemanggil tidak perlu tahu kelas konkret apa yang dibuat atau bagaimana detail konfigurasinya disusun.
+tags:
+  - design-pattern
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 01 — Factory Pattern
 
 **Factory** memusatkan logika pembuatan objek atau pemilihan implementasi di satu tempat, sehingga kode pemanggil tidak perlu tahu kelas konkret apa yang dibuat atau bagaimana detail konfigurasinya disusun.

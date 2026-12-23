@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 05 — Linked List
+description: Linked List menyimpan elemen dalam node-node terpisah di memori yang saling terhubung melalui pointer (next, dan prev pada Doubly Linked List). Tidak seperti array, node-nodenya tidak harus bersebelahan di memori.
+tags:
+  - data-structure
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 05 — Linked List
 
 Linked List menyimpan elemen dalam **node-node terpisah di memori** yang saling terhubung melalui pointer (`next`, dan `prev` pada *Doubly Linked List*). Tidak seperti array, node-nodenya tidak harus bersebelahan di memori.

@@ -1,3 +1,15 @@
+---
+type: Section Index
+title: Math for SWE (Matematika dalam Source Code)
+description: Banyak rumus matematika yang dulu terasa abstrak di bangku sekolah sebenarnya tetap hidup di dalam kode produksi—hanya berubah bentuk menjadi operator modulo, fungsi logaritma, vektor array, atau pembulatan integer.
+tags:
+  - math
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # Math for SWE (Matematika dalam Source Code)
 
 Banyak rumus matematika yang dulu terasa abstrak di bangku sekolah sebenarnya tetap hidup di dalam kode produksi—hanya berubah bentuk menjadi operator modulo, fungsi logaritma, vektor array, atau pembulatan integer.

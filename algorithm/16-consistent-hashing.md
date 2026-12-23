@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 16 — Consistent Hashing
+description: Consistent Hashing memetakan data (key) dan server (node) ke dalam sebuah cincin hash (hash ring) sehingga ketika satu server ditambah atau mati, hanya sebagian kecil data (~1/N) yang perlu dipindahkan—bukan hampir selur
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 16 — Consistent Hashing
 
 **Consistent Hashing** memetakan data (key) dan server (node) ke dalam sebuah **cincin hash (*hash ring*)** sehingga ketika satu server ditambah atau mati, hanya sebagian kecil data (`~1/N`) yang perlu dipindahkan—bukan hampir seluruh data seperti pada `hash(key) % N`.

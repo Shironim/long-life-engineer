@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 26 — Merge Intervals & Sweep Line
+description: Merge Intervals dan Sweep Line adalah pola untuk mengolah sekumpulan rentang (interval) seperti jadwal, sesi aktif, atau jendela waktu guna menyatukan rentang yang tumpang tindih atau menghitung jumlah kejadian bersamaan
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 26 — Merge Intervals & Sweep Line
 
 **Merge Intervals** dan **Sweep Line** adalah pola untuk mengolah sekumpulan rentang (*interval*) seperti jadwal, sesi aktif, atau jendela waktu guna menyatukan rentang yang tumpang tindih atau menghitung jumlah kejadian bersamaan di setiap titik waktu.

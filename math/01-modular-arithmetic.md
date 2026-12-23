@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 01 — Aritmetika Modulo & Wrap-Around
+description: "Aritmetika Modulo (a mod m) mengambil sisa pembagian dari a dibagi m. Dalam source code, modulo adalah rumus matematika paling sering dipakai untuk membuat indeks melingkar (wrap-around), memetakan data ke bucket tetap, "
+tags:
+  - math
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 01 — Aritmetika Modulo & Wrap-Around
 
 **Aritmetika Modulo (`a mod m`)** mengambil **sisa pembagian** dari `a` dibagi `m`. Dalam source code, modulo adalah rumus matematika paling sering dipakai untuk membuat indeks **melingkar (*wrap-around*)**, memetakan data ke *bucket* tetap, dan mengubah angka menjadi basis karakter (seperti Base62).

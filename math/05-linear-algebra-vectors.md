@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 05 — Aljabar Linear, Vektor & Cosine Similarity
+description: Di balik Semantic Search, RAG (AI Document Search), dan sistem rekomendasi produk, teks dan preferensi pengguna diubah menjadi vektor angka, lalu kemiripannya dihitung langsung menggunakan rumus Dot Product dan Cosine Si
+tags:
+  - math
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 05 — Aljabar Linear, Vektor & Cosine Similarity
 
 Di balik *Semantic Search*, *RAG (AI Document Search)*, dan sistem rekomendasi produk, teks dan preferensi pengguna diubah menjadi **vektor angka**, lalu kemiripannya dihitung langsung menggunakan rumus **Dot Product** dan **Cosine Similarity**.

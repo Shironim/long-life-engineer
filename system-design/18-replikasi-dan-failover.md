@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 18 — Replikasi, replication lag, dan failover
+description: "Replikasi menyimpan salinan data. Dalam model leader–follower, penulisan masuk ke leader. Replica dapat melayani pembacaan atau menjadi kandidat failover, tergantung konfigurasi. Replikasi asinkron berarti pengguna bisa "
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 18 — Replikasi, replication lag, dan failover
 
 **Replikasi** menyimpan salinan data. Dalam model leader–follower, penulisan masuk ke leader. Replica dapat melayani pembacaan atau menjadi kandidat failover, tergantung konfigurasi. Replikasi asinkron berarti pengguna bisa membuat link dan langsung menerima `404` jika GET berikutnya dibaca dari replica yang tertinggal. Arahkan pembacaan yang memerlukan *read-your-writes* ke leader atau tunggu replica mencapai posisi yang dibutuhkan. Replikasi sinkron punya biaya latensi dan bisa memengaruhi penerimaan write saat replica bermasalah.

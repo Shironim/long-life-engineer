@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 09 — Backtracking Dasar
+description: Backtracking adalah teknik pencarian sistematis untuk mencoba semua kemungkinan solusi secara bertahap, dan langsung mundur (undo) begitu sebuah jalur terbukti tidak mungkin menghasilkan solusi valid (pruning).
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 09 — Backtracking Dasar
 
 **Backtracking** adalah teknik pencarian sistematis untuk mencoba semua kemungkinan solusi secara bertahap, dan **langsung mundur (*undo*)** begitu sebuah jalur terbukti tidak mungkin menghasilkan solusi valid (*pruning*).

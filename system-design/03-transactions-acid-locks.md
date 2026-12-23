@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 03 — Transaksi, ACID & Locking
+description: Ketika beberapa operasi database harus sukses atau gagal bersama-sama, atau ketika dua pengguna mengakses data yang sama pada milidetik yang sama, Transaksi dan Locking menjaga data agar tidak korup (misalnya saldo menja
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 03 — Transaksi, ACID & Locking
 
 Ketika beberapa operasi database harus sukses atau gagal bersama-sama, atau ketika dua pengguna mengakses data yang sama pada milidetik yang sama, **Transaksi** dan **Locking** menjaga data agar tidak korup (misalnya saldo menjadi negatif atau stok terjual melebihi jumlah tersedia).

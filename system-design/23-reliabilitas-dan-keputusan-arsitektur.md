@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 23 — Reliabilitas dan keputusan arsitektur
+description: Untuk menilai desain lintas tim, ubah kebutuhan pengguna menjadi kontrak terukur. Tentukan invariant, target layanan, siapa memiliki sumber data, cara mengenali degradasi, dan cara memulihkan sistem. Tuliskan kapan keput
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 23 — Reliabilitas dan keputusan arsitektur
 
 Untuk menilai desain lintas tim, ubah kebutuhan pengguna menjadi kontrak terukur. Tentukan invariant, target layanan, siapa memiliki sumber data, cara mengenali degradasi, dan cara memulihkan sistem. Tuliskan kapan keputusan perlu ditinjau ulang.

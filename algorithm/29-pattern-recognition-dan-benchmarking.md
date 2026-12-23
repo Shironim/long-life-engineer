@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 29 — Pengenalan Pola & Benchmarking Performa Nyata
+description: Menguasai algoritma bukan soal menghafal solusi, melainkan menghubungkan batasan masalah (input constraint) dengan target kompleksitas Big-O, lalu membuktikan peningkatan performanya dengan pengukuran (benchmarking & pro
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 29 — Pengenalan Pola & Benchmarking Performa Nyata
 
 Menguasai algoritma bukan soal menghafal solusi, melainkan menghubungkan **batasan masalah (*input constraint*)** dengan **target kompleksitas Big-O**, lalu membuktikan peningkatan performanya dengan **pengukuran (*benchmarking & profiling*)** pada kode nyata.

@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 06 — Data Warehouse vs Data Lakehouse
+description: "Dulu perusahaan harus memelihara dua sistem terpisah: Data Lake (S3 berisi file mentah murah, tapi kacau tanpa transaksi) dan Data Warehouse (terstruktur dengan SQL & ACID, tapi mahal dan terkunci pada satu vendor). Data"
+tags:
+  - data-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 06 — Data Warehouse vs Data Lakehouse
 
 Dulu perusahaan harus memelihara dua sistem terpisah: **Data Lake** (S3 berisi file mentah murah, tapi kacau tanpa transaksi) dan **Data Warehouse** (terstruktur dengan SQL & ACID, tapi mahal dan terkunci pada satu vendor). **Data Lakehouse** menyatukan keduanya.

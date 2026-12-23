@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 05 — Browser Storage & Frontend Security
+description: Di mana sebaiknya menyimpan token sesi, preferensi tema, atau cache offline di browser? Salah memilih tempat penyimpanan di frontend bisa membuka celah pencurian akun lewat XSS atau CSRF.
+tags:
+  - frontend-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 05 — Browser Storage & Frontend Security
 
 Di mana sebaiknya menyimpan token sesi, preferensi tema, atau cache offline di browser? Salah memilih tempat penyimpanan di frontend bisa membuka celah pencurian akun lewat **XSS** atau **CSRF**.

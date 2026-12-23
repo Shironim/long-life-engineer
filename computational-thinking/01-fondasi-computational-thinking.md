@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 01 — Fondasi Computational Thinking
+description: Computational Thinking (CT) adalah proses berpikir untuk merumuskan masalah dan merancang solusinya dalam bentuk yang cukup jelas, terstruktur, dan bebas ambiguitas sehingga dapat dijalankan secara andal oleh agen pemros
+tags:
+  - computational-thinking
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 01 — Fondasi Computational Thinking
 
 **Computational Thinking (CT)** adalah proses berpikir untuk **merumuskan masalah dan merancang solusinya dalam bentuk yang cukup jelas, terstruktur, dan bebas ambiguitas sehingga dapat dijalankan secara andal oleh agen pemroses—baik manusia, tim operasional, maupun komputer**.

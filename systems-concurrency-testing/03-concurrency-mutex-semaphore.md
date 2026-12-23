@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 03 — Concurrency, Mutex, Semaphore & Deadlock
+description: "Ketika dua atau lebih thread / goroutine mengakses memori yang sama secara bersamaan dan minimal salah satunya melakukan penulisan, program memasuki wilayah paling rawan bug: Race Condition dan Deadlock."
+tags:
+  - systems-concurrency-testing
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 03 — Concurrency, Mutex, Semaphore & Deadlock
 
 Ketika dua atau lebih *thread* / *goroutine* mengakses memori yang sama secara bersamaan dan minimal salah satunya melakukan penulisan, program memasuki wilayah paling rawan bug: **Race Condition** dan **Deadlock**.

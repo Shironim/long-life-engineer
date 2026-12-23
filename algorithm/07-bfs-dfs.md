@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 07 — BFS & DFS (Graph & Tree Traversal)
+description: BFS (Breadth-First Search) dan DFS (Depth-First Search) adalah dua algoritma fundamental untuk menelusuri seluruh node dalam Tree atau Graph. Keduanya berbiaya O(V + E), tetapi urutan kunjungannya bertolak belakang.
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 07 — BFS & DFS (Graph & Tree Traversal)
 
 **BFS (*Breadth-First Search*)** dan **DFS (*Depth-First Search*)** adalah dua algoritma fundamental untuk menelusuri seluruh node dalam [Tree](../data-structure/08-tree-bst.md) atau [Graph](../data-structure/10-graph.md). Keduanya berbiaya **`O(V + E)`**, tetapi urutan kunjungannya bertolak belakang.

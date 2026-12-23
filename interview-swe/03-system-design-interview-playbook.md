@@ -1,3 +1,15 @@
+---
+type: Interview Guide
+title: 03 — System Design Interview Playbook
+description: Berbeda dengan soal algoritma yang punya keluaran pasti, wawancara System Design bersifat non-deterministik dan terbuka (misalnya "Rancang sistem chat seperti WhatsApp" atau "Rancang sistem pemesanan tiket konser"). Yang
+tags:
+  - interview-swe
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 03 — System Design Interview Playbook
 
 Berbeda dengan soal algoritma yang punya keluaran pasti, wawancara *System Design* bersifat **non-deterministik dan terbuka** (misalnya *"Rancang sistem chat seperti WhatsApp"* atau *"Rancang sistem pemesanan tiket konser"*). Yang dinilai bukan seberapa banyak nama teknologi canggih yang kamu sebut, melainkan **kemampuan berpikir kritis, mengambil keputusan berbasis konteks, dan menjelaskan *trade-offs***.

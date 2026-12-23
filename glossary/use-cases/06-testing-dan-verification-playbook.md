@@ -1,3 +1,15 @@
+---
+type: Playbook
+title: "06. Use Case: Testing, Verification & Anti-Ilusi AI"
+description: Skenario penggunaan istilah Testing & Verification Engineering, Arsitektur & State Machine, Database, serta Distributed Systems untuk mengunci kebenaran fitur dan mencegah test theater saat bekerja bersama coding agent.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 06. Use Case: Testing, Verification & Anti-Ilusi AI
 
 Skenario penggunaan istilah [Testing & Verification Engineering](../10-testing-dan-verification-engineering.md), [Arsitektur & State Machine](../01-arsitektur-dan-desain-kode.md), [Database](../04-database-engineering-dan-internals.md), serta [Distributed Systems](../06-distributed-systems-dan-system-design.md) untuk mengunci kebenaran fitur dan mencegah *test theater* saat bekerja bersama coding agent.

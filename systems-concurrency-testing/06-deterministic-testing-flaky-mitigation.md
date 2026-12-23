@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 06 — Deterministic Testing & Flaky Test Mitigation
+description: "Flaky test (test yang kadang lulus, kadang gagal tanpa perubahan kode) adalah racun bagi produktivitas tim: developer mulai mengabaikan sinyal CI merah (alert fatigue) dan membiarkan bug nyata lolos ke produksi."
+tags:
+  - systems-concurrency-testing
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 06 — Deterministic Testing & Flaky Test Mitigation
 
 **Flaky test** (test yang kadang lulus, kadang gagal tanpa perubahan kode) adalah racun bagi produktivitas tim: developer mulai mengabaikan sinyal CI merah (*alert fatigue*) dan membiarkan bug nyata lolos ke produksi.

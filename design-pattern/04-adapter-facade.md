@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 04 — Adapter & Facade
+description: "Keduanya adalah Structural Pattern yang membungkus kode lain, tetapi tujuannya berbeda: - Adapter menerjemahkan antarmuka (interface) luar yang tidak cocok agar sesuai dengan kontrak domain kita. - Facade menyederhanakan"
+tags:
+  - design-pattern
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 04 — Adapter & Facade
 
 Keduanya adalah *Structural Pattern* yang membungkus kode lain, tetapi tujuannya berbeda:

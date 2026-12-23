@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 06 — Geometri Koordinat, Haversine & Bounding Box
+description: Rumus geometri mengubah koordinat posisi (x, y di layar UI atau latitude, longitude di peta bumi) menjadi deteksi tabrakan, filter area, dan pencarian lokasi terdekat.
+tags:
+  - math
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 06 — Geometri Koordinat, Haversine & Bounding Box
 
 Rumus **geometri** mengubah koordinat posisi (`x, y` di layar UI atau `latitude, longitude` di peta bumi) menjadi deteksi tabrakan, filter area, dan pencarian lokasi terdekat.

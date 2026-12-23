@@ -1,3 +1,15 @@
+---
+type: Section Index
+title: Data Engineering (Pipeline, Analitik & Lakehouse)
+description: Data Engineering berfokus pada merancang, membangun, dan menjaga keandalan jalur aliran data (data pipeline)—dari database operasional aplikasi (OLTP) hingga menjadi dataset analitik, laporan bisnis, dan fitur Machine Le
+tags:
+  - data-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # Data Engineering (Pipeline, Analitik & Lakehouse)
 
 Data Engineering berfokus pada **merancang, membangun, dan menjaga keandalan jalur aliran data (*data pipeline*)**—dari database operasional aplikasi (OLTP) hingga menjadi dataset analitik, laporan bisnis, dan fitur Machine Learning (OLAP / Lakehouse) yang akurat dan tepat waktu.

@@ -1,3 +1,15 @@
+---
+type: Case Study
+title: Study Case (Bedah Arsitektur Skala Industri)
+description: Di dunia nyata, masalah teknik jarang hanya memakai satu struktur data atau satu pattern saja. Bagian ini membedah sistem skala besar yang sudah teruji di industri untuk melihat bagaimana 5 pilar fundamental (Data Struct
+tags:
+  - study-case
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # Study Case (Bedah Arsitektur Skala Industri)
 
 Di dunia nyata, masalah teknik jarang hanya memakai satu struktur data atau satu pattern saja. Bagian ini membedah sistem skala besar yang sudah teruji di industri untuk melihat **bagaimana 5 pilar fundamental** ([Data Structure](../data-structure/README.md), [Algorithm](../algorithm/README.md), [Math](../math/README.md), [Design Pattern](../design-pattern/README.md), dan [System Design](../system-design/README.md)) **bekerja bersama** memecahkan persoalan skala ekstrem.

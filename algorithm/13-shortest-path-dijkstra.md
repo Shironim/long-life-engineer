@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 13 — Shortest Path (Dijkstra)
+description: Algoritma Dijkstra mencari jalur dengan total bobot (jarak/biaya/latensi) terkecil dari satu node awal ke semua node lain pada Weighted Graph dengan syarat semua bobot edge bernilai non-negatif (>= 0).
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 13 — Shortest Path (Dijkstra)
 
 **Algoritma Dijkstra** mencari jalur dengan **total bobot (jarak/biaya/latensi) terkecil** dari satu node awal ke semua node lain pada **Weighted Graph** dengan syarat **semua bobot edge bernilai non-negatif (`>= 0`)**.

@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 12. UI/UX Design, Visual Craft & Hukum UX
+description: "Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka yang jelas, rapi, aksesibel, cepat dirasakan, dan bebas tampilan generik—mulai dari design system, proses desain, layout, tipografi, warna, "
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 12. UI/UX Design, Visual Craft & Hukum UX
 
 Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka yang jelas, rapi, aksesibel, cepat dirasakan, dan bebas tampilan generik—mulai dari *design system*, proses desain, layout, tipografi, warna, kedalaman/permukaan, gerak (*motion*), hukum psikologi UX, *microcopy*, hingga *Design QA*.
@@ -162,6 +174,10 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
 - **Command Palette (`Cmd+K`), Segmented Controls / Tabs, & Combobox / Typeahead:** Pencarian cepat berbasis keyboard, pemilih opsi sejajar (*segmented control*), dan dropdown yang bisa diketik untuk menyaring ribuan opsi (*combobox*).
 - **Stepper / Wizard, Chips / Badges / Tags, Data Tables, Pagination / Infinite Scroll, Avatars / Fallbacks, & Icon Grid / Stroke Weight:** Panduan langkah bertahap, label status/filter kecil, tabel data kaya aksi, fallback inisial bila foto profil gagal dimuat, serta keseragaman ketebalan garis (*stroke weight*) antar-ikon.
 
+### Interactive State Matrix
+- **Inti Konsep:** Daftar periksa sistematis yang memastikan setiap komponen interaktif memiliki visual dan perilaku jelas untuk seluruh kondisi: `default`, `hover`, `focus-visible`, `active`, `disabled`, `loading`, `empty`, dan `error`—bukan hanya tampilan statis *happy path*.
+- **Konteks di Dunia Kerja:** *"Sebelum handoff komponen tombol bayar dan tabel filter, lengkapi interactive state matrix-nya supaya fokus keyboard (`focus-visible`) dan state error tidak terlewat."*
+
 ---
 
 ## F. Interaction, Motion & Perceived Speed
@@ -316,6 +332,11 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
   - *Squint Test:* Memicingkan mata melihat layar untuk mengecek apakah hierarki visual dan area utama masih langsung terbaca.
   - *Dark Mode Parity & Design QA:* Memastikan kualitas mode gelap setara mode terang dan memeriksa kesesuaian implementasi terhadap desain sebelum rilis.
   - *Kenapa Istilah Backend Terasa di UI:* Lonjakan **Tail Latency (p99)**, **Cold Start**, **Backpressure**, dan **Eventual Consistency** memengaruhi pengalaman pengguna; UI harus menyiasatinya dengan feedback yang jujur (indikator sinkronisasi atau *Optimistic UI*—lihat [06. Distributed Systems & System Design](06-distributed-systems-dan-system-design.md) dan [08. DevOps, Cloud, CI/CD & Observability](08-devops-cloud-dan-observability.md)).
+
+### Terminology Consistency & Spacing Rhythm
+- **Inti Konsep:**
+  - **Terminology Consistency:** Disiplin memakai **satu istilah baku untuk satu konsep** di seluruh microcopy UI, dokumentasi, dan pesan error (misal jangan mencampur *"Invoice"*, *"Tagihan"*, dan *"Faktur"* untuk entitas yang sama).
+  - **Spacing Rhythm:** Pola jarak vertikal dan horizontal yang berulang dan terukur berbasis skala desain (seperti kelipatan 4pt/8pt) untuk menciptakan keterbacaan (*scannability*) serta membedakan jarak antar-elemen dalam satu grup dari jarak antar-seksi.
 
 ---
 

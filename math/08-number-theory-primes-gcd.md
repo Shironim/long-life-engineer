@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: "08 — Teori Bilangan: GCD, LCM & Bilangan Prima"
+description: "GCD (Greatest Common Divisor / FPB), LCM (Least Common Multiple / KPK), dan Bilangan Prima adalah rumus teori bilangan klasik yang sangat praktis di kode: mulai dari menyederhanakan rasio resolusi layar, menyinkronkan ja"
+tags:
+  - math
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 08 — Teori Bilangan: GCD, LCM & Bilangan Prima
 
 **GCD (*Greatest Common Divisor* / FPB)**, **LCM (*Least Common Multiple* / KPK)**, dan **Bilangan Prima** adalah rumus teori bilangan klasik yang sangat praktis di kode: mulai dari menyederhanakan rasio resolusi layar, menyinkronkan jadwal *cron*, hingga menjaga distribusi hash tetap merata.

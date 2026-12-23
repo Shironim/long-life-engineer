@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 27 — Two Heaps & K-Way Merge
+description: "Two Heaps dan K-Way Merge adalah dua pola algoritma berbasis Priority Queue (Heap) untuk mengelola aliran data terurut: Two Heaps menjaga nilai tengah (median) secara dinamis, sedangkan K-Way Merge menggabungkan k sumber"
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 27 — Two Heaps & K-Way Merge
 
 **Two Heaps** dan **K-Way Merge** adalah dua pola algoritma berbasis *Priority Queue (Heap)* untuk mengelola aliran data terurut: *Two Heaps* menjaga nilai tengah (*median*) secara dinamis, sedangkan *K-Way Merge* menggabungkan `k` sumber data terurut secara efisien.

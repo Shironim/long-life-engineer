@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 09. OS, Concurrency & Runtime Systems
+description: Istilah-istilah di domain ini membahas cara kerja eksekusi program pada CPU, memori, dan sistem operasi, konkurensi thread/goroutine, backpressure, serta bug paralelisme.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 09. OS, Concurrency & Runtime Systems
 
 Istilah-istilah di domain ini membahas **cara kerja eksekusi program pada CPU, memori, dan sistem operasi**, **konkurensi thread/goroutine**, **backpressure**, serta **bug paralelisme**.
@@ -53,3 +65,20 @@ Istilah-istilah di domain ini membahas **cara kerja eksekusi program pada CPU, m
   - **`epoll` / `kqueue`:** Mekanisme OS agar satu thread dapat memantau puluhan ribu koneksi jaringan sekaligus dan hanya bangun ketika ada socket yang siap dibaca/ditulis.
   - **Bounded Backpressure:** Mekanisme di mana komponen hilir (*consumer*) yang kewalahan membatasi ukuran antrean/worker pool dan memberi sinyal ke komponen hulu (*producer*) untuk menahan atau menolak beban berlebih sebelum server kehabisan RAM (*OOM*).
 - **Konteks di Dunia Kerja:** *"Jangan spawn goroutine tanpa batas di handler—pakai bounded worker pool supaya ada backpressure saat traffic melonjak."*
+
+---
+
+## Goroutine Lifecycle Safety & Race Detector (`-race`)
+
+- **Inti Konsep:** Disiplin memastikan setiap *goroutine* di Go memiliki jalur berhenti yang jelas (melalui pembatalan `context.Context`, penutupan channel oleh pengirim, dan sinkronisasi `WaitGroup`/`errgroup` saat *graceful shutdown*) sehingga tidak terjadi *goroutine leak*, serta memverifikasi akses memori konkuren dengan flag **`go test -race`**.
+- **Konteks di Dunia Kerja:** *"Background worker ini tidak menerima `ctx.Done()`, jadi setiap request batal goroutine-nya terus menumpuk. Tambahkan pembatalan context dan buktikan lulus `go test -race`."*
+
+---
+
+## Go Memory & Type Gotchas
+
+- **Inti Konsep:** Kumpulan jebakan klasik bahasa Go yang kerap menimbulkan bug diam-diam di produksi:
+  - **Slice Aliasing:** Dua slice berbagi *backing array* yang sama sehingga `append` atau mutasi elemen di satu slice diam-diam mengubah slice lainnya.
+  - **Nil Interface Trap:** Sebuah *interface* yang menyimpan pointer bertipe bernilai `nil` tidak sama dengan `interface == nil` (karena descriptor tipenya tetap terisi), sehingga pemeriksaan `if err != nil` bisa keliru bernilai benar.
+  - **Unchecked Type Assertion:** Konversi `x.(T)` tanpa bentuk dua nilai `v, ok := x.(T)` yang langsung memicu *panic* saat tipe runtime tidak cocok.
+- **Konteks di Dunia Kerja:** *"Jangan kembalikan `*MyError(nil)` bertipe konkret sebagai return value `error`—itu jebakan nil interface trap di Go."*

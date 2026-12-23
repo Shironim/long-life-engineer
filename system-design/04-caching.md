@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 04 — Caching
+description: Caching menyimpan salinan data yang sering dibaca atau mahal dihitung ke media penyimpanan yang jauh lebih cepat (biasanya RAM seperti Redis atau memori lokal proses) untuk menurunkan latensi dan mengurangi beban databas
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 04 — Caching
 
 **Caching** menyimpan salinan data yang sering dibaca atau mahal dihitung ke media penyimpanan yang jauh lebih cepat (biasanya RAM seperti **Redis** atau memori lokal proses) untuk menurunkan latensi dan mengurangi beban database.

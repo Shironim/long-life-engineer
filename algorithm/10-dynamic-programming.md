@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 10 — Dynamic Programming (DP) Dasar
+description: Dynamic Programming (DP) memecahkan masalah optimasi dengan memecahnya menjadi sub-masalah yang lebih kecil dan menyimpan hasil setiap sub-masalah agar tidak pernah dihitung dua kali.
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 10 — Dynamic Programming (DP) Dasar
 
 **Dynamic Programming (DP)** memecahkan masalah optimasi dengan memecahnya menjadi sub-masalah yang lebih kecil dan **menyimpan hasil setiap sub-masalah** agar tidak pernah dihitung dua kali.

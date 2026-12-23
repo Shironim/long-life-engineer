@@ -1,3 +1,15 @@
+---
+type: Playbook
+title: "08. Use Case: Frontend Engineering"
+description: Skenario penggunaan istilah Frontend Engineering dan UI/UX Design saat mengarahkan coding agent atau mengambil keputusan arsitektur kode browser, performa web, dan interaksi data asinkron.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 08. Use Case: Frontend Engineering
 
 Skenario penggunaan istilah [Frontend Engineering](../11-frontend-engineering.md) dan [UI/UX Design](../12-ui-ux-design-dan-hukum-ux.md) saat mengarahkan coding agent atau mengambil keputusan arsitektur kode browser, performa web, dan interaksi data asinkron.

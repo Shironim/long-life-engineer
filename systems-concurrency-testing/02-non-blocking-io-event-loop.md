@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 02 — Non-Blocking I/O & Event Loop
+description: Bagaimana satu server Node.js atau Go bisa melayani 50.000 koneksi jaringan bersamaan (The C10K Problem) tanpa kehabisan RAM untuk membuat 50.000 OS thread?
+tags:
+  - systems-concurrency-testing
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 02 — Non-Blocking I/O & Event Loop
 
 Bagaimana satu server Node.js atau Go bisa melayani **50.000 koneksi jaringan bersamaan** (*The C10K Problem*) tanpa kehabisan RAM untuk membuat 50.000 OS thread?

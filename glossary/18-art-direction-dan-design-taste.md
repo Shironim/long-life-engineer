@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 18. Art Direction, Komposisi & Design Taste
+description: Istilah-istilah di domain ini membahas seni visual, komposisi, teori warna, estetika tipografi, gaya desain antarmuka, dan bahasa kritik design taste—kosakata yang dipakai desainer senior untuk menjelaskan mengapa sebuah
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 18. Art Direction, Komposisi & Design Taste
 
 Istilah-istilah di domain ini membahas **seni visual, komposisi, teori warna, estetika tipografi, gaya desain antarmuka, dan bahasa kritik *design taste***—kosakata yang dipakai desainer senior untuk menjelaskan *mengapa* sebuah tampilan terasa rapi, berkarakter, dan disengaja alih-alih generik.

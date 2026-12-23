@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 03 — Two Pointers
+description: Two Pointers adalah teknik memakai dua indeks (pointer) yang bergerak secara terkoordinasi di atas array atau string—baik saling mendekat dari kedua ujung, maupun bergerak searah dengan kecepatan berbeda—untuk menurunkan
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 03 — Two Pointers
 
 **Two Pointers** adalah teknik memakai dua indeks (pointer) yang bergerak secara terkoordinasi di atas array atau string—baik saling mendekat dari kedua ujung, maupun bergerak searah dengan kecepatan berbeda—untuk menurunkan kompleksitas dari **`O(n²)` menjadi `O(n)`** dengan memori **`O(1)`**.

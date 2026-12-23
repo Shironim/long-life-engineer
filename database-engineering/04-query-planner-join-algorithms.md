@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 04 — Query Planner & Join Algorithms
+description: Menulis query SQL yang secara logika benar baru separuh pekerjaan. Query Planner / Cost-Based Optimizer (CBO) menentukan apakah query tersebut berjalan dalam 2 ms atau 20 detik berdasarkan statistik tabel dan pilihan alg
+tags:
+  - database-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 04 — Query Planner & Join Algorithms
 
 Menulis query SQL yang secara logika benar baru separuh pekerjaan. **Query Planner / Cost-Based Optimizer (CBO)** menentukan apakah query tersebut berjalan dalam `2 ms` atau `20 detik` berdasarkan statistik tabel dan pilihan algoritma `JOIN`.

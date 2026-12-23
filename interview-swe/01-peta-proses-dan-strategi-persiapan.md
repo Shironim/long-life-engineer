@@ -1,3 +1,15 @@
+---
+type: Interview Guide
+title: 01 — Peta Proses Rekrutmen & Strategi Persiapan SWE
+description: Banyak kandidat gagal bukan karena kurang pintar, melainkan karena salah alokasi waktu belajar—misalnya menghabiskan 3 bulan menghafal soal algoritma ekstrem padahal target perusahaannya menguji take-home API, SQL optimi
+tags:
+  - interview-swe
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 01 — Peta Proses Rekrutmen & Strategi Persiapan SWE
 
 Banyak kandidat gagal bukan karena kurang pintar, melainkan karena **salah alokasi waktu belajar**—misalnya menghabiskan 3 bulan menghafal soal algoritma ekstrem padahal target perusahaannya menguji *take-home API*, *SQL optimization*, dan *system design*. Memahami peta seleksi membuat persiapanmu terarah.

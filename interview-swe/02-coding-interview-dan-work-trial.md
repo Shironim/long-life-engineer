@@ -1,3 +1,15 @@
+---
+type: Interview Guide
+title: 02 — Coding Interview, Live Coding & Work Trial
+description: "Format pengujian kemampuan menulis kode semakin beragam: ada perusahaan yang masih menjalankan live coding algoritmik tanpa AI, ada yang mengizinkan penggunaan asisten AI secara terbuka, dan semakin banyak yang memilih W"
+tags:
+  - interview-swe
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 02 — Coding Interview, Live Coding & Work Trial
 
 Format pengujian kemampuan menulis kode semakin beragam: ada perusahaan yang masih menjalankan *live coding* algoritmik tanpa AI, ada yang mengizinkan penggunaan asisten AI secara terbuka, dan semakin banyak yang memilih **Work Trial / Take-Home Assignment** untuk menilai cara kerja nyata kandidat. Protokol di bawah ini membantumu tampil solid di seluruh format tersebut.

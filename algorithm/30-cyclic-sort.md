@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 30 — Cyclic Sort
+description: Cyclic Sort adalah pola pengurutan in-place berwaktu O(n) dan ruang O(1) untuk array yang elemennya berada pada rentang nilai terbatas 1..n (atau 0..n). Pola ini langsung menjawab soal pencarian angka hilang (missing) at
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 30 — Cyclic Sort
 
 **Cyclic Sort** adalah pola pengurutan *in-place* berwaktu **`O(n)`** dan ruang **`O(1)`** untuk array yang elemennya berada pada rentang nilai terbatas **`1..n`** (atau `0..n`). Pola ini langsung menjawab soal pencarian angka hilang (*missing*) atau angka duplikat (*duplicate*) tanpa perlu `HashSet` berbiaya memori `O(n)`.

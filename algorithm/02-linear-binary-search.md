@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 02 — Linear & Binary Search
+description: Linear Search memeriksa elemen satu per satu (O(n)). Binary Search membelah ruang pencarian menjadi dua di setiap langkah (O(log n)) pada data yang terurut atau memiliki sifat monotonik (semua false di kiri, lalu semua t
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 02 — Linear & Binary Search
 
 **Linear Search** memeriksa elemen satu per satu (`O(n)`). **Binary Search** membelah ruang pencarian menjadi dua di setiap langkah (`O(log n)`) pada data yang **terurut** atau memiliki sifat **monotonik** (*semua `false` di kiri, lalu semua `true` di kanan*).

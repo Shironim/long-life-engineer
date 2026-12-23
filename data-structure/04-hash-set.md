@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 04 — Hash Set
+description: Hash Set (disebut Set di JS/TS/Python) menyimpan kumpulan elemen unik tanpa duplikat. Secara internal, Hash Set bekerja hampir sama seperti Hash Map yang hanya menyimpan key tanpa value (atau value dummy).
+tags:
+  - data-structure
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 04 — Hash Set
 
 Hash Set (disebut `Set` di JS/TS/Python) menyimpan kumpulan **elemen unik tanpa duplikat**. Secara internal, Hash Set bekerja hampir sama seperti [Hash Map](03-object-hash-map.md) yang hanya menyimpan key tanpa value (atau value dummy).

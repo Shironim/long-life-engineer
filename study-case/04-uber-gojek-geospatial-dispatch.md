@@ -1,3 +1,15 @@
+---
+type: Case Study
+title: "04 — Studi Kasus: Uber / Gojek (Geospatial Tracking & Real-Time Dispatch)"
+description: "Platform ride-hailing (Uber, Gojek, Grab) menghadapi masalah unik: jutaan objek (driver) bergerak setiap 3–5 detik, dan penumpang harus dipasangkan dengan driver terdekat dalam hitungan milidetik—bukan sekadar membaca da"
+tags:
+  - study-case
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 04 — Studi Kasus: Uber / Gojek (Geospatial Tracking & Real-Time Dispatch)
 
 Platform *ride-hailing* (Uber, Gojek, Grab) menghadapi masalah unik: **jutaan objek (driver) bergerak setiap 3–5 detik**, dan penumpang harus dipasangkan dengan driver terdekat dalam hitungan milidetik—bukan sekadar membaca data statis.

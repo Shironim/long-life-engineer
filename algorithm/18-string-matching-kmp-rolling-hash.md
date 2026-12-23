@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 18 — String Matching (Rolling Hash & KMP)
+description: Mencari pola pendek pattern (panjang m) di dalam teks panjang text (panjang n) secara naif memakan waktu O(n × m). Algoritma Rolling Hash (Rabin-Karp) dan KMP (Knuth-Morris-Pratt) menurunkannya menjadi O(n + m).
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 18 — String Matching (Rolling Hash & KMP)
 
 Mencari pola pendek `pattern` (panjang `m`) di dalam teks panjang `text` (panjang `n`) secara naif memakan waktu `O(n × m)`. Algoritma **Rolling Hash (Rabin-Karp)** dan **KMP (Knuth-Morris-Pratt)** menurunkannya menjadi **`O(n + m)`**.

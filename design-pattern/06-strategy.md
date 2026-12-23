@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 06 — Strategy Pattern
+description: Strategy memisahkan algoritma atau aturan bisnis yang bervariasi ke dalam unit-unit terpisah yang memiliki kontrak sama, sehingga perilakunya dapat ditukar dengan bersih tanpa menumpuk if/else atau switch raksasa.
+tags:
+  - design-pattern
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 06 — Strategy Pattern
 
 **Strategy** memisahkan **algoritma atau aturan bisnis yang bervariasi** ke dalam unit-unit terpisah yang memiliki kontrak sama, sehingga perilakunya dapat ditukar dengan bersih tanpa menumpuk `if/else` atau `switch` raksasa.

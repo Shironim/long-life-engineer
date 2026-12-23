@@ -1,3 +1,15 @@
+---
+type: Section Index
+title: Frontend Engineering & Browser Internals
+description: "Frontend Engineering di tingkat Software Engineer bukan sekadar menyusun komponen UI, melainkan memahami bagaimana browser mem-parsing HTML/CSS, menjadwalkan JavaScript di Event Loop, mengelola state asinkron tanpa race "
+tags:
+  - frontend-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # Frontend Engineering & Browser Internals
 
 Frontend Engineering di tingkat *Software Engineer* bukan sekadar menyusun komponen UI, melainkan memahami **bagaimana browser mem-parsing HTML/CSS, menjadwalkan JavaScript di Event Loop, mengelola state asinkron tanpa *race condition*, serta menjaga *Core Web Vitals* tetap kencang**.

@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 16. Formal Methods, Compilers & PLT (Radar Teori)
+description: Catatan ringkas konsep teori ilmu komputer tingkat lanjut—concurrency theory, formal verification, automata, compilers, programming language theory (PLT), dan abstract interpretation.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 16. Formal Methods, Compilers & PLT (Radar Teori)
 
 Catatan ringkas konsep teori ilmu komputer tingkat lanjut—*concurrency theory*, *formal verification*, *automata*, *compilers*, *programming language theory (PLT)*, dan *abstract interpretation*.

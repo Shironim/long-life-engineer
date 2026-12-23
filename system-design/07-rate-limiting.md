@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 07 — Rate Limiting & Backpressure
+description: "Rate Limiting membatasi jumlah request yang boleh dilakukan oleh satu client/IP/API key dalam rentang waktu tertentu. Backpressure adalah mekanisme sistem untuk menolak atau memperlambat pekerjaan masuk ketika kapasitas "
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 07 — Rate Limiting & Backpressure
 
 **Rate Limiting** membatasi jumlah request yang boleh dilakukan oleh satu client/IP/API key dalam rentang waktu tertentu. **Backpressure** adalah mekanisme sistem untuk menolak atau memperlambat pekerjaan masuk ketika kapasitas internalnya hampir penuh, agar seluruh sistem tidak ikut kolaps.

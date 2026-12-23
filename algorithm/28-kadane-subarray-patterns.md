@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 28 — Kadane's Algorithm & Subarray Patterns
+description: Kadane's Algorithm adalah algoritma Dynamic Programming ruang-konstan (O(n) waktu, O(1) memori) untuk menemukan jumlah maksimum dari subarray berurutan (contiguous subarray), terutama ketika array mengandung bilangan neg
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 28 — Kadane's Algorithm & Subarray Patterns
 
 **Kadane's Algorithm** adalah algoritma *Dynamic Programming* ruang-konstan (`O(n)` waktu, `O(1)` memori) untuk menemukan **jumlah maksimum dari subarray berurutan (*contiguous subarray*)**, terutama ketika array mengandung bilangan negatif.

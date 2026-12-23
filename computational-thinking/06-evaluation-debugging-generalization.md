@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 06 — Evaluation, Debugging & Generalization
+description: "Merancang solusi hanyalah setengah perjalanan. Solusi yang terlihat rapi di atas kertas sering kali gagal ketika bertemu kenyataan: beban naik 100x, input datang dalam format tak terduga, atau kebutuhan berubah sedikit d"
+tags:
+  - computational-thinking
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 06 — Evaluation, Debugging & Generalization
 
 Merancang solusi hanyalah setengah perjalanan. Solusi yang terlihat rapi di atas kertas sering kali gagal ketika bertemu kenyataan: beban naik 100x, input datang dalam format tak terduga, atau kebutuhan berubah sedikit di bulan depan.

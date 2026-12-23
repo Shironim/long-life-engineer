@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 19 — Partitioning, sharding, dan hotspot
+description: Partitioning membagi data menjadi kelompok berdasarkan aturan tertentu. Partisi dapat berada dalam satu database. Sharding mendistribusikan kelompok tersebut ke beberapa mesin atau database dengan routing tersendiri. Set
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 19 — Partitioning, sharding, dan hotspot
 
 Partitioning membagi data menjadi kelompok berdasarkan aturan tertentu. Partisi dapat berada dalam satu database. Sharding mendistribusikan kelompok tersebut ke beberapa mesin atau database dengan routing tersendiri. Setiap shard dapat direplikasi. Jadi pembagian data dan jumlah salinannya perlu dihitung secara terpisah.

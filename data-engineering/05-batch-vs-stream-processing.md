@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 05 — Batch vs Stream Processing
+description: Kapan data cukup diproses sekali sehari dalam kelompok besar (Batch), dan kapan harus diproses seketika saat event datang (Stream)? Di dunia Stream Processing, tantangan terbesarnya bukan kecepatan, melainkan waktu dan d
+tags:
+  - data-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 05 — Batch vs Stream Processing
 
 Kapan data cukup diproses sekali sehari dalam kelompok besar (*Batch*), dan kapan harus diproses seketika saat event datang (*Stream*)? Di dunia *Stream Processing*, tantangan terbesarnya bukan kecepatan, melainkan **waktu dan data yang datang terlambat**.

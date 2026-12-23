@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 09 — Observability & Failure Handling
+description: "Di sistem terdistribusi, kegagalan parsial adalah kondisi normal: jaringan bisa lambat, API pihak ketiga bisa down, atau satu dependensi bisa timeout. Observability membuatmu tahu apa yang terjadi dan di mana macetnya, s"
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 09 — Observability & Failure Handling
 
 Di sistem terdistribusi, **kegagalan parsial adalah kondisi normal**: jaringan bisa lambat, API pihak ketiga bisa down, atau satu dependensi bisa timeout. **Observability** membuatmu tahu *apa yang terjadi dan di mana macetnya*, sedangkan **Failure Handling** mencegah satu komponen yang sakit menjatuhkan seluruh sistem (*cascading failure*).

@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 05 — Recursion (Rekursi & Call Stack)
+description: Rekursi adalah teknik di mana sebuah fungsi memanggil dirinya sendiri untuk memecahkan masalah besar dengan memecahnya menjadi sub-masalah yang bentuknya identik tetapi ukurannya lebih kecil.
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 05 — Recursion (Rekursi & Call Stack)
 
 **Rekursi** adalah teknik di mana sebuah fungsi memanggil dirinya sendiri untuk memecahkan masalah besar dengan memecahnya menjadi sub-masalah yang bentuknya identik tetapi ukurannya lebih kecil.

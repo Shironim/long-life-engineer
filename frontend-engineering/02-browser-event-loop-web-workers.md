@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 02 — Browser Event Loop & Web Workers
+description: "Di browser, Main Thread bertanggung jawab atas dua hal sekaligus: menjalankan JavaScript dan merender UI (klik, scroll, animasi). Jika JavaScript memonopoli Main Thread lebih dari 50 ms (Long Task), UI langsung terasa ma"
+tags:
+  - frontend-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 02 — Browser Event Loop & Web Workers
 
 Di browser, **Main Thread** bertanggung jawab atas dua hal sekaligus: menjalankan JavaScript **dan** merender UI (klik, scroll, animasi). Jika JavaScript memonopoli Main Thread lebih dari `50 ms` (*Long Task*), UI langsung terasa macet (*unresponsive*).

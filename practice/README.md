@@ -1,3 +1,15 @@
+---
+type: Section Index
+title: Ruang Latihan Mandiri (practice/)
+description: Folder ini adalah sandbox eksekusi untuk mempraktikkan pola algoritma dan struktur data tanpa mengandalkan catatan. Seluruh tes berjalan langsung menggunakan Node.js (v24+) dengan TypeScript bawaan dan node:test—tanpa pe
+tags:
+  - practice
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # Ruang Latihan Mandiri (`practice/`)
 
 Folder ini adalah **sandbox eksekusi** untuk mempraktikkan pola algoritma dan struktur data tanpa mengandalkan catatan. Seluruh tes berjalan langsung menggunakan Node.js (`v24+`) dengan TypeScript bawaan dan `node:test`—tanpa perlu instalasi library tambahan.

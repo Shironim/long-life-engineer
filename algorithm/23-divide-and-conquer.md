@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 23 — Divide and Conquer
+description: Divide and Conquer (Pecah dan Taklukkan) adalah paradigma algoritma yang memecah masalah besar menjadi beberapa sub-masalah independen yang lebih kecil dengan tipe yang sama, menyelesaikannya secara rekursif, lalu mengga
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 23 — Divide and Conquer
 
 **Divide and Conquer** (Pecah dan Taklukkan) adalah paradigma algoritma yang memecah masalah besar menjadi beberapa sub-masalah independen yang lebih kecil dengan tipe yang sama, menyelesaikannya secara rekursif, lalu menggabungkan hasilnya.

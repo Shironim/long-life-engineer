@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 22 — Membaca angka engineering dari dunia nyata
+description: Setiap baris berikut mengacu pada snapshot publikasi. Saat membandingkan dua laporan, periksa periode, batas sistem, total mesin aktif, operasi yang dihitung, latensi, dan headroom.
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 22 — Membaca angka engineering dari dunia nyata
 
 Setiap baris berikut mengacu pada snapshot publikasi. Saat membandingkan dua laporan, periksa periode, batas sistem, total mesin aktif, operasi yang dihitung, latensi, dan headroom.

@@ -1,3 +1,15 @@
+---
+type: Section Index
+title: Computational Thinking (Berpikir Komputasional)
+description: Computational Thinking (CT) bukan berarti "berpikir seperti mesin", melainkan metode terstruktur untuk merumuskan masalah yang rumit dan kabur menjadi solusi yang jelas, terukur, dan bisa dieksekusi secara konsisten—baik
+tags:
+  - computational-thinking
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # Computational Thinking (Berpikir Komputasional)
 
 **Computational Thinking (CT)** bukan berarti "berpikir seperti mesin", melainkan **metode terstruktur untuk merumuskan masalah yang rumit dan kabur menjadi solusi yang jelas, terukur, dan bisa dieksekusi secara konsisten—baik oleh manusia, tim, maupun komputer**.

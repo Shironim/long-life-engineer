@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 08 — Greedy Algorithm
+description: Greedy Algorithm membuat keputusan terbaik secara lokal di setiap langkah dengan harapan menghasilkan solusi optimal secara global, tanpa melihat ke belakang atau mencoba semua kombinasi.
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 08 — Greedy Algorithm
 
 **Greedy Algorithm** membuat keputusan **terbaik secara lokal** di setiap langkah dengan harapan menghasilkan solusi **optimal secara global**, tanpa melihat ke belakang atau mencoba semua kombinasi.

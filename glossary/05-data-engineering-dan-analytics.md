@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 05. Data Engineering & Analytics
+description: Istilah-istilah di domain ini membahas pipeline data analitik, pemodelan data warehouse & lakehouse, stream processing, serta tata kelola kualitas data.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 05. Data Engineering & Analytics
 
 Istilah-istilah di domain ini membahas **pipeline data analitik**, **pemodelan data warehouse & lakehouse**, **stream processing**, serta **tata kelola kualitas data**.

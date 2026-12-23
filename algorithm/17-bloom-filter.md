@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 17 — Bloom Filter (Probabilistic Membership)
+description: Bloom Filter adalah struktur data & algoritma probabilistik super hemat memori untuk menjawab pertanyaan "apakah elemen X mungkin ada di himpunan ini, atau pasti tidak ada?" dalam waktu O(k) konstan.
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 17 — Bloom Filter (Probabilistic Membership)
 
 **Bloom Filter** adalah struktur data & algoritma probabilistik super hemat memori untuk menjawab pertanyaan *"apakah elemen `X` mungkin ada di himpunan ini, atau **pasti tidak ada**?"* dalam waktu **`O(k)`** konstan.

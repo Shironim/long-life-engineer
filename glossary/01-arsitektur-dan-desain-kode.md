@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 01. Arsitektur & Desain Kode
+description: Istilah-istilah di domain ini membahas struktur modul, batas tanggung jawab, arah ketergantungan antar-lapisan, serta pemodelan domain bisnis di dalam satu aplikasi.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 01. Arsitektur & Desain Kode
 
 Istilah-istilah di domain ini membahas **struktur modul**, **batas tanggung jawab**, **arah ketergantungan antar-lapisan**, serta **pemodelan domain bisnis** di dalam satu aplikasi.
@@ -192,3 +204,27 @@ Istilah-istilah di domain ini membahas **struktur modul**, **batas tanggung jawa
 - **Inti Konsep:** Menanamkan kontrak eksplisit langsung di dalam kode—*preconditions* (syarat masuk), *postconditions* (jaminan keluar), dan *invariants* internal—menggunakan *runtime assertion* berdensitas tinggi (*fail-fast / crash-early*) agar korupsi state langsung terhenti di sumbernya sebelum menyebar ke modul lain.
 - **Konteks di Dunia Kerja:** *"Pada jalur ledger dan stok, pasang assertion invariant sebelum dan sesudah mutasi—lebih baik crash cepat di staging/simulation daripada menyimpan saldo rusak secara diam-diam."*
 - **Contoh Nyata:** Gaya `TigerStyle` (TigerBeetle) yang memeriksa konsistensi indeks, batas memori, dan invariant state machine di dalam setiap jalur kritis, dipadukan dengan pengujian simulasi ([10. Testing & Verification Engineering](10-testing-dan-verification-engineering.md)).
+
+---
+
+## Inward Boundaries (*Dependency Rule*)
+
+- **Inti Konsep:** Aturan arah dependensi satu jalur dari lapisan luar yang rentan berubah menuju inti bisnis (`Transport → Application → Domain`), sehingga detail ORM, framework HTTP, atau DTO serialisasi tidak pernah bocor ke *Domain Layer*.
+- **Konteks di Dunia Kerja:** *"Pastikan `domain/order` tidak mengimpor package `gorm` atau `gin`; semua pemetaan dari HTTP DTO ke tipe domain harus berhenti di lapisan Transport/Application."*
+- **Bedanya dengan Istilah Mirip:** `Architecture Boundary DAG` mengatur graf dependensi bebas siklus (*Acyclic Dependencies Principle* / ADP) antar-modul; *Inward Boundaries* secara spesifik menentukan **arah** ketergantungan agar *Domain Layer* tetap murni dan tidak bergantung ke infrastruktur.
+
+---
+
+## Consumer-Defined Interface
+
+- **Inti Konsep:** Prinsip desain (populer di Go dan arsitektur *Hexagonal*) di mana *interface* didefinisikan oleh **paket pemakai (*consumer*)** sebatas method yang benar-benar dibutuhkannya—bukan oleh paket penyedia (*producer*) secara preemptif.
+- **Konteks di Dunia Kerja:** *"Hapus `UserRepositoryInterface` besar di paket `repository`; cukup deklarasikan interface `UserFinder` satu method langsung di service yang memakainya."*
+- **Contoh Nyata:** Handler atau use case Go mendeklarasikan `type StockReserver interface { Reserve(ctx context.Context, sku string, qty int) error }` sehingga mudah diuji tanpa memaksa seluruh implementasi adapter mengadopsi kontrak raksasa.
+
+---
+
+## Anti-Corruption Invariant
+
+- **Inti Konsep:** Aturan penegakan kebenaran data yang dipasang permanen di batas penyimpanan atau lintas lapisan (misal constraint `CHECK`, `UNIQUE`, `FOREIGN KEY`, `NOT NULL`, dan penggunaan integer/numeric untuk uang serta UTC timestamp di database) agar bug di aplikasi, worker, atau skrip ad-hoc tidak bisa diam-diam menyimpan state rusak.
+- **Konteks di Dunia Kerja:** *"Jangan hanya validasi `sisa_bayar >= 0` di controller; pasang `CHECK (sisa_bayar >= 0)` sebagai anti-corruption invariant langsung di skema PostgreSQL."*
+- **Bedanya dengan Istilah Mirip:** `Anti-Corruption Layer (ACL)` menerjemahkan kontrak dari sistem eksternal; *Anti-Corruption Invariant* adalah sabuk pengaman di batas data internal agar data tidak valid mustahil tersimpan.

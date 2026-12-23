@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 10 — Graph
+description: Graph memodelkan relasi bebas antar objek. Terdiri dari Vertices (Nodes) sebagai objeknya dan Edges sebagai hubungan antar objek. Berbeda dengan Tree, Graph tidak harus punya root, bisa punya siklus (cycle), dan setiap n
+tags:
+  - data-structure
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 10 — Graph
 
 Graph memodelkan **relasi bebas antar objek**. Terdiri dari **Vertices (Nodes)** sebagai objeknya dan **Edges** sebagai hubungan antar objek. Berbeda dengan Tree, Graph tidak harus punya root, bisa punya siklus (*cycle*), dan setiap node bisa terhubung ke node mana saja.

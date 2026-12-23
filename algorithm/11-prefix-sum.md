@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 11 — Prefix Sum & Difference Array
+description: Prefix Sum melakukan pra-komputasi jumlah kumulatif sekali di awal (O(n)), sehingga setiap pertanyaan "berapa total nilai dari indeks L sampai R?" dapat dijawab dalam O(1) tanpa loop ulang.
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 11 — Prefix Sum & Difference Array
 
 **Prefix Sum** melakukan pra-komputasi jumlah kumulatif sekali di awal (`O(n)`), sehingga setiap pertanyaan *"berapa total nilai dari indeks `L` sampai `R`?"* dapat dijawab dalam **`O(1)`** tanpa loop ulang.

@@ -1,3 +1,15 @@
+---
+type: Interview Guide
+title: 05 — Behavioral Interview (STAR) & Komunikasi Teknis
+description: Banyak kandidat kuat di coding dan arsitektur tetap gugur di tahap akhir (Hiring Manager / Culture Fit) karena terdengar defensif saat ditanya tentang kegagalan, tidak jelas menjelaskan peran pribadinya di dalam tim, ata
+tags:
+  - interview-swe
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 05 — Behavioral Interview (STAR) & Komunikasi Teknis
 
 Banyak kandidat kuat di coding dan arsitektur tetap gugur di tahap akhir (*Hiring Manager / Culture Fit*) karena terdengar defensif saat ditanya tentang kegagalan, tidak jelas menjelaskan peran pribadinya di dalam tim, atau gagal menerjemahkan keputusan teknis menjadi dampak bisnis. Sesi *Behavioral* menilai **bagaimana rasanya bekerja bersamamu setiap hari**.

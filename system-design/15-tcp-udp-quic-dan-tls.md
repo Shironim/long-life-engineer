@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 15 — Jaringan, TCP, UDP, HTTP, dan TLS
+description: DNS membantu browser menemukan alamat untuk nama domain. IP membawa paket ke alamat tujuan, dan port membantu sistem operasi menyerahkan trafik ke layanan yang sesuai. TCP dan UDP adalah protokol transport. HTTP mendefin
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 15 — Jaringan, TCP, UDP, HTTP, dan TLS
 
 **DNS** membantu browser menemukan alamat untuk nama domain. **IP** membawa paket ke alamat tujuan, dan **port** membantu sistem operasi menyerahkan trafik ke layanan yang sesuai. **TCP** dan **UDP** adalah protokol transport. **HTTP** mendefinisikan cara browser menyampaikan permintaan dan membaca respons.

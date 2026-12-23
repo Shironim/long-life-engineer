@@ -1,3 +1,15 @@
+---
+type: Section Index
+title: Database Engineering (Internals & Engine Tuning)
+description: Database Engineering membedah cara kerja mesin database di balik layar—bagaimana data ditulis ke disk, bagaimana transaksi tetap konsisten saat ribuan koneksi berjalan bersamaan, bagaimana query planner memilih rencana e
+tags:
+  - database-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # Database Engineering (Internals & Engine Tuning)
 
 Database Engineering membedah **cara kerja mesin database di balik layar**—bagaimana data ditulis ke disk, bagaimana transaksi tetap konsisten saat ribuan koneksi berjalan bersamaan, bagaimana *query planner* memilih rencana eksekusi, serta bagaimana memilih *engine* khusus untuk beban kerja spesifik.

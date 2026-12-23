@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 00 — Prinsip Dasar Desain Kode (Composition & SOLID)
+description: "Sebelum masuk ke masing-masing Design Pattern, hampir semua pattern bertumpu pada satu ide inti: isolasi bagian yang sering berubah dari bagian yang stabil, dan susun perilaku lewat komposisi (composition) bukan pohon pe"
+tags:
+  - design-pattern
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 00 — Prinsip Dasar Desain Kode (Composition & SOLID)
 
 Sebelum masuk ke masing-masing Design Pattern, hampir semua pattern bertumpu pada satu ide inti: **isolasi bagian yang sering berubah dari bagian yang stabil**, dan **susun perilaku lewat komposisi (*composition*) bukan pohon pewarisan (*inheritance*) yang kaku**.

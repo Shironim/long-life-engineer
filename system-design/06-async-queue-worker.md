@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 06 — Async Queue & Background Worker
+description: Tidak semua pekerjaan harus selesai sebelum API mengembalikan respons HTTP 200/202. Pekerjaan yang lambat, rentan gagal sementara, atau bergantung pada pihak ketiga (kirim email, generate PDF, panggil webhook) dipindahka
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 06 — Async Queue & Background Worker
 
 Tidak semua pekerjaan harus selesai sebelum API mengembalikan respons HTTP `200/202`. Pekerjaan yang lambat, rentan gagal sementara, atau bergantung pada pihak ketiga (kirim email, generate PDF, panggil webhook) dipindahkan ke **Message Queue** agar diproses oleh **Background Worker**.

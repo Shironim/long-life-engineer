@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: "01 — Storage Engine: B-Tree vs LSM-Tree"
+description: Setiap mesin database harus memutuskan bagaimana menyimpan data di disk dan melayani operasi baca/tulis. Dua arsitektur storage engine yang paling dominan adalah B-Tree (dipakai PostgreSQL, MySQL InnoDB) dan LSM-Tree (Lo
+tags:
+  - database-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 01 — Storage Engine: B-Tree vs LSM-Tree
 
 Setiap mesin database harus memutuskan bagaimana menyimpan data di disk dan melayani operasi baca/tulis. Dua arsitektur *storage engine* yang paling dominan adalah **B-Tree** (dipakai PostgreSQL, MySQL InnoDB) dan **LSM-Tree** (*Log-Structured Merge-Tree*, dipakai RocksDB, Cassandra, Pebble).

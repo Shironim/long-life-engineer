@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 04 — Worker Pool, Bounded Backpressure & Graceful Shutdown
+description: Menjalankan go process(item) di dalam loop untuk 1 juta item (unbounded concurrency) adalah resep cepat menuju Out Of Memory (OOM) dan resource exhaustion. Di produksi, konkurensi harus selalu dibatasi (bounded) dan bisa
+tags:
+  - systems-concurrency-testing
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 04 — Worker Pool, Bounded Backpressure & Graceful Shutdown
 
 Menjalankan `go process(item)` di dalam loop untuk 1 juta item (*unbounded concurrency*) adalah resep cepat menuju **Out Of Memory (OOM)** dan **resource exhaustion**. Di produksi, konkurensi harus selalu **dibatasi (*bounded*)** dan bisa dihentikan secara bersih (*graceful shutdown*).

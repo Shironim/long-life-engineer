@@ -1,3 +1,15 @@
+---
+type: Playbook
+title: "05. Use Case: Static Gates, Hygiene & Security Audit"
+description: Skenario penggunaan istilah Static Analysis, Hygiene & Compiler Checks, Security & Supply Chain, DevOps & CI/CD, serta Kolaborasi & Git saat menyiapkan quality gate, meninjau PR, atau mengeraskan pipeline CI.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 05. Use Case: Static Gates, Hygiene & Security Audit
 
 Skenario penggunaan istilah [Static Analysis, Hygiene & Compiler Checks](../02-static-analysis-dan-code-quality.md), [Security & Supply Chain](../07-security-dan-supply-chain.md), [DevOps & CI/CD](../08-devops-cloud-dan-observability.md), serta [Kolaborasi & Git](../14-kolaborasi-git-dan-produk.md) saat menyiapkan *quality gate*, meninjau PR, atau mengeraskan pipeline CI.

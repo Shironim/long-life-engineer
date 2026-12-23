@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 16 — Estimasi kapasitas, latensi, dan saturasi
+description: RPS biasanya dipakai untuk request API atau HTTP. QPS bisa berarti query database atau operasi per detik pada suatu layanan. Selalu sebutkan lapisannya. Satu request dapat memicu nol, satu, atau beberapa query.
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 16 — Estimasi kapasitas, latensi, dan saturasi
 
 **RPS** biasanya dipakai untuk request API atau HTTP. **QPS** bisa berarti query database atau operasi per detik pada suatu layanan. Selalu sebutkan lapisannya. Satu request dapat memicu nol, satu, atau beberapa query.

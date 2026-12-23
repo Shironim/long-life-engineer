@@ -1,3 +1,15 @@
+---
+type: Interview Guide
+title: 04 — Debugging, Code Review & Production Reliability Interview
+description: Seiring semakin mudahnya menulis kode awal menggunakan AI, banyak perusahaan menggeser sesi wawancara teknis ke kemampuan membaca, meninjau (code review), mengaudit keamanan, dan men-debug sistem yang bermasalah. Sesi in
+tags:
+  - interview-swe
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 04 — Debugging, Code Review & Production Reliability Interview
 
 Seiring semakin mudahnya menulis kode awal menggunakan AI, banyak perusahaan menggeser sesi wawancara teknis ke **kemampuan membaca, meninjau (*code review*), mengaudit keamanan, dan men-debug sistem yang bermasalah**. Sesi ini menguji apakah kamu bisa dipercaya memegang kode produksi nyata.

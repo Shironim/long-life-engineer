@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 02 — Logaritma, Eksponensial & Peluruhan (Decay)
+description: Eksponensial ($b^k$) menggambarkan pertumbuhan berlipat ganda, sedangkan Logaritma ($\logb n$) adalah kebalikannya ("berapa kali n harus dibagi b sampai menjadi 1?"). Keduanya muncul langsung dalam kode backoff retry, ra
+tags:
+  - math
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 02 — Logaritma, Eksponensial & Peluruhan (Decay)
 
 **Eksponensial ($b^k$)** menggambarkan pertumbuhan berlipat ganda, sedangkan **Logaritma ($\log_b n$)** adalah kebalikannya (*"berapa kali `n` harus dibagi `b` sampai menjadi `1`?"*). Keduanya muncul langsung dalam kode backoff retry, ranking feed berita, hingga analisis skalabilitas sistem.

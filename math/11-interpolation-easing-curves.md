@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 11 — Interpolasi Linear (Lerp), Remap & Kurva Easing
+description: Interpolasi mencari nilai di antara dua titik yang diketahui. Dari satu rumus sederhana (Lerp), kita bisa membangun animasi UI yang halus, memetakan nilai metrik ke skala grafik, hingga membuat transisi gradasi warna.
+tags:
+  - math
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 11 — Interpolasi Linear (Lerp), Remap & Kurva Easing
 
 **Interpolasi** mencari nilai di antara dua titik yang diketahui. Dari satu rumus sederhana (**Lerp**), kita bisa membangun animasi UI yang halus, memetakan nilai metrik ke skala grafik, hingga membuat transisi gradasi warna.

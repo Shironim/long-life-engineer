@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 04 — Web Performance & Core Web Vitals
+description: "Google dan pengguna menilai kecepatan web bukan dari sekadar window.onload, melainkan dari tiga metrik pengalaman nyata (Core Web Vitals): seberapa cepat konten utama muncul (LCP), seberapa cepat halaman merespons klik ("
+tags:
+  - frontend-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 04 — Web Performance & Core Web Vitals
 
 Google dan pengguna menilai kecepatan web bukan dari sekadar `window.onload`, melainkan dari **tiga metrik pengalaman nyata (*Core Web Vitals*)**: seberapa cepat konten utama muncul (**LCP**), seberapa cepat halaman merespons klik (**INP**), dan seberapa stabil tata letaknya (**CLS**).

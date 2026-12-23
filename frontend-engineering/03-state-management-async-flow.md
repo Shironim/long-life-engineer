@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 03 — State Management & Async Data Flow
+description: Sebagian besar bug di frontend modern bukan berasal dari CSS, melainkan dari kepemilikan state yang kabur dan race condition pada request asinkron (misalnya respons pencarian lama datang lebih lambat lalu menimpa hasil p
+tags:
+  - frontend-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 03 — State Management & Async Data Flow
 
 Sebagian besar bug di frontend modern bukan berasal dari CSS, melainkan dari **kepemilikan state yang kabur** dan **race condition pada request asinkron** (misalnya respons pencarian lama datang lebih lambat lalu menimpa hasil pencarian terbaru).

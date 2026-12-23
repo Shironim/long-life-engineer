@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 01 — Array
+description: Array menyimpan sekumpulan elemen secara bersebelahan di memori (contiguous memory) sehingga elemen ke-i dapat diakses langsung dalam waktu O(1) hanya dengan menghitung alamat dasar ditambah offset indeks.
+tags:
+  - data-structure
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 01 — Array
 
 Array menyimpan sekumpulan elemen secara **bersebelahan di memori** (*contiguous memory*) sehingga elemen ke-`i` dapat diakses langsung dalam waktu `O(1)` hanya dengan menghitung alamat dasar ditambah offset indeks.

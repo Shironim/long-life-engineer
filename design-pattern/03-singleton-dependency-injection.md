@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 03 — Singleton vs Dependency Injection
+description: Singleton memastikan hanya ada satu instance dari sebuah resource di seluruh aplikasi (misalnya database connection pool). Dependency Injection (DI) adalah cara mengirimkan instance tersebut dari luar ke modul yang membu
+tags:
+  - design-pattern
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 03 — Singleton vs Dependency Injection
 
 **Singleton** memastikan hanya ada **satu instance** dari sebuah resource di seluruh aplikasi (misalnya *database connection pool*). **Dependency Injection (DI)** adalah cara **mengirimkan** instance tersebut dari luar ke modul yang membutuhkannya, alih-alih modul tersebut mengambilnya dari variabel global.

@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 06 — Specialized Database Engines
+description: Tidak semua data cocok disimpan di tabel B-Tree relasional standar. Ketika skala data atau pola query berubah (metrik setiap detik, pencarian kata kunci di jutaan dokumen, atau pencarian kemiripan embedding AI), diperluk
+tags:
+  - database-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 06 — Specialized Database Engines
 
 Tidak semua data cocok disimpan di tabel B-Tree relasional standar. Ketika skala data atau pola query berubah (metrik setiap detik, pencarian kata kunci di jutaan dokumen, atau pencarian kemiripan *embedding AI*), diperlukan *storage engine* dan *index* khusus.

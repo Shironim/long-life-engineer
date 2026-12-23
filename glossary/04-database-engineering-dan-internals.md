@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 04. Database Engineering & Internals
+description: Istilah-istilah di domain ini membahas cara kerja internal database (penyimpanan disk, memori, query planner), transaksi & concurrency control, akses data dari aplikasi, serta migrasi skema aman di produksi.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 04. Database Engineering & Internals
 
 Istilah-istilah di domain ini membahas **cara kerja internal database** (penyimpanan disk, memori, query planner), **transaksi & concurrency control**, **akses data dari aplikasi**, serta **migrasi skema aman di produksi**.
@@ -130,3 +142,28 @@ Istilah-istilah di domain ini membahas **cara kerja internal database** (penyimp
 
 - **Inti Konsep:** Baris data "yatim" yang relasi induknya sudah hilang atau tidak valid akibat kegagalan parsial, penghapusan tanpa *foreign key constraint*, atau validasi lintas-lapisan yang bolong.
 - **Konteks di Dunia Kerja:** *"Ditemukan 14 orphan record di `order_items` yang `order_id`-nya sudah tidak ada; tambahkan foreign key constraint dan bersihkan lewat migrasi."*
+
+---
+
+## Atomic Transaction & Lock Ordering
+
+- **Inti Konsep:**
+  - **Atomic Transaction:** Eksekusi beberapa perubahan data dalam satu unit kerja (`BEGIN ... COMMIT`) yang bersifat *all-or-nothing*—jika satu langkah gagal, seluruh perubahan dibatalkan (*rollback*) tanpa menyisakan *partial writes*.
+  - **Lock Ordering:** Disiplin selalu mengunci beberapa baris/tabel dalam urutan deterministik yang sama (misal `ORDER BY id ASC` sebelum `SELECT ... FOR UPDATE`) agar dua transaksi konkuren tidak saling menunggu dalam siklus *deadlock*.
+- **Konteks di Dunia Kerja:** *"Saat memotong stok beberapa SKU sekaligus, urutkan `sku_id` secara ascending sebelum mengambil lock di dalam transaksi atomik supaya bebas deadlock."*
+
+---
+
+## Sequential Scan vs Index Scan (`EXPLAIN (ANALYZE, BUFFERS)`)
+
+- **Inti Konsep:** Perbedaan strategi pembacaan tabel oleh *query planner*: **Sequential Scan** membaca seluruh halaman tabel satu per satu (mahal pada tabel jutaan baris), sedangkan **Index Scan** langsung melompat ke lokasi baris lewat struktur indeks; keduanya dibuktikan secara empiris menggunakan `EXPLAIN (ANALYZE, BUFFERS)` yang menampilkan rencana eksekusi, waktu nyata, dan jumlah *buffer hit/read*.
+- **Konteks di Dunia Kerja:** *"Jangan menebak query sudah cepat—lampirkan output `EXPLAIN (ANALYZE, BUFFERS)` untuk membuktikan tidak ada sequential scan di tabel `invoices` yang berisi 2 juta baris."*
+- **Bedanya dengan Istilah Mirip:** `EXPLAIN` tanpa `ANALYZE` hanya menampilkan **estimasi** biaya planner; `EXPLAIN (ANALYZE, BUFFERS)` benar-benar menjalankan query (gunakan di dalam `BEGIN; ... ROLLBACK;` untuk query mutasi) dan melaporkan metrik I/O aktual.
+
+---
+
+## Point-in-Time Recovery (PITR)
+
+- **Inti Konsep:** Mekanisme pemulihan database ke **titik waktu spesifik di masa lalu** (hingga presisi detik) dengan menggabungkan *base backup* fisik penuh dan pemutaran ulang arsip *Write-Ahead Log (WAL)* secara berurutan.
+- **Konteks di Dunia Kerja:** *"Jika migrasi destruktif atau `DELETE` tanpa `WHERE` terlanjur jalan pukul 14:03, PITR memungkinkan kita memulihkan database ke kondisi tepat pukul 14:02."*
+- **Bedanya dengan Istilah Mirip:** Backup snapshot harian hanya memulihkan data ke jadwal snapshot terakhir (RPO hingga 24 jam); PITR menekan kehilangan data ke hitungan detik/menit selama arsip WAL terkelola dan rutin diuji *restore*-nya.

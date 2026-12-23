@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 05 — Decorator Pattern
+description: Decorator membungkus sebuah objek/fungsi dengan objek/fungsi lain yang memiliki kontrak yang sama, untuk menambahkan perilaku baru (logging, caching, retry, metrics, auth) secara berlapis saat runtime tanpa mengubah kode
+tags:
+  - design-pattern
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 05 — Decorator Pattern
 
 **Decorator** membungkus sebuah objek/fungsi dengan objek/fungsi lain yang memiliki **kontrak yang sama**, untuk menambahkan perilaku baru (*logging, caching, retry, metrics, auth*) secara berlapis saat *runtime* tanpa mengubah kode aslinya.

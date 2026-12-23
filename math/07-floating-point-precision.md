@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 07 — Aritmetika Floating-Point & Uang (IEEE 754)
+description: Di hampir semua bahasa pemrograman, 0.1 + 0.2 === 0.30000000000000004. Ini bukan bug bahasa—melainkan konsekuensi matematis standar IEEE 754 ketika bilangan desimal basis-10 dipaksa masuk ke pecahan biner basis-2 terbata
+tags:
+  - math
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 07 — Aritmetika Floating-Point & Uang (IEEE 754)
 
 Di hampir semua bahasa pemrograman, `0.1 + 0.2 === 0.30000000000000004`. Ini bukan bug bahasa—melainkan konsekuensi matematis standar **IEEE 754** ketika bilangan desimal basis-10 dipaksa masuk ke pecahan biner basis-2 terbatas.

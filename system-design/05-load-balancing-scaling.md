@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 05 — Load Balancing & Scaling
+description: Ketika satu server mencapai batas CPU, RAM, atau koneksi jaringannya—atau ketika kamu butuh sistem tetap online saat satu mesin mati atau sedang deploy—kamu membutuhkan Scaling dan Load Balancing.
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 05 — Load Balancing & Scaling
 
 Ketika satu server mencapai batas CPU, RAM, atau koneksi jaringannya—atau ketika kamu butuh sistem tetap online saat satu mesin mati atau sedang *deploy*—kamu membutuhkan **Scaling** dan **Load Balancing**.

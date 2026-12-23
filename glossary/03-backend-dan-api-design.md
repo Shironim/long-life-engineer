@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 03. Backend & API Design
+description: Istilah-istilah di domain ini membahas protokol komunikasi antar-aplikasi, kontrak API & format error, idempotency, pagination, caching di lapisan aplikasi, serta evolusi skema kontrak.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 03. Backend & API Design
 
 Istilah-istilah di domain ini membahas **protokol komunikasi antar-aplikasi**, **kontrak API & format error**, **idempotency**, **pagination**, **caching di lapisan aplikasi**, serta **evolusi skema kontrak**.
@@ -138,3 +150,19 @@ Istilah-istilah di domain ini membahas **protokol komunikasi antar-aplikasi**, *
   - **OpenAPI Static Linting:** Memvalidasi kelengkapan dan konsistensi struktur `openapi.yml` (schema, tipe, contoh, dan respons `4xx`/`5xx`) sebelum kode di-generate (misal memakai `vacuum` atau `redocly`).
   - **Codegen Drift:** Ketidaksinkronan antara spesifikasi sumber (`openapi.yml`, SQL, `.proto`) dan kode hasil generate di repositori; dicegah di CI dengan pola `generate && git diff --exit-code`.
 - **Konteks di Dunia Kerja:** *"CI gagal karena ada codegen drift: `openapi.yml` sudah diubah, tapi client TypeScript-nya belum di-generate ulang."*
+
+---
+
+## Tenant Isolation (Strict Multi-Tenancy)
+
+- **Inti Konsep:** Isolasi ketat data dan akses antar-pelanggan (*tenant*) di seluruh query, cache key, antrean job, dan objek storage sehingga *tenant* A mustahil membaca atau mengubah sumber daya milik *tenant* B—umumnya mengembalikan `404 Not Found` (bukan `403`) untuk akses lintas tenant guna mencegah kebocoran eksistensi ID.
+- **Konteks di Dunia Kerja:** *"Setiap query repository wajib menyertakan `WHERE tenant_id = $1` dari klaim auth server, bukan dari payload request klien."*
+- **Bedanya dengan Istilah Mirip:** `IDOR` ([07](07-security-dan-supply-chain.md)) adalah kerentanan akibat kegagalan otorisasi objek secara umum; *Tenant Isolation* adalah jaminan arsitektural lintas batas organisasi/toko pada sistem multi-tenant.
+
+---
+
+## Webhook Replay & Signature Verification
+
+- **Inti Konsep:** Pola pengamanan endpoint penerima webhook dari pemalsuan maupun pengiriman ulang (*replay attack*) dengan memverifikasi tanda tangan HMAC atas *raw request body*, menolak timestamp di luar jendela toleransi (misal >5 menit), dan mendeduplikasi `event_id` secara idempoten.
+- **Konteks di Dunia Kerja:** *"Jangan proses webhook pembayaran sebelum signature HMAC dan `provider_event_id` unik dicek dalam satu transaksi atomik."*
+- **Contoh Nyata:** Gateway pembayaran mengirim ulang webhook `payment.settled` akibat timeout jaringan; server memverifikasi header signature lalu melewati pemrosesan ulang karena `event_id` sudah tercatat.

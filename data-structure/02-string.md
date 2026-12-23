@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 02 — String
+description: "String adalah urutan karakter yang merepresentasikan teks. Di hampir semua bahasa modern (JavaScript/TypeScript, Python, Go, Java), string bersifat immutable (tidak dapat diubah di tempat), dan memahami cara penyimpanan "
+tags:
+  - data-structure
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 02 — String
 
 String adalah urutan karakter yang merepresentasikan teks. Di hampir semua bahasa modern (JavaScript/TypeScript, Python, Go, Java), **string bersifat *immutable*** (tidak dapat diubah di tempat), dan memahami cara penyimpanan byte-nya krusial untuk mencegah bug encoding serta kebocoran memori.

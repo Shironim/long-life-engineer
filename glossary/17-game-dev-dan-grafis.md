@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 17. Game Dev, Multiplayer Netcode & Real-Time Graphics
+description: Istilah-istilah di domain ini adalah bahasa presisi untuk membangun game atau aplikasi interaktif real-time yang terasa responsif, memuaskan (juicy), stabil di jaringan, dan berjalan mulus di 60–120 FPS.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 17. Game Dev, Multiplayer Netcode & Real-Time Graphics
 
 Istilah-istilah di domain ini adalah bahasa presisi untuk membangun game atau aplikasi interaktif real-time yang terasa responsif, memuaskan (*juicy*), stabil di jaringan, dan berjalan mulus di 60–120 FPS.

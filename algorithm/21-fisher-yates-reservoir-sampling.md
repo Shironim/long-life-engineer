@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 21 — Randomization & Sampling (Fisher-Yates & Reservoir Sampling)
+description: Mengacak daftar secara adil (Fisher-Yates Shuffle) dan mengambil k sampel acak dari aliran data yang ukurannya tidak diketahui (Reservoir Sampling) adalah fondasi sistem A/B testing, log sampling, dan feed randomization.
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 21 — Randomization & Sampling (Fisher-Yates & Reservoir Sampling)
 
 Mengacak daftar secara adil (**Fisher-Yates Shuffle**) dan mengambil `k` sampel acak dari aliran data yang ukurannya tidak diketahui (**Reservoir Sampling**) adalah fondasi sistem A/B testing, *log sampling*, dan *feed randomization*.

@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 02. Static Analysis, Hygiene & Compiler Checks
+description: Istilah-istilah di domain ini membahas pemeriksaan kode sumber tanpa menjalankannya (static gates) untuk menangkap bug sintaks, tipe, kebocoran resource, kompleksitas, duplikasi, dan pembungkaman peringatan (suppression)
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 02. Static Analysis, Hygiene & Compiler Checks
 
 Istilah-istilah di domain ini membahas **pemeriksaan kode sumber tanpa menjalankannya** (*static gates*) untuk menangkap bug sintaks, tipe, kebocoran resource, kompleksitas, duplikasi, dan pembungkaman peringatan (*suppression*) sedini mungkin.

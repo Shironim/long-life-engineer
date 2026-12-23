@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 10. Testing & Verification Engineering
+description: Istilah-istilah di domain ini membahas strategi pengujian, pemodelan invariant & oracle, teknik pengujian tingkat lanjut (property-based, fuzzing, mutation), serta pengaman integritas verifikasi pada alur kerja manusia m
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 10. Testing & Verification Engineering
 
 Istilah-istilah di domain ini membahas **strategi pengujian**, **pemodelan invariant & oracle**, **teknik pengujian tingkat lanjut** (property-based, fuzzing, mutation), serta **pengaman integritas verifikasi** pada alur kerja manusia maupun coding agent.
@@ -54,6 +66,12 @@ Istilah-istilah di domain ini membahas **strategi pengujian**, **pemodelan invar
   - **Layer 3 (Adversarial / Formal Ringan):** Property-based testing, API fuzzing, mutation testing, serta model checker ([16](16-formal-methods-compilers-dan-plt.md)) untuk protokol terdistribusi atau ledger kritis.
 - **Konteks di Dunia Kerja:** *"Jangan jalankan mutation testing ke seluruh repo tiap commit; fokuskan ke modul auth, billing, dan state machine pesanan."*
 
+### Production-Parity Stack, Red-Then-Green Test, & Anti-Blind-Wait
+- **Inti Konsep:**
+  - **Production-Parity Stack:** Lingkungan uji lokal/CI (misal Docker Compose) yang memakai engine database, reverse proxy, migrasi, dan konfigurasi setara produksi agar bug kontrak dan isolasi tidak tersembunyi di SQLite/mock.
+  - **Red-Then-Green Test:** Disiplin membuktikan *regression test* benar-benar **gagal (merah)** sebelum perbaikan diterapkan dan baru **lulus (hijau)** sesudah perbaikan, memastikan test tersebut sungguh menjaga bug yang dimaksud.
+  - **Blind Sleep / `waitForTimeout` Anti-Pattern:** Menunggu durasi tetap (misal `sleep(2000)` atau `page.waitForTimeout(1000)`) di E2E test alih-alih menunggu kondisi/state atau respons jaringan deterministik; sumber utama *flaky test* dan menutupi *race condition*.
+
 ---
 
 ## B. Invariant, Kontrak & Test Oracle
@@ -93,6 +111,12 @@ Istilah-istilah di domain ini membahas **strategi pengujian**, **pemodelan invar
 
 ### Cross-Module Domino / Impact
 - **Inti Konsep:** Efek samping perubahan satu entitas bersama (produk, harga, pajak, stok) terhadap modul tetangga yang ikut memakainya (keranjang aktif, laporan, notifikasi, retur).
+
+### External Oracle, Zero Partial Writes, & Backward Dataflow Tracing
+- **Inti Konsep:**
+  - **External Oracle:** Pemeriksaan independen di luar penilaian model AI (typecheck, linter, diff guard, regression test, `EXPLAIN`, benchmark baseline-vs-after) yang secara objektif menentukan lulus atau gagal.
+  - **Zero Partial Writes:** Jaminan bahwa ketika operasi multi-langkah gagal di tengah jalan, tidak ada baris database atau state sampingan yang tertinggal separuh tertulis (*orphan state*).
+  - **Backward Dataflow & Serialization Tracing:** Teknik investigasi bug dengan menelusuri aliran nilai dan transformasi serialisasi secara mundur dari titik gejala/error menuju **Upstream Invariant Violation** pertama—mencegah tambalan gejala di hilir.
 
 ---
 
@@ -147,6 +171,12 @@ Istilah-istilah di domain ini membahas **strategi pengujian**, **pemodelan invar
 ### Flaky Test Quarantine & PRNG Seed Pinning
 - **Inti Konsep:** Test yang kadang hijau dan kadang merah tanpa perubahan kode merusak kepercayaan pada *feedback sensor* ([13](13-ai-dan-agent-engineering.md)) karena membuat developer atau agent mengabaikan kegagalan. Karantina test flaky sementara dengan tiket perbaikan berbatas waktu, hilangkan ketergantungan waktu/urutan, dan simpan *PRNG seed* pada test acak agar setiap kegagalan selalu dapat diputar ulang.
 
+### Performance Testing: Open-Arrival Rate Model, Coordinated Omission, & Server-Side Correlation
+- **Inti Konsep:** Istilah kunci pengujian beban (misal dengan `k6`):
+  - **Open-Arrival Rate Model:** Model injeksi trafik yang mengirim request pada laju tetap (RPS) tanpa menunggu respons request sebelumnya selesai—mencegah bias **Coordinated Omission** (di mana alat uji melambat mengikuti server yang lemot sehingga latensi `p95`/`p99` tampak jauh lebih bagus dari kenyataan).
+  - **Smoke, Load, Spike, & Soak Test:** Empat profil beban berurutan: *smoke* (sanity minimal), *load* (beban target normal), *spike* (lonjakan mendadak), dan *soak* (beban stabil durasi panjang untuk memburu memory/goroutine leak).
+  - **Server-Side Resource Correlation:** Mengaitkan lonjakan latensi/error rate di alat uji beban langsung ke metrik server (CPU, RAM, DB connection pool, goroutine/event loop, log error) untuk menemukan bottleneck sebenarnya.
+
 ---
 
 ## D. Integritas Verifikasi & Risiko Workflow AI
@@ -184,6 +214,18 @@ Istilah-istilah di domain ini membahas **strategi pengujian**, **pemodelan invar
 - **Inti Konsep:**
   - **Evidence Scorecard:** Tabel ringkasan penutup hasil verifikasi dengan format terstruktur: `route/modul | file:line test | perintah & hasil | status`.
   - **Mental Model Summary:** Ringkasan 3–6 baris tentang alur data, transisi status utama, serta titik gagal/kompensasi agar pemilik sistem terhindar dari **Mental Model Loss** ([13](13-ai-dan-agent-engineering.md)) meski kode ditulis cepat oleh AI.
+
+### Short-Circuit Funnel (White-Box Diff Review), Upstream Callers, & Net Code Health
+- **Inti Konsep:** Disiplin peninjauan kode berbasis bukti sebelum merge:
+  - **Short-Circuit Funnel:** Penyaringan berurutan yang langsung berhenti pada kegagalan fatal lebih awal (**Gate 0** mekanis → **Gate 1** kepatuhan spec → **Gate 2** audit *white-box* lintas 6 pilar: batas arsitektur, rollback, tipe/konkurensi, kompleksitas DSA, keamanan, dan integritas test).
+  - **Upstream Callers & Error-Path Call Sites:** Seluruh fungsi pemanggil di hulu (termasuk jalur fallback/error) yang wajib ditelusuri saat kontrak, return value, atau exception berubah.
+  - **Net Code Health:** Ukuran apakah sebuah perubahan secara keseluruhan membuat codebase lebih jelas, aman, dan mudah dirawat dibanding kondisi sebelumnya.
+
+### Fixture Flake, JUnit XML Reconciliation, & Post-Reload Trace Correlation
+- **Inti Konsep:**
+  - **Fixture Flake:** Kegagalan test yang bersumber dari data uji tidak terisolasi, konflik urutan, atau waktu yang tidak deterministik (dibedakan secara tegas dari *app bug* dan *perubahan aturan bisnis*).
+  - **JUnit XML Reconciliation:** Mencocokkan klaim `[verified]` pada scorecard dengan hasil eksekusi aktual di berkas laporan JUnit XML agar tidak ada test yang diklaim lulus padahal dilewati atau tidak dijalankan.
+  - **Post-Reload Persistence & Trace Correlation:** Standar pengujian E2E browser yang memverifikasi data tetap bertahan setelah `page.reload()`, serta mengorelasikan error console dan payload jaringan lewat `trace_id` / `X-Request-Id` ke log backend/DB.
 
 ---
 

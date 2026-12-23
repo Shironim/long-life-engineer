@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 12 — Keamanan Aplikasi & Autentikasi (AuthN/AuthZ & OWASP)
+description: Menulis kode yang sekadar "berfungsi saat diuji dengan input normal" tidak cukup untuk produksi. Banyak kebocoran data terjadi bukan karena serangan kriptografi canggih, melainkan karena celah klasik seperti lupa mengece
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 12 — Keamanan Aplikasi & Autentikasi (*AuthN/AuthZ & OWASP*)
 
 Menulis kode yang sekadar "berfungsi saat diuji dengan input normal" tidak cukup untuk produksi. Banyak kebocoran data terjadi bukan karena serangan kriptografi canggih, melainkan karena celah klasik seperti lupa mengecek kepemilikan data (**IDOR**), merangkai string SQL, atau membocorkan *secret key*. Memahami fondasi keamanan aplikasi adalah syarat wajib agar sistem—termasuk kode yang dibantu AI—aman saat dirilis.

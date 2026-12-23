@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 02 — Decomposition (Dekomposisi)
+description: Decomposition adalah teknik memecah masalah, sistem, atau pekerjaan yang besar dan rumit menjadi bagian-bagian kecil (sub-problems) yang lebih mudah dipahami, dikerjakan secara paralel, diuji secara terpisah, dan digabun
+tags:
+  - computational-thinking
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 02 — Decomposition (Dekomposisi)
 
 **Decomposition** adalah teknik memecah masalah, sistem, atau pekerjaan yang besar dan rumit menjadi **bagian-bagian kecil (*sub-problems*) yang lebih mudah dipahami, dikerjakan secara paralel, diuji secara terpisah, dan digabungkan kembali menjadi solusi utuh**.

@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: "10 — Kalkulus Praktis: Laju Perubahan, Akumulasi & EMA"
+description: "Di dunia nyata, aplikasi terus-menerus memantau data yang berubah terhadap waktu: kecepatan unduhan, grafik latensi server, tagihan pemakaian cloud per detik, hingga kecepatan geser jari di layar. Di situlah konsep Turun"
+tags:
+  - math
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 10 — Kalkulus Praktis: Laju Perubahan, Akumulasi & EMA
 
 Di dunia nyata, aplikasi terus-menerus memantau data yang berubah terhadap waktu: kecepatan unduhan, grafik latensi server, tagihan pemakaian cloud per detik, hingga kecepatan geser jari di layar. Di situlah konsep **Turunan (laju perubahan)**, **Integral (akumulasi)**, dan **EMA (*Exponential Moving Average*)** berubah menjadi kode sederhana.

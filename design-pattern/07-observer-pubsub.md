@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 07 — Observer / Event-Driven Pattern
+description: Observer (atau Publish-Subscribe di level komponen) memungkinkan satu sumber kejadian (Subject / Publisher) memberi tahu banyak pendengar (Observers / Subscribers) secara otomatis ketika sebuah peristiwa terjadi, tanpa s
+tags:
+  - design-pattern
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 07 — Observer / Event-Driven Pattern
 
 **Observer** (atau *Publish-Subscribe* di level komponen) memungkinkan satu sumber kejadian (*Subject / Publisher*) memberi tahu banyak pendengar (*Observers / Subscribers*) secara otomatis ketika sebuah peristiwa terjadi, **tanpa** sumber kejadian perlu tahu siapa saja pendengarnya.

@@ -1,3 +1,15 @@
+---
+type: Interview Guide
+title: Persiapan Interview Software Engineer (SWE)
+description: Menguasai materi fundamental saja belum tentu membuatmu langsung lolos wawancara kerja jika tidak tahu bagaimana kemampuan tersebut diuji dalam waktu terbatas, cara mengomunikasikan trade-offs dengan jelas, dan bagaimana
+tags:
+  - interview-swe
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # Persiapan Interview Software Engineer (SWE)
 
 Menguasai materi fundamental saja belum tentu membuatmu langsung lolos wawancara kerja jika tidak tahu **bagaimana kemampuan tersebut diuji dalam waktu terbatas**, **cara mengomunikasikan *trade-offs* dengan jelas**, dan **bagaimana menghadapi format seleksi modern** (mulai dari *live coding*, *work trial / take-home*, *system design*, *debugging & code review*, hingga *behavioral interview*).

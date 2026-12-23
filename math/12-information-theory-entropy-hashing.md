@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: "12 — Teori Informasi: Entropi Shannon & Checksum"
+description: Teori Informasi mengukur seberapa banyak "informasi/ketidakpastian" dalam data (Entropi). Di kode produksi, rumus ini dipakai untuk mendeteksi kebocoran API key, mengukur kekuatan password, dan memvalidasi kesalahan keti
+tags:
+  - math
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 12 — Teori Informasi: Entropi Shannon & Checksum
 
 **Teori Informasi** mengukur seberapa banyak "informasi/ketidakpastian" dalam data (**Entropi**). Di kode produksi, rumus ini dipakai untuk **mendeteksi kebocoran API key**, **mengukur kekuatan password**, dan **memvalidasi kesalahan ketik ID/kartu secara instan**.

@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 09 — Heap / Priority Queue
+description: Heap (umumnya Binary Heap) adalah struktur data berbasis pohon yang selalu menjaga elemen terkecil (Min-Heap) atau terbesar (Max-Heap) berada di puncak (root). Ini adalah implementasi standar untuk Priority Queue.
+tags:
+  - data-structure
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 09 — Heap / Priority Queue
 
 Heap (umumnya *Binary Heap*) adalah struktur data berbasis pohon yang selalu menjaga elemen **terkecil (*Min-Heap*)** atau **terbesar (*Max-Heap*)** berada di puncak (*root*). Ini adalah implementasi standar untuk **Priority Queue**.

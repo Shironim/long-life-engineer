@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 14 — Union-Find (Disjoint Set Union)
+description: Union-Find (DSU) mengelola sekumpulan elemen yang terbagi ke dalam grup-grup yang saling terpisah (disjoint sets), dan mendukung dua operasi—cek apakah dua elemen satu grup (find) serta gabungkan dua grup (union)—dalam w
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 14 — Union-Find (Disjoint Set Union)
 
 **Union-Find (DSU)** mengelola sekumpulan elemen yang terbagi ke dalam grup-grup yang saling terpisah (*disjoint sets*), dan mendukung dua operasi—**cek apakah dua elemen satu grup (`find`)** serta **gabungkan dua grup (`union`)**—dalam waktu rata-rata hampir **`O(1)`**.

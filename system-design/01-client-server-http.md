@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 01 — Client-Server, DNS & Protokol HTTP/HTTPS
+description: "Setiap kali pengguna mengetik URL atau menekan tombol di browser/aplikasi mobile, permintaan melewati DNS, koneksi TCP/TLS, dan beberapa lapisan server sebelum kembali sebagai respons. Memahami fondasi Client-Server dan "
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 01 — Client-Server, DNS & Protokol HTTP/HTTPS
 
 Setiap kali pengguna mengetik URL atau menekan tombol di browser/aplikasi mobile, permintaan melewati DNS, koneksi TCP/TLS, dan beberapa lapisan server sebelum kembali sebagai respons. Memahami fondasi Client-Server dan jalur protokol ini membuatmu bisa melokalisasi apakah *bottleneck* ada di DNS, jaringan, enkripsi, proxy, aplikasi, atau database.

@@ -1,3 +1,15 @@
+---
+type: Playbook
+title: "12. Studi Kasus: Website Company Profile Profesional"
+description: Website company profile (korporat B2B, konsultan, agensi, atau tech studio) bertujuan membangun kredibilitas, kejelasan nilai jual, dan konversi lead—bukan kepadatan transaksi. Studi kasus ini membedah 10 komponen inti m
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 12. Studi Kasus: Website Company Profile Profesional
 
 Website *company profile* (korporat B2B, konsultan, agensi, atau *tech studio*) bertujuan membangun **kredibilitas, kejelasan nilai jual, dan konversi *lead***—bukan kepadatan transaksi. Studi kasus ini membedah **10 komponen inti** memakai *Ubiquitous Language* dari [11. Frontend Engineering](../11-frontend-engineering.md), [12. UI/UX Design & Hukum UX](../12-ui-ux-design-dan-hukum-ux.md), dan [18. Art Direction & Design Taste](../18-art-direction-dan-design-taste.md).

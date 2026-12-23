@@ -1,3 +1,15 @@
+---
+type: Playbook
+title: "11. Studi Kasus: Marketplace & SaaS Toko Online (Gaya Tokopedia / Shopify)"
+description: Studi kasus ini membedah 10 komponen inti pada platform marketplace dan SaaS toko online (sisi pembeli / storefront maupun penjual / seller center)—memadukan Ubiquitous Language dari 07. Security, 11. Frontend Engineerin
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 11. Studi Kasus: Marketplace & SaaS Toko Online (Gaya Tokopedia / Shopify)
 
 Studi kasus ini membedah **10 komponen inti** pada platform *marketplace* dan SaaS toko online (sisi **pembeli / storefront** maupun **penjual / seller center**)—memadukan *Ubiquitous Language* dari [07. Security](../07-security-dan-supply-chain.md), [11. Frontend Engineering](../11-frontend-engineering.md), [12. UI/UX Design & Hukum UX](../12-ui-ux-design-dan-hukum-ux.md), dan [18. Art Direction & Design Taste](../18-art-direction-dan-design-taste.md).

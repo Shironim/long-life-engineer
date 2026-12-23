@@ -1,3 +1,15 @@
+---
+type: Section Index
+title: Belajar System Design
+description: Pelajari cara kerja sistem dari satu request sampai desain yang dapat ditinjau lintas tim. Targetnya adalah menguasai teori yang dipakai dalam keputusan setingkat Staff Engineer, seperti merumuskan invariant, menilai kap
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # Belajar System Design
 
 Pelajari cara kerja sistem dari satu request sampai desain yang dapat ditinjau lintas tim. Targetnya adalah menguasai teori yang dipakai dalam keputusan setingkat Staff Engineer, seperti merumuskan invariant, menilai kapasitas, menjelaskan jaminan konsistensi, dan merancang pemulihan. Gunakan latihan dan capstone untuk menguji penalaran pada skenario dengan asumsi yang berubah.

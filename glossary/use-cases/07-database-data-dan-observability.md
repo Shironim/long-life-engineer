@@ -1,3 +1,15 @@
+---
+type: Playbook
+title: "07. Use Case: Database, Data Pipeline & Operasional Produksi"
+description: Skenario penggunaan istilah Database Engineering & Internals, Data Engineering & Analytics, OS, Concurrency & Runtime Systems, dan DevOps, Cloud, CI/CD & Observability.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 07. Use Case: Database, Data Pipeline & Operasional Produksi
 
 Skenario penggunaan istilah [Database Engineering & Internals](../04-database-engineering-dan-internals.md), [Data Engineering & Analytics](../05-data-engineering-dan-analytics.md), [OS, Concurrency & Runtime Systems](../09-os-concurrency-dan-runtime-systems.md), dan [DevOps, Cloud, CI/CD & Observability](../08-devops-cloud-dan-observability.md).

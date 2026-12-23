@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 20 — Bit Manipulation & Bitmask
+description: Bit Manipulation memproses data langsung di tingkat bit (0 dan 1) menggunakan operasi CPU tunggal (AND &, OR |, XOR ^, NOT ~, SHIFT << >>) dalam O(1), memungkinkan penyimpanan banyak boolean/izin secara super padat serta
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 20 — Bit Manipulation & Bitmask
 
 **Bit Manipulation** memproses data langsung di tingkat bit (`0` dan `1`) menggunakan operasi CPU tunggal (`AND &`, `OR |`, `XOR ^`, `NOT ~`, `SHIFT << >>`) dalam **`O(1)`**, memungkinkan penyimpanan banyak boolean/izin secara super padat serta perhitungan jaringan (IP/CIDR).

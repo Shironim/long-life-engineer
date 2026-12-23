@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 10 — Desain API (RESTful, Versioning & HTTP Status Codes)
+description: API (Application Programming Interface) adalah kontrak komunikasi formal antara client (frontend web, aplikasi mobile, atau layanan lain) dan backend. Desain API yang konsisten, stateless, dan akurat memakai semantik HTT
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 10 — Desain API (RESTful, Versioning & HTTP Status Codes)
 
 **API (*Application Programming Interface*)** adalah kontrak komunikasi formal antara *client* (frontend web, aplikasi mobile, atau layanan lain) dan *backend*. Desain API yang konsisten, *stateless*, dan akurat memakai semantik HTTP membuat integrasi lebih mudah diprediksi, aman terhadap perubahan versi, dan cepat di-debug saat terjadi kegagalan.

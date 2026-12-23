@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 02 — Builder Pattern
+description: Builder memisahkan proses konstruksi objek yang kompleks dari representasinya, sehingga objek dengan banyak opsi opsional dapat dirangkai langkah demi langkah secara terbaca dan aman.
+tags:
+  - design-pattern
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 02 — Builder Pattern
 
 **Builder** memisahkan proses konstruksi objek yang kompleks dari representasinya, sehingga objek dengan banyak opsi opsional dapat dirangkai langkah demi langkah secara terbaca dan aman.

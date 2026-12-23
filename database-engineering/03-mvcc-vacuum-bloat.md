@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 03 — MVCC, Snapshot Isolation & Vacuum
+description: Bagaimana database modern mengizinkan ribuan query SELECT berjalan lancar tanpa memblokir proses UPDATE atau DELETE di tabel yang sama? Jawabannya adalah MVCC (Multi-Version Concurrency Control).
+tags:
+  - database-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 03 — MVCC, Snapshot Isolation & Vacuum
 
 Bagaimana database modern mengizinkan ribuan query `SELECT` berjalan lancar tanpa memblokir proses `UPDATE` atau `DELETE` di tabel yang sama? Jawabannya adalah **MVCC (*Multi-Version Concurrency Control*)**.

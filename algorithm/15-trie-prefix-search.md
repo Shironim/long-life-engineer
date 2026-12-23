@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 15 — Trie (Prefix Tree)
+description: Trie (diucapkan "try") adalah struktur pohon di mana setiap node mewakili satu karakter (atau potongan string pada Radix Tree), sehingga pencarian kata dan pencocokan awalan (prefix matching) berjalan dalam waktu O(L)—di
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 15 — Trie (Prefix Tree)
 
 **Trie** (diucapkan *"try"*) adalah struktur pohon di mana setiap node mewakili **satu karakter** (atau potongan string pada *Radix Tree*), sehingga pencarian kata dan pencocokan awalan (*prefix matching*) berjalan dalam waktu **`O(L)`**—di mana `L` adalah panjang kata yang dicari, **tidak bergantung pada berapa juta kata yang tersimpan**.

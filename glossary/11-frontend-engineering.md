@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 11. Frontend Engineering
+description: "Istilah-istilah di domain ini membahas mekanisme teknis browser dan web runtime: strategi rendering, hidrasi, performa Core Web Vitals, alur data asinkron di client, penanganan konkurensi UI, serta teknik CSS responsif m"
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 11. Frontend Engineering
 
 Istilah-istilah di domain ini membahas **mekanisme teknis browser dan web runtime**: strategi rendering, hidrasi, performa *Core Web Vitals*, alur data asinkron di client, penanganan konkurensi UI, serta teknik CSS responsif modern.
@@ -187,3 +199,48 @@ Istilah-istilah di domain ini membahas **mekanisme teknis browser dan web runtim
 - **BiDi / RTL Mirroring Bug:** Memakai properti arah fisik (`left`/`right`, `pl-*`/`pr-*`) alih-alih properti logis (`start`/`end`, `ps-*`/`pe-*`) membuat layout pecah saat `dir="rtl"`.
 - **Manual Locale Formatting:** Merakit format angka, tanggal, atau mata uang secara manual (`"Rp " + value`) alih-alih memakai `Intl.NumberFormat` dan `Intl.DateTimeFormat`.
 - *Anti-pattern interaksi, aksesibilitas, dan alur UX* berada di [12. UI/UX Design, Visual Craft & Hukum UX](12-ui-ux-design-dan-hukum-ux.md#i-anti-pattern-failure-mode-uiux-a11y); *keamanan UI* (`Clickjacking`, `Reverse Tabnabbing`, `Sensitive Data in URL`) berada di [07. Security & Supply Chain](07-security-dan-supply-chain.md#keamanan-antarmuka-web-ui-security).
+
+---
+
+## State Ownership (URL vs Server Cache vs Local UI vs Global Store)
+
+- **Inti Konsep:** Disiplin menetapkan **satu pemilik sah** untuk setiap potongan state frontend agar tidak terjadi duplikasi sumber kebenaran: state yang perlu dibagikan/bookmark di **URL**, data dari API di **Server Cache (SWR/Query)**, interaksi komponen tunggal di **Local UI state**, dan state lintas fitur sejati (misal sesi auth) di **Global Store** (seperti Pinia).
+- **Konteks di Dunia Kerja:** *"Jangan salin daftar invoice dari hasil fetch ke store Pinia lalu filter manual di state lokal; taruh filter di URL query dan biarkan server cache jadi sumber kebenaran."*
+
+---
+
+## Non-Happy Route States & Runtime Payload Narrowing
+
+- **Inti Konsep:**
+  - **Non-Happy Route States:** Seluruh kondisi layar di luar jalur sukses yang wajib dirancang eksplisit pada setiap halaman: *skeleton/loading*, *empty state*, `401`/`403` (akses ditolak), `404` (tidak ditemukan), validasi `422` inline, serta `500`/`503` (gangguan server/jaringan).
+  - **Runtime Payload Narrowing:** Memvalidasi dan mempersempit tipe data respons API JSON saat runtime di batas klien (misal dengan decoder skema/type guard) alih-alih percaya penuh pada `as MyType` TypeScript yang hilang saat kompilasi.
+- **Konteks di Dunia Kerja:** *"Tambahkan runtime payload narrowing untuk respons RFC 9457 dari API agar klien tidak crash saat field `errors` bernilai null atau berubah bentuk."*
+
+---
+
+## Vue 3 Reactivity & Lifecycle Safety
+
+- **Inti Konsep:** Pola pencegahan bug spesifik ekosistem Vue 3 & Nuxt:
+  - **Reactivity Loss (`toRefs`):** Kehilangan ikatan reaktif akibat melakukan destructuring langsung pada `props` atau objek `reactive()` tanpa `toRefs()` / `storeToRefs()`.
+  - **Composable Lifecycle & Pinia/Router Teardown:** Setiap composable, store Pinia, atau router guard yang mendaftarkan `watcher`, `setInterval`, atau `event listener` wajib membersihkannya pada teardown (`onScopeDispose` / `onUnmounted`) agar tidak bocor saat perpindahan rute.
+  - **SSR/Nuxt Hydration Mismatch:** Perbedaan DOM antara render server dan klien akibat akses langsung ke `window`/`localStorage`, zona waktu berbeda, atau ID acak nondeterministik.
+
+---
+
+## `shadcn-vue`: `components.json`, Registry Preset, & Headless Primitive Composition
+
+- **Inti Konsep:** Konvensi arsitektur komponen UI berbasis kode sumber yang disalin ke repositori proyek:
+  - **`components.json`:** Berkas manifest konfigurasi lokal yang mengatur path alias, lokasi Tailwind CSS, base color, dan pustaka ikon.
+  - **Registry Preset:** Paket konfigurasi tema, token semantik, dan gaya komponen yang konsisten saat inisialisasi atau migrasi tampilan.
+  - **Headless Primitive Composition:** Memisahkan perilaku interaktif dan aksesibilitas (fokus, keyboard trap, ARIA dari Reka UI/Radix) dari gaya visual Tailwind agar kustomisasi tampilan tidak merusak semantik aksesibilitas.
+
+---
+
+## Soft Wrap / Line Wrapping (Word Wrap)
+
+- **Inti Konsep:** Perilaku tata letak CSS yang membungkus baris teks panjang secara otomatis agar mengikuti lebar kontainer tanpa memicu *horizontal scroll* atau memotong isi asli. Pada blok pra-format (`<pre><code>`), pola utamanya adalah memadukan:
+  - **`white-space: pre-wrap`:** Mempertahankan spasi dan baris baru (*newline*) asli, tetapi tetap membungkus baris panjang mengikuti lebar kontainer.
+  - **`overflow-wrap: break-word`:** Hanya memotong kata di tengah jika satu token utuh tanpa spasi (misal URL atau path panjang) melebihi lebar kontainer (lihat juga *Unbreakable Token Overflow* di atas).
+  - **`word-break: normal`:** Menjaga pemotongan kata tetap alami di batas spasi.
+- **Konteks di Dunia Kerja:** *"Aktifkan soft wrap (`white-space: pre-wrap; overflow-wrap: break-word;`) untuk blok prompt dan log teks panjang supaya tidak memicu horizontal scroll, tapi tetap biarkan `white-space: pre` untuk blok kode pemrograman."*
+- **Bedanya dengan Istilah Mirip:** Kebalikannya adalah **`white-space: pre` (*no-wrap* + *horizontal scroll*)** yang cocok untuk kode sumber agar indentasi dan perataan kolom tetap utuh; **soft wrap** bersifat murni visual sehingga tombol salin (`textContent`) tidak menyisipkan karakter *newline* palsu.

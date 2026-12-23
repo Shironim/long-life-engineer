@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 06 — Sorting Fundamentals
+description: Sorting mengurutkan elemen berdasarkan aturan perbandingan tertentu. Di dunia kerja, kamu hampir selalu memanggil .sort() bawaan bahasa—tetapi memahami kompleksitas O(n log n), stabilitas (stability), dan custom comparat
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 06 — Sorting Fundamentals
 
 **Sorting** mengurutkan elemen berdasarkan aturan perbandingan tertentu. Di dunia kerja, kamu hampir selalu memanggil `.sort()` bawaan bahasa—tetapi memahami **kompleksitas `O(n log n)`**, **stabilitas (*stability*)**, dan **custom comparator** mencegah bug halus di aplikasi.

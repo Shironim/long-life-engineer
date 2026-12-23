@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 04 — Change Data Capture (CDC)
+description: Bagaimana cara menyalin setiap perubahan data (INSERT, UPDATE, DELETE) dari database produksi (PostgreSQL/MySQL) ke Data Warehouse, Search Engine, atau Kafka secara near real-time tanpa membebani database produksi dengan
+tags:
+  - data-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 04 — Change Data Capture (CDC)
 
 Bagaimana cara menyalin setiap perubahan data (`INSERT`, `UPDATE`, `DELETE`) dari database produksi (PostgreSQL/MySQL) ke Data Warehouse, Search Engine, atau Kafka secara *near real-time* tanpa membebani database produksi dengan query `SELECT * WHERE updated_at > ...`?

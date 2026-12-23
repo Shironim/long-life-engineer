@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 24 — Monotonic Stack & Monotonic Queue
+description: Monotonic Stack dan Monotonic Queue (Deque) adalah pola algoritma yang menjaga elemen di dalam stack atau deque agar selalu terurut (monoton naik atau monoton turun). Pola ini memangkas pencarian tetangga terdekat yang l
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 24 — Monotonic Stack & Monotonic Queue
 
 **Monotonic Stack** dan **Monotonic Queue (Deque)** adalah pola algoritma yang menjaga elemen di dalam *stack* atau *deque* agar **selalu terurut** (monoton naik atau monoton turun). Pola ini memangkas pencarian tetangga terdekat yang lebih besar/kecil atau nilai ekstrem dalam *sliding window* dari `O(n²)` menjadi **`O(n)`**.

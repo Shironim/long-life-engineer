@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 03 — Object / Hash Map
+description: Hash Map (sering disebut Object/Map di JS/TS, dict di Python, map di Go) menyimpan pasangan key → value dan memungkinkan pencarian, penyisipan, serta penghapusan dalam waktu rata-rata O(1).
+tags:
+  - data-structure
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 03 — Object / Hash Map
 
 Hash Map (sering disebut `Object`/`Map` di JS/TS, `dict` di Python, `map` di Go) menyimpan pasangan **key → value** dan memungkinkan pencarian, penyisipan, serta penghapusan dalam waktu rata-rata **`O(1)`**.

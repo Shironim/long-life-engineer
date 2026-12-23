@@ -1,3 +1,15 @@
+---
+type: Case Study
+title: "01 — Studi Kasus: WhatsApp (Real-Time Messaging Skala Miliaran User)"
+description: WhatsApp melayani miliaran pengguna dengan ratusan miliar pesan per hari, menjaga latensi pengiriman sub-detik di jaringan seluler yang tidak stabil, tanpa menyimpan seluruh riwayat chat selamanya di server pusat.
+tags:
+  - study-case
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 01 — Studi Kasus: WhatsApp (Real-Time Messaging Skala Miliaran User)
 
 WhatsApp melayani miliaran pengguna dengan ratusan miliar pesan per hari, menjaga latensi pengiriman sub-detik di jaringan seluler yang tidak stabil, tanpa menyimpan seluruh riwayat chat selamanya di server pusat.

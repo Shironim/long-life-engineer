@@ -1,3 +1,15 @@
+---
+type: Case Study
+title: "03 — Studi Kasus: Gmail (Full-Text Search, Threading & Undo Send)"
+description: "Gmail harus menyimpan puluhan gigabyte arsip email per pengguna selama belasan tahun, menyaring miliaran email spam setiap hari, mengelompokkan balasan menjadi percakapan (thread), dan mengembalikan hasil pencarian dari "
+tags:
+  - study-case
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 03 — Studi Kasus: Gmail (Full-Text Search, Threading & Undo Send)
 
 Gmail harus menyimpan puluhan gigabyte arsip email per pengguna selama belasan tahun, menyaring miliaran email spam setiap hari, mengelompokkan balasan menjadi percakapan (*thread*), dan mengembalikan hasil pencarian dari ribuan email dalam `< 200 ms`.

@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 03 — Kombinatorik, Permutasi & Birthday Paradox
+description: Kombinatorik menghitung berapa banyak cara elemen dapat disusun (Permutasi, urutan berpengaruh) atau dipilih (Kombinasi, urutan tidak berpengaruh). Di rekayasa perangkat lunak, rumus ini dipakai untuk menghitung ruang ID
+tags:
+  - math
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 03 — Kombinatorik, Permutasi & Birthday Paradox
 
 **Kombinatorik** menghitung berapa banyak cara elemen dapat disusun (**Permutasi**, urutan berpengaruh) atau dipilih (**Kombinasi**, urutan tidak berpengaruh). Di rekayasa perangkat lunak, rumus ini dipakai untuk menghitung **ruang ID unik** dan mencegah **tabrakan (*collision*)**.

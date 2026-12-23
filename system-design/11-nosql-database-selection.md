@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 11 — Basis Data NoSQL & Pemilihan SQL vs. NoSQL
+description: Database relasional (SQL) seperti PostgreSQL sangat kuat untuk transaksi ACID dan relasi antar-tabel (lihat Database SQL & Indexing serta Transaksi, ACID & Locking). Namun, ketika struktur data sangat bervariasi atau vol
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 11 — Basis Data NoSQL & Pemilihan SQL vs. NoSQL
 
 Database relasional (SQL) seperti PostgreSQL sangat kuat untuk transaksi ACID dan relasi antar-tabel (lihat [Database SQL & Indexing](02-database-sql-indexing.md) serta [Transaksi, ACID & Locking](03-transactions-acid-locks.md)). Namun, ketika struktur data sangat bervariasi atau volume tulis (*write*) melampaui kapasitas satu node SQL, arsitek sistem perlu memahami **NoSQL** beserta kriteria objektif untuk memilihnya.

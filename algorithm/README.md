@@ -1,3 +1,15 @@
+---
+type: Section Index
+title: Algorithm (Algoritma & Pola Pemecahan Masalah)
+description: Algoritma adalah langkah-langkah logis untuk menyelesaikan masalah komputasi secara efisien. Di dunia kerja SWE, kamu jarang menulis algoritma sorting dari nol, tetapi pola berpikirnya (Binary Search, Sliding Window, BFS
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # Algorithm (Algoritma & Pola Pemecahan Masalah)
 
 Algoritma adalah langkah-langkah logis untuk menyelesaikan masalah komputasi secara efisien. Di dunia kerja SWE, kamu jarang menulis algoritma sorting dari nol, tetapi **pola berpikirnya** (*Binary Search*, *Sliding Window*, *BFS/DFS*, *Greedy*, *DP*) menentukan apakah fitur yang kamu buat tetap cepat saat data tumbuh 100x lipat atau justru membuat server kehabisan CPU.

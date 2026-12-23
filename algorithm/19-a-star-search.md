@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 19 — A (A-Star) Search
+description: A\ adalah pengembangan dari Dijkstra yang menambahkan fungsi heuristik h(node) (estimasi jarak ke tujuan) agar pencarian jalur terpendek langsung mengarah ke target, alih-alih menyebar ke segala arah.
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 19 — A* (A-Star) Search
 
 **A\*** adalah pengembangan dari [Dijkstra](13-shortest-path-dijkstra.md) yang menambahkan **fungsi heuristik `h(node)`** (estimasi jarak ke tujuan) agar pencarian jalur terpendek langsung mengarah ke target, alih-alih menyebar ke segala arah.

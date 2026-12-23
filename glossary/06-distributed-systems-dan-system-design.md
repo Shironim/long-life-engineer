@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 06. Distributed Systems & System Design
+description: Istilah-istilah di domain ini membahas arsitektur multi-node, penyimpanan & replikasi terdistribusi, pengiriman pesan, konsistensi & konsensus, serta pola ketahanan terhadap kegagalan parsial.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 06. Distributed Systems & System Design
 
 Istilah-istilah di domain ini membahas **arsitektur multi-node**, **penyimpanan & replikasi terdistribusi**, **pengiriman pesan**, **konsistensi & konsensus**, serta **pola ketahanan terhadap kegagalan parsial**.
@@ -56,7 +68,7 @@ Istilah-istilah di domain ini membahas **arsitektur multi-node**, **penyimpanan 
 - **Konteks di Dunia Kerja:** *"2PC itu blocking—kalau koordinator mati di tengah fase, semua node terkunci; untuk layanan lintas-domain sebaiknya pakai Saga."*
 
 ### Saga / Compensation Pattern
-- **Inti Konsep:** Pola pemulihan untuk proses lintas-modul/layanan tanpa *distributed lock*: proses dipecah menjadi transaksi lokal berurutan $S_1 \dots S_n$. Jika langkah $S_k$ gagal, jalankan aksi kompensasi (*undo*) untuk membatalkan efek $S_1 \dots S_{k-1}$.
+- **Inti Konsep:** Pola pemulihan untuk proses lintas-modul/layanan tanpa *distributed lock*: proses dipecah menjadi transaksi lokal berurutan $S_1 \dots S_n$. Jika langkah $S_k$ gagal, jalankan aksi kompensasi (*compensating action* / *undo*) untuk membatalkan efek $S_1 \dots S_{k-1}$.
   - **Choreography:** Tiap service bereaksi terhadap event service lain secara terdesentralisasi.
   - **Orchestration:** Satu koordinator pusat mengatur urutan langkah dan memicu kompensasi bila ada yang gagal.
 - **Bedanya dengan Istilah Mirip:** *Atomic Rollback* (di [04. Database Engineering & Internals](04-database-engineering-dan-internals.md)) berlaku di dalam satu transaksi DB ACID; *Saga* berlaku ketika efek sudah tersebar ke beberapa database atau API eksternal.

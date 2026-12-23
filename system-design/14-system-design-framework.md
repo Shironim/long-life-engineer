@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 14 — Kerangka Merancang System Design & Analisis Trade-offs
+description: Mengetahui cara kerja caching, load balancer, index SQL, atau message queue secara terpisah berbeda dengan merangkainya dari nol saat menghadapi kebutuhan sistem yang masih terbuka dan belum terdefinisi jelas. Karena sys
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 14 — Kerangka Merancang System Design & Analisis Trade-offs
 
 Mengetahui cara kerja *caching*, *load balancer*, *index SQL*, atau *message queue* secara terpisah berbeda dengan **merangkainya dari nol saat menghadapi kebutuhan sistem yang masih terbuka dan belum terdefinisi jelas**. Karena *system design* bersifat tidak deterministik (tidak ada satu jawaban tunggal yang mutlak benar), kemampuan yang paling membedakan engineer berpengalaman adalah **alur berpikir terstruktur** dan **kejelasan menjelaskan *trade-offs***.

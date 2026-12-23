@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 07 — Data Quality, Contracts & Lineage
+description: "Pipeline data yang berjalan hijau (status: SUCCESS) belum tentu menghasilkan data yang benar. Sering kali seorang backend engineer mengubah nama kolom atau tipe data di API/DB, lalu diam-diam merusak puluhan dashboard ke"
+tags:
+  - data-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 07 — Data Quality, Contracts & Lineage
 
 Pipeline data yang berjalan hijau (*status: SUCCESS*) belum tentu menghasilkan data yang benar. Sering kali seorang backend engineer mengubah nama kolom atau tipe data di API/DB, lalu diam-diam merusak puluhan dashboard keuangan keesokan paginya (*silent data corruption*).

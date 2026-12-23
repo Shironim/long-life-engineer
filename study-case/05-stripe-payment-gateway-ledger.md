@@ -1,3 +1,15 @@
+---
+type: Case Study
+title: "05 — Studi Kasus: Stripe / Payment Gateway & Double-Entry Ledger"
+description: Di sistem pembayaran (Stripe, Midtrans, Xendit), kebenaran data mutlak jauh lebih penting daripada kecepatan mentah. Kehilangan 1 transaksi, memotong kartu 2 kali, atau selisih Rp1 dalam pembukuan akan merusak kepercayaa
+tags:
+  - study-case
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 05 — Studi Kasus: Stripe / Payment Gateway & Double-Entry Ledger
 
 Di sistem pembayaran (Stripe, Midtrans, Xendit), **kebenaran data mutlak jauh lebih penting daripada kecepatan mentah**. Kehilangan 1 transaksi, memotong kartu 2 kali, atau selisih Rp1 dalam pembukuan akan merusak kepercayaan bisnis dan gagal audit keuangan.

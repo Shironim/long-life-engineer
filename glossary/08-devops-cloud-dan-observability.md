@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 08. DevOps, Cloud, CI/CD & Observability
+description: Istilah-istilah di domain ini membahas pipeline otomasi CI/CD, container & infrastruktur deklaratif, strategi rilis aman, health checks, observability, serta evaluasi insiden produksi.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 08. DevOps, Cloud, CI/CD & Observability
 
 Istilah-istilah di domain ini membahas **pipeline otomasi CI/CD**, **container & infrastruktur deklaratif**, **strategi rilis aman**, **health checks**, **observability**, serta **evaluasi insiden produksi**.
@@ -154,3 +166,72 @@ Istilah-istilah di domain ini membahas **pipeline otomasi CI/CD**, **container &
   - **RCA:** Proses menelusuri penyebab mendasar paling awal dari sebuah insiden produksi—bukan sekadar gejalanya.
   - **Blameless Postmortem:** Sesi dan dokumen evaluasi setelah insiden yang fokus memperbaiki **celah sistem, proses, dan pengaman (*guardrail*)**, bukan menyalahkan individu yang tidak sengaja menekan tombol salah.
 - **Konteks di Dunia Kerja:** *"Kenapa junior bisa langsung drop tabel produksi? Di postmortem kita bahas cara pasang proteksi izin dan backup otomatis, bukan menyalahkan orangnya."*
+
+---
+
+## Single Telemetry Facade & Log-Once Error Boundary
+
+- **Inti Konsep:**
+  - **Single Telemetry Facade:** Satu modul wrapper internal yang menjadi satu-satunya pintu pencatatan log, metrik, dan trace di seluruh aplikasi—melarang `console.log`, `fmt.Println`, `print`, `dd()`, atau inisialisasi logger yang terpencar di berbagai file.
+  - **Log-Once Error Boundary:** Aturan agar sebuah error hanya dicatat **satu kali** (lengkap dengan konteks dan stack/trace) di batas penanganan atas (*error boundary*), sementara lapisan bawah cukup membungkus dan meneruskannya ke atas agar log tidak berisik dan terduplikasi.
+- **Konteks di Dunia Kerja:** *"Hapus `fmt.Println` di service layer dan kembalikan error dengan `%w`; pencatatan cukup satu kali lewat telemetry facade di HTTP error boundary."*
+
+---
+
+## W3C `traceparent` & OpenTelemetry Semantic Conventions
+
+- **Inti Konsep:** Standar interoperabilitas *distributed tracing* dan penamaan atribut telemetri: header HTTP **`traceparent`** (standar W3C) meneruskan `trace_id` dan `span_id` lintas layanan/browser-ke-backend, sedangkan **OpenTelemetry (OTel) Semantic Conventions** menstandarkan nama atribut terkini seperti `service.version`, `deployment.environment.name`, dan `code.function.name` (menggantikan atribut lama yang sudah *deprecated*).
+- **Konteks di Dunia Kerja:** *"Pastikan klien HTTP meneruskan header `traceparent` dan gunakan atribut `deployment.environment.name`, bukan atribut lama yang sudah deprecated."*
+
+---
+
+## State-Transition Lineage
+
+- **Inti Konsep:** Pola logging terstruktur yang merekam jejak perubahan status bisnis secara eksplisit—minimal memuat `entity.type`, `entity.id`, `operation.step`, `state.previous -> state.current`, serta indikator `transaction.rollback` bila gagal—agar manusia maupun AI agent dapat langsung memahami kronologi kegagalan tanpa menebak.
+- **Konteks di Dunia Kerja:** *"Tambahkan state-transition lineage pada alur pembayaran agar saat tiket nyangkut di status `menunggu_verifikasi`, kita langsung tahu langkah mana yang rollback."*
+
+---
+
+## RED/USE Metrics & Low-Cardinality Labels
+
+- **Inti Konsep:**
+  - **RED Method** *(untuk layanan/request)*: memantau **R**ate (RPS), **E**rrors (rasio gagal), dan **D**uration (latensi).
+  - **USE Method** *(untuk infrastruktur/resource)*: memantau **U**tilization (% terpakai), **S**aturation (antrean menunggu), dan **E**rrors.
+  - **Low-Cardinality Labels:** Membatasi label/tag metrik pada nilai berjumlah kecil dan terbatas (misal `http.route`, `status_class`, `method`)—dilarang menaruh ID unik (`user_id`, `order_id`, raw URL) ke label metrik karena memicu ledakan memori di backend time-series.
+- **Konteks di Dunia Kerja:** *"Jangan pasang `order_id` sebagai label metrik Prometheus; simpan ID ber-kardinalitas tinggi di log/trace, bukan di metrik RED."*
+
+---
+
+## Zero-Trust PII Redaction, Operational Alerting, Retention, Sampling, & Private Source Maps
+
+- **Inti Konsep:** Kelengkapan kesiapan produksi telemetri agar aman, hemat biaya, dan dapat ditindaklanjuti:
+  - **Zero-Trust PII Redaction:** Menyensor field sensitif (password, token, NIK, email, payload kartu) secara default di *telemetry facade* sebelum data keluar ke collector atau console.
+  - **Operational Alerting:** Alert yang lengkap memuat kondisi, ambang batas (*threshold*), pemilik (*owner*), tautan *runbook*, dan hasil uji nyala (*fire test*).
+  - **Retention, Sampling, & Access Control:** Kebijakan berapa lama log/trace disimpan, berapa persen traffic normal yang dicatat (*sampling*), dan siapa yang berhak membacanya.
+  - **Private Source Maps:** Mengunggah source map frontend ke error tracker privat saat build agar stack trace error produksi terbaca tanpa memublikasikan kode sumber ke browser pengguna.
+
+---
+
+## Least-Privilege Container & Pinned Image Digest
+
+- **Inti Konsep:** Standar pengerasan container agar meminimalkan ruang gerak penyerang jika terjadi kompromi: menjalankan proses sebagai user non-root (`USER appuser`), mengunci versi base image ke tag spesifik atau digest SHA-256 (*pinned image digest*, bukan `:latest`), filesystem `read_only: true`, `cap_drop: [ALL]`, `.dockerignore` ketat tanpa secret, `HEALTHCHECK`, batas CPU/memori, dan rotasi log (`max-size`/`max-file`).
+- **Konteks di Dunia Kerja:** *"Ganti `FROM node:alpine` ke tag ter-pin dan tambahkan user non-root serta `.dockerignore` agar `.env` tidak pernah ikut masuk ke layer Docker image."*
+
+---
+
+## Ingress Segmentation & Read-Only Live Triage
+
+- **Inti Konsep:**
+  - **Ingress Segmentation:** Memisahkan jaringan internal (database, Redis, metrics, panel admin) dari jaringan publik sehingga hanya reverse proxy/load balancer yang menerima trafik eksternal, bukan port `0.0.0.0` langsung dari service stateful.
+  - **Read-Only Live Triage:** Aturan keselamatan operasi di server produksi/live: mulai diagnosis dengan perintah baca saja (`status`, `logs`, `inspect`, query read-only) dan wajib meminta konfirmasi eksplisit sebelum menjalankan perintah mutasi, restart, atau penghapusan.
+- **Konteks di Dunia Kerja:** *"Saat investigasi lonjakan CPU di host produksi, lakukan read-only live triage dulu; jangan restart container sebelum mendapat persetujuan."*
+
+---
+
+## Off-Host Build, Zero Public Host Ports, & Zero-Downtime Deployment (ZDD)
+
+- **Inti Konsep:** Pola rilis container hemat resource dan aman untuk VPS produksi tunggal:
+  - **Off-Host Build:** Membangun Docker image di CI (misal GitHub Actions → **GHCR** dengan tag SHA 12 karakter, bukan `:latest`) lalu hanya menjalankan `docker compose pull` di server agar CPU/RAM produksi tidak terbebani proses kompilasi.
+  - **Zero Public Host Ports:** Tidak memetakan `ports:` publik maupun `container_name:` statis pada service produksi; trafik masuk lewat reverse proxy (`expose:` + jaringan internal `proxy`/`data`/`obs`) dengan **network alias unik** per aplikasi agar DNS antar-stack tidak bertabrakan.
+  - **Zero-Downtime Deployment (ZDD) & Anti-OOM:** Menjalankan dua replika berdampingan sementara saat pergantian (`docker rollout`), menyetel `AUTO_MIGRATE=false` saat runtime (migrasi dijalankan terpisah sebelum rollout), batas **anti-OOM** (`cpus`, `mem_limit`, `GOMEMLIMIT` / `max-old-space-size`), serta `/healthz` + `SIGTERM` graceful shutdown.
+- **Konteks di Dunia Kerja:** *"Pada arsitektur VPS-3, hapus `build:`, `ports:`, dan `container_name:` dari `compose.yml` produksi agar `docker rollout` berjalan tanpa downtime."*

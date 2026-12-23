@@ -1,3 +1,15 @@
+---
+type: Playbook
+title: "01. Use Case: UI/UX Design & Product Prompting"
+description: Skenario penggunaan kosakata UI/UX Design, Visual Craft & Hukum UX saat mengarahkan coding agent atau mereview desain antarmuka—mencakup estetika visual (UI) sekaligus kemudahan, kejelasan, pencegahan kesalahan, dan keny
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 01. Use Case: UI/UX Design & Product Prompting
 
 Skenario penggunaan kosakata [UI/UX Design, Visual Craft & Hukum UX](../12-ui-ux-design-dan-hukum-ux.md) saat mengarahkan coding agent atau mereview desain antarmuka—mencakup **estetika visual (UI)** sekaligus **kemudahan, kejelasan, pencegahan kesalahan, dan kenyamanan pengguna (UX)**.

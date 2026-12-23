@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 22 — Quickselect & Binary Search on Answer
+description: "Dua teknik lanjutan yang sangat sering dipakai di sistem produksi: 1. Quickselect: Menemukan elemen ke-k terkecil/terbesar (seperti median atau p95/p99 latensi) dalam O(n) rata-rata tanpa harus menyortir seluruh array (O"
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 22 — Quickselect & Binary Search on Answer
 
 Dua teknik lanjutan yang sangat sering dipakai di sistem produksi:

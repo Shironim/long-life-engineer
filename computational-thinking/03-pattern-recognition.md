@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 03 — Pattern Recognition (Pengenalan Pola)
+description: Pattern Recognition adalah kemampuan mengidentifikasi kesamaan struktur, keteraturan frekuensi, hubungan sebab-akibat, serta penyimpangan (anomali) di antara berbagai masalah, data, atau kejadian.
+tags:
+  - computational-thinking
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 03 — Pattern Recognition (Pengenalan Pola)
 
 **Pattern Recognition** adalah kemampuan mengidentifikasi **kesamaan struktur, keteraturan frekuensi, hubungan sebab-akibat, serta penyimpangan (*anomali*)** di antara berbagai masalah, data, atau kejadian.

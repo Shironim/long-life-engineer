@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 01 — OS, Virtual Memory & CPU Cache Locality
+description: Kode yang memiliki kompleksitas O(n) di atas kertas bisa berjalan 10x lebih lambat di mesin nyata jika tidak memahami cara Operating System dan CPU Cache bekerja.
+tags:
+  - systems-concurrency-testing
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 01 — OS, Virtual Memory & CPU Cache Locality
 
 Kode yang memiliki kompleksitas `O(n)` di atas kertas bisa berjalan 10x lebih lambat di mesin nyata jika tidak memahami cara **Operating System** dan **CPU Cache** bekerja.

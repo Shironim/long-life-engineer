@@ -1,3 +1,15 @@
+---
+type: Playbook
+title: "04. Use Case: Game Feel & Interaksi Real-Time"
+description: Skenario penggunaan kosakata Game Dev, Netcode, dan Responsiveness agar aplikasi interaktif atau game terasa responsif dan mulus.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 04. Use Case: Game Feel & Interaksi Real-Time
 
 Skenario penggunaan kosakata Game Dev, Netcode, dan Responsiveness agar aplikasi interaktif atau game terasa responsif dan mulus.

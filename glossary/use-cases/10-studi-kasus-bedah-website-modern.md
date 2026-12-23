@@ -1,3 +1,15 @@
+---
+type: Playbook
+title: "10. Studi Kasus: Bedah Lengkap Komponen Website Modern Profesional"
+description: Satu halaman website profesional (misal SaaS, dashboard, atau dokumentasi teknis bergaya Linear / Vercel / Stripe) tersusun dari banyak komponen. Dokumen ini membedah 10 komponen inti secara urut dari kerangka luar hingg
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 10. Studi Kasus: Bedah Lengkap Komponen Website Modern Profesional
 
 Satu halaman website profesional (misal SaaS, dashboard, atau dokumentasi teknis bergaya Linear / Vercel / Stripe) tersusun dari banyak komponen. Dokumen ini membedah **10 komponen inti** secara urut dari kerangka luar hingga sentuhan akhir—lengkap dengan prompt *sebelum vs sesudah* dan **contoh spesifikasi/kode ringkas** menggunakan *Ubiquitous Language* dari [11. Frontend Engineering](../11-frontend-engineering.md), [12. UI/UX Design & Hukum UX](../12-ui-ux-design-dan-hukum-ux.md), dan [18. Art Direction & Design Taste](../18-art-direction-dan-design-taste.md).

@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 17 — Model konsistensi, CAP, dan konsensus
+description: Setelah pelajaran ini, kamu bisa menulis jaminan yang dapat diuji, menunjukkan riwayat operasi yang melanggarnya, dan menjelaskan mengapa sistem kadang menolak operasi saat jaringan terputus.
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 17 — Model konsistensi, CAP, dan konsensus
 
 Setelah pelajaran ini, kamu bisa menulis jaminan yang dapat diuji, menunjukkan riwayat operasi yang melanggarnya, dan menjelaskan mengapa sistem kadang menolak operasi saat jaringan terputus.

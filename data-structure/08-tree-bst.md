@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 08 — Tree & Binary Search Tree (BST)
+description: "Tree adalah struktur data hierarkis yang terdiri dari node-node terhubung tanpa siklus (punya satu root di puncak, parent, dan children). Binary Search Tree (BST) adalah jenis khusus di mana setiap node punya maksimal 2 "
+tags:
+  - data-structure
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 08 — Tree & Binary Search Tree (BST)
 
 Tree adalah struktur data **hierarkis** yang terdiri dari node-node terhubung tanpa siklus (punya satu `root` di puncak, `parent`, dan `children`). **Binary Search Tree (BST)** adalah jenis khusus di mana setiap node punya maksimal 2 anak dan memenuhi aturan urutan: semua nilai di sub-pohon kiri `< node.val <` semua nilai di sub-pohon kanan.

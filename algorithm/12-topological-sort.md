@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 12 — Topological Sort
+description: Topological Sort mengurutkan node-node dalam DAG (Directed Acyclic Graph) menjadi urutan linear sedemikian rupa sehingga untuk setiap edge berarah A -> B (A harus selesai sebelum B), node A selalu muncul sebelum B.
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 12 — Topological Sort
 
 **Topological Sort** mengurutkan node-node dalam **DAG (*Directed Acyclic Graph*)** menjadi urutan linear sedemikian rupa sehingga untuk setiap edge berarah `A -> B` (*A harus selesai sebelum B*), node `A` selalu muncul sebelum `B`.

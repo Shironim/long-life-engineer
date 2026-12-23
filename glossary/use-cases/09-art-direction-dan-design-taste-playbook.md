@@ -1,3 +1,15 @@
+---
+type: Playbook
+title: "09. Use Case: Art Direction & Design Taste Playbook"
+description: Skenario penggunaan kosakata Art Direction, Komposisi & Design Taste saat mengarahkan coding agent agar hasil UI terasa disengaja, berkarakter, dan setara kualitas editorial—bukan generic template look.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 09. Use Case: Art Direction & Design Taste Playbook
 
 Skenario penggunaan kosakata [Art Direction, Komposisi & Design Taste](../18-art-direction-dan-design-taste.md) saat mengarahkan coding agent agar hasil UI terasa **disengaja, berkarakter, dan setara kualitas editorial**—bukan *generic template look*.

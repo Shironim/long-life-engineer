@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 04 — Abstraction (Abstraksi)
+description: Abstraction adalah proses menyaring dan menyembunyikan detail yang tidak relevan untuk tujuan saat ini, sambil mempertahankan esensi, aturan penting (invariants), dan kontrak antarmuka yang benar-benar menentukan keputus
+tags:
+  - computational-thinking
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 04 — Abstraction (Abstraksi)
 
 **Abstraction** adalah proses **menyaring dan menyembunyikan detail yang tidak relevan untuk tujuan saat ini, sambil mempertahankan esensi, aturan penting (*invariants*), dan kontrak antarmuka yang benar-benar menentukan keputusan atau perilaku sistem**.

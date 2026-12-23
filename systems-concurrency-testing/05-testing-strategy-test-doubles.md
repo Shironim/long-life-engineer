@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 05 — Testing Strategy & Test Doubles
+description: Tes yang baik bukan tentang mengejar 100% code coverage dengan mengetes detail implementasi internal—melainkan memberi kepercayaan tinggi bahwa perilaku sistem benar dan aman saat di-refactor.
+tags:
+  - systems-concurrency-testing
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 05 — Testing Strategy & Test Doubles
 
 Tes yang baik bukan tentang mengejar 100% *code coverage* dengan mengetes detail implementasi internal—melainkan memberi **kepercayaan tinggi bahwa perilaku sistem benar** dan **aman saat di-refactor**.

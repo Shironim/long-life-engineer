@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 08 — State Pattern & State Machine
+description: State Machine memodelkan secara eksplisit daftar status yang sah, event yang memicu perpindahan, dan transisi mana yang diizinkan—mencegah objek masuk ke status mustahil (misalnya pesanan yang sudah CANCELLED tiba-tiba b
+tags:
+  - design-pattern
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 08 — State Pattern & State Machine
 
 **State Machine** memodelkan secara eksplisit **daftar status yang sah**, **event yang memicu perpindahan**, dan **transisi mana yang diizinkan**—mencegah objek masuk ke status mustahil (misalnya pesanan yang sudah `CANCELLED` tiba-tiba berubah menjadi `SHIPPED`).

@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: "24 — Capstone: merancang dan mengoperasikan URL shortener"
+description: Pengguna membuat tautan pendek, misalnya https://s.example/m7Q2. Ketika orang lain membukanya, aplikasi mencari tujuan untuk kode m7Q2 lalu mengirim respons redirect. Versi pertama cukup dengan satu aplikasi dan satu dat
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 24 — Capstone: merancang dan mengoperasikan URL shortener
 
 Pengguna membuat tautan pendek, misalnya `https://s.example/m7Q2`. Ketika orang lain membukanya, aplikasi mencari tujuan untuk kode `m7Q2` lalu mengirim respons redirect. Versi pertama cukup dengan satu aplikasi dan satu database. Keduanya bisa satu mesin untuk latihan, atau terpisah sesuai kebutuhan operasional.

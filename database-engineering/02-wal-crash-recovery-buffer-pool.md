@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 02 — WAL, Crash Recovery & Buffer Pool
+description: Mengapa menulis 1 baris ke database tidak langsung menulis seluruh file tabel ke disk, namun data tetap aman jika listrik mati mendadak? Jawabannya terletak pada kombinasi Buffer Pool (cache halaman di RAM) dan Write-Ahe
+tags:
+  - database-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 02 — WAL, Crash Recovery & Buffer Pool
 
 Mengapa menulis 1 baris ke database tidak langsung menulis seluruh file tabel ke disk, namun data tetap aman jika listrik mati mendadak? Jawabannya terletak pada kombinasi **Buffer Pool** (cache halaman di RAM) dan **Write-Ahead Log (WAL)**.

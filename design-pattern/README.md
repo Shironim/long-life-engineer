@@ -1,3 +1,15 @@
+---
+type: Section Index
+title: Design Pattern (Pola Desain Perangkat Lunak)
+description: Design Pattern adalah solusi arsitektural tingkat kode yang sudah teruji untuk masalah desain yang sering berulang—seperti bagaimana mengganti algoritma bisnis tanpa merusak pemanggil, membungkus API pihak ketiga yang be
+tags:
+  - design-pattern
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # Design Pattern (Pola Desain Perangkat Lunak)
 
 Design Pattern adalah **solusi arsitektural tingkat kode** yang sudah teruji untuk masalah desain yang sering berulang—seperti bagaimana mengganti algoritma bisnis tanpa merusak pemanggil, membungkus API pihak ketiga yang berantakan, atau mengelola transisi status agar tidak menjadi `if/else` raksasa.

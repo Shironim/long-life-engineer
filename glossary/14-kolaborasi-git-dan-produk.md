@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 14. Kolaborasi, Git & Produk
+description: Istilah-istilah di domain ini adalah bahasa kerja tim engineering sehari-hari pada version control Git, code review, dokumentasi keputusan teknis, dan pengambilan keputusan produk/delivery.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 14. Kolaborasi, Git & Produk
 
 Istilah-istilah di domain ini adalah bahasa kerja tim engineering sehari-hari pada **version control Git**, **code review**, **dokumentasi keputusan teknis**, dan **pengambilan keputusan produk/delivery**.
@@ -43,6 +55,13 @@ Istilah-istilah di domain ini adalah bahasa kerja tim engineering sehari-hari pa
   - **ADR:** Catatan singkat permanen di repositori yang mendokumentasikan **keputusan arsitektur penting**, konteks masalahnya, opsi yang dipertimbangkan, serta konsekuensinya—agar developer 2 tahun lagi tahu *kenapa* dulu memilih X.
 - **Konteks di Dunia Kerja:** *"Karena perubahan ini berdampak ke lintas tim, tolong tulis RFC singkat dulu sebelum implementasi."*
 
+### Atomic Commit, Dependency Ordering, & Build-Safe Staging
+- **Inti Konsep:** Disiplin menyusun riwayat Git menjadi commit kecil yang masing-masing **berdiri sendiri dan aman di-build** (*build-safe*), diurutkan menurut ketergantungan (misal skema/kontrak → implementasi inti → integrasi UI → test), menggunakan path staging eksplisit (bukan `git add -A`) agar `git bisect` dan `git revert` mudah dilakukan.
+- **Konteks di Dunia Kerja:** *"Pecah perubahan di working tree jadi 3 atomic commit berurutan berdasarkan dependensi dan pastikan tiap commit lolos build."*
+
+### Runbook
+- **Inti Konsep:** Panduan operasional langkah demi langkah yang siap dijalankan oleh engineer *on-call* saat terjadi insiden atau tugas rutin produksi (pemulihan layanan, rotasi secret, rollback migrasi, investigasi alert), lengkap dengan perintah verifikasi dan kriteria eskalasi.
+
 ---
 
 ## B. Produk & Delivery
@@ -59,3 +78,10 @@ Istilah-istilah di domain ini adalah bahasa kerja tim engineering sehari-hari pa
   - **Scope Creep:** Bertambahnya permintaan fitur atau detail di tengah jalan secara perlahan tanpa penyesuaian tenggat waktu atau sumber daya, hingga proyek molor.
   - **Trade-off:** Kesadaran bahwa dalam rekayasa perangkat lunak hampir tidak ada solusi sempurna—memilih keunggulan di satu sisi (misal kecepatan pengembangan atau konsistensi ketat) sering mengorbankan sisi lain (misal performa atau fleksibilitas).
 - **Konteks di Dunia Kerja:** *"Permintaan ekspor Excel ini masuk scope creep; kita masukkan ke fase 2 saja."* atau *"Trade-off pakai NoSQL di sini adalah kita kehilangan join yang mudah, tapi dapat write throughput tinggi."*
+
+### Scope Cutting, UX Friction, North Star & Guardrail Metrics, & Read-Only Product Brief
+- **Inti Konsep:** Perangkat disiplin penemuan produk (*product discovery*) sebelum menulis kode:
+  - **Scope Cutting:** Memangkas secara sadar bagian fitur bernilai rendah (*over-engineering*) agar versi pertama fokus menyelesaikan masalah inti pengguna.
+  - **UX Friction:** Hambatan, kebingungan, atau langkah berlebih dalam alur pengguna nyata yang menurunkan penyelesaian tugas.
+  - **North Star Metric & Guardrail Metric:** Satu metrik utama pengukur keberhasilan nilai bisnis (*North Star*, misal transaksi selesai per hari) yang dijaga oleh metrik pagar pembatas (*Guardrail*, misal error rate checkout dan waktu proses kasir) agar optimasi satu metrik tidak merusak pengalaman lain.
+  - **Read-Only Product Brief:** Dokumen keputusan produk yang disusun melalui eksplorasi codebase tanpa mengubah satu baris kode aplikasi.

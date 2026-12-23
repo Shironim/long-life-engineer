@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 01 — Big-O Complexity
+description: Notasi Big-O mengukur bagaimana waktu eksekusi (Time Complexity) atau penggunaan memori (Space Complexity) bertambah seiring membesarnya ukuran input n—bukan mengukur durasi dalam milidetik secara absolut.
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 01 — Big-O Complexity
 
 Notasi **Big-O** mengukur **bagaimana waktu eksekusi (*Time Complexity*) atau penggunaan memori (*Space Complexity*) bertambah seiring membesarnya ukuran input `n`**—bukan mengukur durasi dalam milidetik secara absolut.

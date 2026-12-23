@@ -1,3 +1,15 @@
+---
+type: Glossary Domain
+title: 07. Security & Supply Chain
+description: Istilah-istilah di domain ini membahas kontrol akses aplikasi, perlindungan kredensial, pemindaian kerentanan kode/dependensi/infrastruktur, serta integritas rantai pasok perangkat lunak (supply-chain integrity).
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 07. Security & Supply Chain
 
 Istilah-istilah di domain ini membahas **kontrol akses aplikasi**, **perlindungan kredensial**, **pemindaian kerentanan kode/dependensi/infrastruktur**, serta **integritas rantai pasok perangkat lunak (*supply-chain integrity*)**.
@@ -93,3 +105,50 @@ Istilah-istilah di domain ini membahas **kontrol akses aplikasi**, **perlindunga
 - **Clickjacking (*UI Redressing*):** Teknik serangan di mana halaman target disematkan di dalam `<iframe>` transparan di atas halaman jebakan agar pengguna tanpa sadar mengeklik tombol sensitif. *Mitigasi:* kirim header HTTP `Content-Security-Policy: frame-ancestors 'none'` (atau `'self'`) dan `X-Frame-Options: DENY`.
 - **Reverse Tabnabbing (`window.opener`):** Celah pada tautan eksternal `target="_blank"` di browser/konteks lama ketika tab baru bisa mengubah alamat tab asal melalui `window.opener`. *Mitigasi:* selalu sertakan `rel="noopener noreferrer"` pada tautan eksternal tab baru.
 - **Sensitive Data in URL & Salah Atribut `autocomplete`:** Menaruh token, OTP, password, atau PII di query string URL membuatnya tersimpan di riwayat browser, log proxy, dan header `Referer`. Pada form sensitif, gunakan `autocomplete` yang tepat (`current-password`, `new-password`, `one-time-code`) dan kirim data rahasia lewat body `POST`, bukan URL.
+
+---
+
+## Deny-by-Default & Trust Boundary
+
+- **Inti Konsep:**
+  - **Deny-by-Default:** Kebijakan otorisasi yang menolak seluruh akses secara bawaan kecuali terdapat izin eksplisit yang lolos pemeriksaan di sisi server.
+  - **Trust Boundary:** Batas tegas tempat data berpindah dari zona tidak tepercaya (input browser, query param, webhook eksternal, output LLM) menuju zona tepercaya (state inti, database, internal RPC); seluruh input wajib divalidasi, di-parse, dan diotorisasi tepat saat melintasi batas ini.
+- **Konteks di Dunia Kerja:** *"Role baru jangan otomatis mewarisi akses endpoint admin—terapkan deny-by-default dan verifikasi ulang hak akses di trust boundary server."*
+
+---
+
+## Risk-Tiered Security Baseline (Prevent, Limit, Detect, Recover)
+
+- **Inti Konsep:** Pengelompokan tingkat kontrol keamanan berdasarkan risiko data (**Low / Medium / High**) lalu meninjau pertahanan dalam empat lapis: **Prevent** (mencegah eksploit lewat authz, parameterized query, validasi), **Limit** (membatasi dampak lewat rate limit, least privilege, quota), **Detect** (mencatat event keamanan tanpa membocorkan PII/secret), dan **Recover** (rollback, rotasi kunci, PITR).
+- **Konteks di Dunia Kerja:** *"Untuk fitur perubahan rekening bank (High risk), kita tidak cukup di lapis Prevent—pastikan ada limit harian, audit event di Detect, dan prosedur pembekuan akun di Recover."*
+
+---
+
+## Business-Logic Abuse
+
+- **Inti Konsep:** Eksploitasi alur bisnis yang sah secara sintaksis dan lolos filter keamanan teknis biasa (misal tidak ada SQLi/XSS), seperti memakai kupon berkali-kali lewat *race condition*, mengirim kuantitas negatif, melewati tahap pembayaran, atau menyalahgunakan fitur *password reset*.
+- **Konteks di Dunia Kerja:** *"Endpoint checkout lolos SAST, tapi masih rentan business-logic abuse karena tidak membatasi klaim voucher per user dalam transaksi terkunci."*
+
+---
+
+## Parameterized Query & Output Encoding
+
+- **Inti Konsep:** Dua pertahanan dasar terhadap serangan injeksi: **Parameterized Query** memisahkan struktur perintah SQL dari nilai input pengguna (mencegah SQL Injection), sedangkan **Output Encoding** mengonversi karakter spesial sebelum dirender ke konteks HTML/JS/atribut (mencegah XSS).
+- **Konteks di Dunia Kerja:** *"Jangan merakit SQL dengan string interpolation atau menyuntikkan input user ke `v-html` tanpa sanitasi; pakai parameterized query dan output encoding."*
+
+---
+
+## SSRF (Server-Side Request Forgery)
+
+- **Inti Konsep:** Kerentanan ketika server melakukan permintaan HTTP keluar ke URL yang dikendalikan pengguna tanpa pembatasan *allowlist*, IP privat, maupun endpoint metadata cloud (`169.254.169.254`), sehingga penyerang dapat memindai jaringan internal atau mencuri kredensial instance.
+- **Konteks di Dunia Kerja:** *"Fitur import gambar dari URL wajib memblokir loopback, range IP privat RFC 1918, dan link-local setelah resolusi DNS untuk menutup SSRF."*
+
+---
+
+## Vulnerability Triage: `confirmed` vs `needs_validation`, Minimal Source Fix, & Coverage Ledger
+
+- **Inti Konsep:** Disiplin pelaporan audit keamanan agar bebas tebakan dan *false positive*:
+  - **Vulnerability Class & `confirmed` vs `needs_validation`:** Mengelompokkan temuan berdasarkan kelas kerentanan dan menandai `confirmed` hanya bila jalur eksploit terbukti di kode/runtime, atau `needs_validation` bila masih memerlukan konfirmasi konfigurasi/lingkungan eksternal.
+  - **Minimal Source Fix:** Perbaikan terkecil di akar sumber kerentanan tanpa merombak arsitektur yang tidak relevan.
+  - **Coverage Ledger:** Daftar eksplisit modul, endpoint, dan area yang **sudah diaudit** maupun **belum tercakup** selama sesi audit agar tidak ada titik buta yang tersembunyi.
+- **Konteks di Dunia Kerja:** *"Jangan laporkan temuan spekulatif sebagai critical; tandai sebagai `needs_validation` dan cantumkan di coverage ledger area webhook yang belum sempat diperiksa."*

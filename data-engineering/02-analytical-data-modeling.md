@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 02 — Analytical Data Modeling (Star Schema & SCD)
+description: Struktur tabel yang dinormalisasi penuh (3NF) sangat bagus untuk mencegah anomali tulis di OLTP, tetapi menyiksa untuk analitik karena setiap laporan membutuhkan puluhan JOIN. Di Data Warehouse, kita memodelkan data meng
+tags:
+  - data-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 02 — Analytical Data Modeling (Star Schema & SCD)
 
 Struktur tabel yang dinormalisasi penuh (*3NF*) sangat bagus untuk mencegah anomali tulis di OLTP, tetapi menyiksa untuk analitik karena setiap laporan membutuhkan puluhan `JOIN`. Di Data Warehouse, kita memodelkan data menggunakan **Dimensional Modeling (Star Schema)**.

@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 25 — Knapsack & Pola DP Lanjutan
+description: Knapsack adalah keluarga pola Dynamic Programming untuk masalah pemilihan kombinasi optimal di bawah batas kapasitas tertentu (berat, anggaran, waktu, atau kuota memori). Menguasai variasi Knapsack membuka solusi untuk p
+tags:
+  - algorithm
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 25 — Knapsack & Pola DP Lanjutan
 
 **Knapsack** adalah keluarga pola *Dynamic Programming* untuk masalah **pemilihan kombinasi optimal di bawah batas kapasitas tertentu** (berat, anggaran, waktu, atau kuota memori). Menguasai variasi Knapsack membuka solusi untuk puluhan masalah optimasi sumber daya.

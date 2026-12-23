@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 02 — Database SQL & Indexing
+description: "Database relasional (PostgreSQL, MySQL) adalah sumber kebenaran (Source of Truth) utama bagi hampir semua aplikasi bisnis. Performa database sangat jarang dibatasi oleh kecepatan CPU mentah—90% kasus lambat berasal dari "
+tags:
+  - system-design
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 02 — Database SQL & Indexing
 
 Database relasional (PostgreSQL, MySQL) adalah sumber kebenaran (*Source of Truth*) utama bagi hampir semua aplikasi bisnis. Performa database sangat jarang dibatasi oleh kecepatan CPU mentah—90% kasus lambat berasal dari **tidak adanya Index yang tepat** atau **pola query N+1**.

@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 05 — Connection Pooling & Concurrency Control
+description: Membuka ribuan koneksi langsung ke database relasional seperti PostgreSQL tidak membuat sistem lebih cepat—justru sering membuat CPU server habis hanya untuk context switching dan manajemen memori per koneksi.
+tags:
+  - database-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 05 — Connection Pooling & Concurrency Control
 
 Membuka ribuan koneksi langsung ke database relasional seperti PostgreSQL tidak membuat sistem lebih cepat—justru sering membuat CPU server habis hanya untuk *context switching* dan manajemen memori per koneksi.

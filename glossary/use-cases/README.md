@@ -1,3 +1,15 @@
+---
+type: Playbook
+title: Use Cases & Playbook Pemanfaatan Istilah
+description: Kumpulan skenario nyata cara menggunakan istilah teknis dari glosarium untuk mengarahkan coding agent, melakukan code/design review, dan berdiskusi arsitektur dengan presisi tinggi.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # Use Cases & Playbook Pemanfaatan Istilah
 
 Kumpulan skenario nyata cara menggunakan istilah teknis dari glosarium untuk **mengarahkan coding agent**, **melakukan code/design review**, dan **berdiskusi arsitektur** dengan presisi tinggi.

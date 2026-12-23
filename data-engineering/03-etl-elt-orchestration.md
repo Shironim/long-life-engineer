@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 03 — ETL vs ELT & Pipeline Orchestration
+description: "Memindahkan data dari sumber mentah ke Data Warehouse membutuhkan orkestrasi yang andal. Dua paradigma utamanya adalah ETL dan ELT, dengan satu syarat mutlak di produksi: pipeline harus idempoten."
+tags:
+  - data-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 03 — ETL vs ELT & Pipeline Orchestration
 
 Memindahkan data dari sumber mentah ke Data Warehouse membutuhkan orkestrasi yang andal. Dua paradigma utamanya adalah **ETL** dan **ELT**, dengan satu syarat mutlak di produksi: **pipeline harus idempoten**.

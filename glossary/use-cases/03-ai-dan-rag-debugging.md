@@ -1,3 +1,15 @@
+---
+type: Playbook
+title: "03. Use Case: AI & RAG Debugging"
+description: Skenario penggunaan istilah AI Engineering saat membangun sistem RAG, AI agent, keamanan, dan evaluasi kualitas.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 03. Use Case: AI & RAG Debugging
 
 Skenario penggunaan istilah AI Engineering saat membangun sistem RAG, AI agent, keamanan, dan evaluasi kualitas.

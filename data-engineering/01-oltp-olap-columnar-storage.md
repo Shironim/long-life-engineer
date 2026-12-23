@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 01 — OLTP vs OLAP & Columnar Storage
+description: Mengapa menjalankan query analitik (SUM, GROUP BY jutaan baris) langsung di database produksi aplikasi sering membuat aplikasi ikut lambat—dan mengapa format penyimpanan Columnar seperti Apache Parquet jauh lebih cepat u
+tags:
+  - data-engineering
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 01 — OLTP vs OLAP & Columnar Storage
 
 Mengapa menjalankan query analitik (`SUM`, `GROUP BY` jutaan baris) langsung di database produksi aplikasi sering membuat aplikasi ikut lambat—dan mengapa format penyimpanan **Columnar** seperti **Apache Parquet** jauh lebih cepat untuk analitik?

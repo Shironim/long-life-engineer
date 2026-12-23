@@ -1,3 +1,15 @@
+---
+type: Case Study
+title: "02 — Studi Kasus: Discord (Triliunan Pesan, Guild Besar & RBAC)"
+description: Berbeda dengan WhatsApp yang fokus pada chat 1-on-1 dan grup kecil, Discord harus menangani satu Server (Guild) dengan ratusan ribu anggota online bersamaan di puluhan channel, plus menyimpan triliunan pesan riwayat perm
+tags:
+  - study-case
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 02 — Studi Kasus: Discord (Triliunan Pesan, Guild Besar & RBAC)
 
 Berbeda dengan WhatsApp yang fokus pada chat 1-on-1 dan grup kecil, **Discord** harus menangani satu *Server (Guild)* dengan **ratusan ribu anggota online bersamaan** di puluhan channel, plus menyimpan **triliunan pesan riwayat permanen** yang bisa di-scroll mundur bertahun-tahun.

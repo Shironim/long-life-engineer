@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 13 — Matriks, Transformasi 2D & Markov Chain
+description: Matriks adalah tabel angka 2D yang merepresentasikan transformasi ruang, tabel transisi probabilitas, atau filter konvolusi. Dalam source code, perkalian matriks menyederhanakan rangkaian rotasi/zoom menjadi satu operasi
+tags:
+  - math
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 13 — Matriks, Transformasi 2D & Markov Chain
 
 **Matriks** adalah tabel angka 2D yang merepresentasikan transformasi ruang, tabel transisi probabilitas, atau filter konvolusi. Dalam source code, perkalian matriks menyederhanakan rangkaian rotasi/zoom menjadi **satu operasi tunggal** dan menjadi dasar pemrosesan gambar serta prediksi alur user.

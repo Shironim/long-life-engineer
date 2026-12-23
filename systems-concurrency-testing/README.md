@@ -1,3 +1,15 @@
+---
+type: Section Index
+title: OS, Concurrency & Testing
+description: "Pilar ini melengkapi fondasi Software Engineering di level eksekusi kode dan runtime: bagaimana sistem operasi mengelola memori dan I/O, bagaimana menulis kode concurrent yang aman dari race condition dan deadlock, serta"
+tags:
+  - systems-concurrency-testing
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # OS, Concurrency & Testing
 
 Pilar ini melengkapi fondasi **Software Engineering** di level eksekusi kode dan runtime: bagaimana sistem operasi mengelola memori dan I/O, bagaimana menulis kode *concurrent* yang aman dari *race condition* dan *deadlock*, serta bagaimana memverifikasi kebenaran kode secara deterministik.

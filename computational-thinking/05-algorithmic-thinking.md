@@ -1,3 +1,15 @@
+---
+type: Learning Lesson
+title: 05 — Algorithmic Thinking (Berpikir Algoritmik)
+description: Algorithmic Thinking adalah kemampuan menyusun serangkaian instruksi yang eksplisit, terurut, deterministik, dan dapat diulang untuk mengubah input menjadi output yang diinginkan—lengkap dengan penanganan kondisi cabang,
+tags:
+  - computational-thinking
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 05 — Algorithmic Thinking (Berpikir Algoritmik)
 
 **Algorithmic Thinking** adalah kemampuan menyusun **serangkaian instruksi yang eksplisit, terurut, deterministik, dan dapat diulang** untuk mengubah input menjadi output yang diinginkan—lengkap dengan penanganan kondisi cabang, pengulangan, kondisi berhenti (*termination*), serta skenario pengecualian (*edge cases*).

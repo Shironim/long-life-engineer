@@ -1,3 +1,15 @@
+---
+type: Playbook
+title: "02. Use Case: Backend & Arsitektur"
+description: Skenario penggunaan istilah arsitektur kode, backend, dan sistem terdistribusi saat code review, diskusi RFC, atau merancang fitur produksi.
+tags:
+  - glossary
+status: active
+generated:
+  by: process:okf-bootstrap
+  at: 2026-12-23T23:53:00+07:00
+---
+
 # 02. Use Case: Backend & Arsitektur
 
 Skenario penggunaan istilah arsitektur kode, backend, dan sistem terdistribusi saat *code review*, diskusi RFC, atau merancang fitur produksi.
