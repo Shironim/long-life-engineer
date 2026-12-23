@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
-import { documentById, documentUrl } from '@/lib/content'
+import { sourceUrl } from '@/lib/content'
 import { getTrackLabel } from '@/lib/quiz-content'
 import type { QuizSessionAnswer, QuizTrack } from '@/lib/quiz-types'
 import { cn } from '@/lib/utils'
@@ -23,10 +23,12 @@ const emit = defineEmits<{
 }>()
 
 const total = computed(() => props.answers.length)
-const correctCount = computed(() => props.answers.filter(a => a.isCorrect).length)
-const accuracyPercent = computed(() => total.value ? Math.round((correctCount.value / total.value) * 100) : 0)
-const overconfidentMisses = computed(() => props.answers.filter(a => a.overconfidentMiss))
-const missedAnswers = computed(() => props.answers.filter(a => !a.isCorrect))
+const correctCount = computed(() => props.answers.filter((a) => a.isCorrect).length)
+const accuracyPercent = computed(() =>
+  total.value ? Math.round((correctCount.value / total.value) * 100) : 0,
+)
+const overconfidentMisses = computed(() => props.answers.filter((a) => a.overconfidentMiss))
+const missedAnswers = computed(() => props.answers.filter((a) => !a.isCorrect))
 
 const trackBreakdown = computed(() => {
   const map = new Map<QuizTrack, { track: QuizTrack; total: number; correct: number }>()
@@ -39,11 +41,6 @@ const trackBreakdown = computed(() => {
   return Array.from(map.values())
 })
 
-function sourceUrl(docId: string, anchor: string): string {
-  const doc = documentById.get(docId)
-  return doc ? `#${documentUrl(doc, anchor)}` : '#'
-}
-
 function confidenceLabel(val: QuizSessionAnswer['confidence']): string {
   if (val === 'high') return 'Tinggi'
   if (val === 'medium') return 'Sedang'
@@ -52,12 +49,17 @@ function confidenceLabel(val: QuizSessionAnswer['confidence']): string {
 </script>
 
 <template>
-  <section class="mx-auto mt-6 flex max-w-[820px] flex-col gap-5" aria-label="Ringkasan hasil sesi kuis">
+  <section
+    class="mx-auto mt-6 flex max-w-[820px] flex-col gap-5"
+    aria-label="Ringkasan hasil sesi kuis"
+  >
     <div class="flex flex-col gap-2">
       <span class="text-xs font-extrabold tracking-[0.16em] text-accent-foreground">
         SESI SELESAI · {{ modeLabel.toUpperCase() }}
       </span>
-      <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Ringkasan Recall &amp; Kalibrasi</h2>
+      <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">
+        Ringkasan Recall &amp; Kalibrasi
+      </h2>
       <p class="text-sm text-muted-foreground sm:text-base">
         Progres dan jadwal ulang setiap kartu sudah disimpan di browser ini.
       </p>
@@ -66,16 +68,31 @@ function confidenceLabel(val: QuizSessionAnswer['confidence']): string {
     <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
       <Card>
         <CardHeader class="gap-1">
-          <CardDescription class="text-xs font-bold tracking-wider uppercase">Akurasi Sesi</CardDescription>
-          <CardTitle class="text-3xl font-extrabold tracking-tight tabular-nums">{{ accuracyPercent }}%</CardTitle>
-          <p class="text-xs text-muted-foreground tabular-nums">{{ correctCount }} dari {{ total }} diingat / tepat</p>
+          <CardDescription class="text-xs font-bold tracking-wider uppercase"
+            >Akurasi Sesi</CardDescription
+          >
+          <CardTitle class="text-3xl font-extrabold tracking-tight tabular-nums"
+            >{{ accuracyPercent }}%</CardTitle
+          >
+          <p class="text-xs text-muted-foreground tabular-nums">
+            {{ correctCount }} dari {{ total }} diingat / tepat
+          </p>
         </CardHeader>
       </Card>
 
       <Card :class="cn(overconfidentMisses.length > 0 && 'border-warning-border bg-warning-soft')">
         <CardHeader class="gap-1">
-          <CardDescription class="text-xs font-bold tracking-wider uppercase">Overconfident Miss</CardDescription>
-          <CardTitle :class="cn('text-3xl font-extrabold tracking-tight tabular-nums', overconfidentMisses.length > 0 && 'text-warning')">
+          <CardDescription class="text-xs font-bold tracking-wider uppercase"
+            >Overconfident Miss</CardDescription
+          >
+          <CardTitle
+            :class="
+              cn(
+                'text-3xl font-extrabold tracking-tight tabular-nums',
+                overconfidentMisses.length > 0 && 'text-warning',
+              )
+            "
+          >
             {{ overconfidentMisses.length }}
           </CardTitle>
           <p class="text-xs text-muted-foreground">Yakin tinggi tetapi meleset</p>
@@ -84,8 +101,12 @@ function confidenceLabel(val: QuizSessionAnswer['confidence']): string {
 
       <Card>
         <CardHeader class="gap-1">
-          <CardDescription class="text-xs font-bold tracking-wider uppercase">Perlu Diulang Cepat</CardDescription>
-          <CardTitle class="text-3xl font-extrabold tracking-tight tabular-nums">{{ missedAnswers.length }}</CardTitle>
+          <CardDescription class="text-xs font-bold tracking-wider uppercase"
+            >Perlu Diulang Cepat</CardDescription
+          >
+          <CardTitle class="text-3xl font-extrabold tracking-tight tabular-nums">{{
+            missedAnswers.length
+          }}</CardTitle>
           <p class="text-xs text-muted-foreground">Dijadwalkan ulang besok (1 hari)</p>
         </CardHeader>
       </Card>
@@ -95,7 +116,8 @@ function confidenceLabel(val: QuizSessionAnswer['confidence']): string {
       <AlertTriangle aria-hidden="true" />
       <AlertTitle>Titik buta terdeteksi</AlertTitle>
       <AlertDescription>
-        Ditemukan {{ overconfidentMisses.length }} titik buta (<em>illusion of competence</em>). Tinjau ulang bagian materi terkait sebelum sesi berikutnya.
+        Ditemukan {{ overconfidentMisses.length }} titik buta (<em>illusion of competence</em>).
+        Tinjau ulang bagian materi terkait sebelum sesi berikutnya.
       </AlertDescription>
     </Alert>
 
@@ -111,7 +133,9 @@ function confidenceLabel(val: QuizSessionAnswer['confidence']): string {
         >
           <span class="truncate text-foreground">{{ getTrackLabel(item.track) }}</span>
           <Progress :model-value="Math.round((item.correct / item.total) * 100)" />
-          <strong class="text-right font-bold tabular-nums">{{ item.correct }}/{{ item.total }}</strong>
+          <strong class="text-right font-bold tabular-nums"
+            >{{ item.correct }}/{{ item.total }}</strong
+          >
         </div>
       </CardContent>
     </Card>
@@ -119,7 +143,11 @@ function confidenceLabel(val: QuizSessionAnswer['confidence']): string {
     <Card>
       <CardHeader>
         <CardTitle class="text-base">
-          {{ missedAnswers.length ? 'Daftar Konsep untuk Ditinjau Ulang' : 'Semua Kartu Sesi Ini Berhasil Diingat' }}
+          {{
+            missedAnswers.length
+              ? 'Daftar Konsep untuk Ditinjau Ulang'
+              : 'Semua Kartu Sesi Ini Berhasil Diingat'
+          }}
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -136,13 +164,22 @@ function confidenceLabel(val: QuizSessionAnswer['confidence']): string {
                 <Badge v-if="item.hintUsed" variant="warning">Pakai petunjuk</Badge>
                 <Badge v-if="item.overconfidentMiss" variant="danger">Overconfident</Badge>
               </div>
-              <p class="text-sm font-semibold leading-snug text-foreground">{{ item.question.prompt }}</p>
+              <p class="text-sm font-semibold leading-snug text-foreground">
+                {{ item.question.prompt }}
+              </p>
               <p class="text-xs text-muted-foreground">
-                Jadwal berikutnya: <strong class="font-semibold text-foreground tabular-nums">{{ item.nextIntervalDays }} hari</strong>
+                Jadwal berikutnya:
+                <strong class="font-semibold text-foreground tabular-nums"
+                  >{{ item.nextIntervalDays }} hari</strong
+                >
               </p>
             </div>
             <Button as-child variant="outline" size="sm">
-              <a :href="sourceUrl(item.question.docId, item.question.sectionAnchor)" target="_blank" rel="noopener noreferrer">
+              <a
+                :href="sourceUrl(item.question.docId, item.question.sectionAnchor)"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Buka materi
                 <ExternalLink data-icon="inline-end" aria-hidden="true" />
               </a>
@@ -154,7 +191,8 @@ function confidenceLabel(val: QuizSessionAnswer['confidence']): string {
           <CheckCircle2 aria-hidden="true" />
           <AlertTitle>Retensi terjaga</AlertTitle>
           <AlertDescription>
-            Seluruh kartu sudah dijadwalkan dengan interval lebih panjang untuk menguji retensi jangka panjang.
+            Seluruh kartu sudah dijadwalkan dengan interval lebih panjang untuk menguji retensi
+            jangka panjang.
           </AlertDescription>
         </Alert>
       </CardContent>
