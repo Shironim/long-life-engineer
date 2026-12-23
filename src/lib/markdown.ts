@@ -12,11 +12,20 @@ import json from 'highlight.js/lib/languages/json'
 import yaml from 'highlight.js/lib/languages/yaml'
 import xml from 'highlight.js/lib/languages/xml'
 import { documentUrl, resolveDocumentLink, type DocumentPage } from './content'
+import { stripFrontmatter } from './frontmatter'
 import { slugifyHeading } from './slugify'
 
-export { slugifyHeading }
-
-for (const [name, grammar] of Object.entries({ javascript, typescript, python, go, sql, bash, json, yaml, xml })) {
+for (const [name, grammar] of Object.entries({
+  javascript,
+  typescript,
+  python,
+  go,
+  sql,
+  bash,
+  json,
+  yaml,
+  xml,
+})) {
   hljs.registerLanguage(name, grammar)
 }
 
@@ -30,7 +39,13 @@ md.renderer.rules.fence = (tokens, index) => {
   if (language === 'mermaid') {
     return `<div class="diagram-scroll"><pre class="mermaid">${escape(token.content)}</pre></div>`
   }
-  const aliases: Record<string, string> = { js: 'javascript', ts: 'typescript', py: 'python', sh: 'bash', html: 'xml' }
+  const aliases: Record<string, string> = {
+    js: 'javascript',
+    ts: 'typescript',
+    py: 'python',
+    sh: 'bash',
+    html: 'xml',
+  }
   const syntax = aliases[language] || language
   const code = hljs.getLanguage(syntax)
     ? hljs.highlight(token.content, { language: syntax }).value
@@ -38,11 +53,15 @@ md.renderer.rules.fence = (tokens, index) => {
   return `<div class="code-shell"><div class="code-toolbar"><span>${escape(language || 'text')}</span><button type="button" class="copy-code" aria-label="Salin kode">Salin</button></div><pre><code class="hljs language-${escape(syntax || 'text')}">${code}</code></pre></div>`
 }
 
-const defaultLinkOpen = md.renderer.rules.link_open || ((tokens, index, options, _env, self) => self.renderToken(tokens, index, options))
+const defaultLinkOpen =
+  md.renderer.rules.link_open ||
+  ((tokens, index, options, _env, self) => self.renderToken(tokens, index, options))
 
-export function renderMarkdown(page: DocumentPage): string {
+export function renderMarkdown(page: DocumentPage, markdownOverride?: string): string {
+  // Strip OKF v0.2 YAML frontmatter so metadata never leaks into rendered HTML.
+  const body = stripFrontmatter(markdownOverride ?? page.markdown)
   // markdown-it rejects file:// links. Some older notes use them for lessons.
-  const source = page.markdown.replace(/\]\((file:\/\/[^)\s]+)\)/g, (match, href: string) => {
+  const source = body.replace(/\]\((file:\/\/[^)\s]+)\)/g, (match, href: string) => {
     const local = resolveDocumentLink(page, href)
     if (!local) return match
     const section = local.heading ? slugifyHeading(local.heading) : undefined
@@ -71,5 +90,5 @@ export function renderMarkdown(page: DocumentPage): string {
 
   return DOMPurify.sanitize(md.render(source), {
     ADD_ATTR: ['target', 'rel'],
-  }) as string
+  })
 }

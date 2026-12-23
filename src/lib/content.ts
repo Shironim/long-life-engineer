@@ -1,4 +1,28 @@
-export type Section = 'Mulai' | 'Computational Thinking' | 'Data Structure' | 'Algorithm' | 'Math' | 'Design Pattern' | 'System Design' | 'Database Engineering' | 'Data Engineering' | 'OS, Concurrency & Testing' | 'Frontend Engineering' | 'Study Case' | 'Interview SWE' | 'Glossary'
+import lazyDocMeta from 'virtual:learning-doc-meta'
+import { parseOkfFrontmatter, type OkfTrustTier } from './frontmatter'
+
+export type Section =
+  | 'Mulai'
+  | 'Computational Thinking'
+  | 'Data Structure'
+  | 'Algorithm'
+  | 'Math'
+  | 'Design Pattern'
+  | 'System Design'
+  | 'Database Engineering'
+  | 'Data Engineering'
+  | 'OS, Concurrency & Testing'
+  | 'Frontend Engineering'
+  | 'Study Case'
+  | 'Interview SWE'
+  | 'Glossary'
+  | 'Prompt Library'
+
+export interface ArticleHeading {
+  id: string
+  text: string
+  level: number
+}
 
 export interface DocumentPage {
   id: string
@@ -8,24 +32,46 @@ export interface DocumentPage {
   markdown: string
   excerpt: string
   minutes: number
+  okfType: string | null
+  trustTier: OkfTrustTier
+  frontmatter: Record<string, unknown>
 }
 
-const sourceFiles = {
-  ...import.meta.glob('../../README.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../computational-thinking/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../data-structure/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../algorithm/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../math/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../design-pattern/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../system-design/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../database-engineering/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../data-engineering/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../systems-concurrency-testing/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../frontend-engineering/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../study-case/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../interview-swe/**/*.md', { query: '?raw', import: 'default', eager: true }),
-  ...import.meta.glob('../../glossary/**/*.md', { query: '?raw', import: 'default', eager: true }),
-} as Record<string, string>
+// Glossary stays eager so Cmd+K term search remains instantaneous.
+const eagerGlossaryFiles: Record<string, string> = import.meta.glob('../../glossary/**/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+})
+
+// Long-form lessons are code-split per document and loaded lazily on open.
+const lazyLessonLoaders = import.meta.glob<string>(
+  [
+    '../../README.md',
+    '../../computational-thinking/**/*.md',
+    '../../data-structure/**/*.md',
+    '../../algorithm/**/*.md',
+    '../../math/**/*.md',
+    '../../design-pattern/**/*.md',
+    '../../system-design/**/*.md',
+    '../../database-engineering/**/*.md',
+    '../../data-engineering/**/*.md',
+    '../../systems-concurrency-testing/**/*.md',
+    '../../frontend-engineering/**/*.md',
+    '../../study-case/**/*.md',
+    '../../interview-swe/**/*.md',
+    '../../prompt-library/**/*.md',
+  ],
+  { query: '?raw', import: 'default' },
+)
+
+const markdownCache = new Map<string, string>()
+const loaderByPath = new Map<string, () => Promise<string>>(
+  Object.entries(lazyLessonLoaders).map(([key, loader]) => [
+    key.replace(/^\.\.\/\.\.\//, ''),
+    loader,
+  ]),
+)
 
 function sectionFor(path: string): Section {
   if (path === 'README.md') return 'Mulai'
@@ -41,18 +87,26 @@ function sectionFor(path: string): Section {
   if (path.startsWith('frontend-engineering/')) return 'Frontend Engineering'
   if (path.startsWith('interview-swe/')) return 'Interview SWE'
   if (path.startsWith('glossary/')) return 'Glossary'
+  if (path.startsWith('prompt-library/')) return 'Prompt Library'
   return 'Study Case'
 }
 
 function titleFrom(markdown: string, path: string): string {
   const heading = markdown.match(/^#\s+(.+)$/m)?.[1]
-  return heading?.replace(/[`*_]/g, '').trim() || path.split('/').at(-1)?.replace(/\.md$/, '') || path
+  return (
+    heading?.replace(/[`*_]/g, '').trim() || path.split('/').at(-1)?.replace(/\.md$/, '') || path
+  )
 }
 
 function excerptFrom(markdown: string): string {
-  const paragraph = markdown.split(/\n\s*\n/).find(part =>
-    !part.trim().startsWith('#') && !part.trim().startsWith('|') && !part.trim().startsWith('```')
-  )
+  const paragraph = markdown
+    .split(/\n\s*\n/)
+    .find(
+      (part) =>
+        !part.trim().startsWith('#') &&
+        !part.trim().startsWith('|') &&
+        !part.trim().startsWith('```'),
+    )
   return (paragraph || '')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
     .replace(/[`*_>#]/g, '')
@@ -62,37 +116,91 @@ function excerptFrom(markdown: string): string {
 }
 
 function idFrom(path: string): string {
-  return path.toLowerCase().replace(/\.md$/, '').replace(/[^a-z0-9]+/g, '-')
+  return path
+    .toLowerCase()
+    .replace(/\.md$/, '')
+    .replace(/[^a-z0-9]+/g, '-')
 }
 
-const sectionOrder: Section[] = ['Mulai', 'Computational Thinking', 'Data Structure', 'Algorithm', 'Math', 'Design Pattern', 'System Design', 'Database Engineering', 'Data Engineering', 'OS, Concurrency & Testing', 'Frontend Engineering', 'Study Case', 'Interview SWE', 'Glossary']
+const sectionOrder: Section[] = [
+  'Mulai',
+  'Computational Thinking',
+  'Data Structure',
+  'Algorithm',
+  'Math',
+  'Design Pattern',
+  'System Design',
+  'Database Engineering',
+  'Data Engineering',
+  'OS, Concurrency & Testing',
+  'Frontend Engineering',
+  'Study Case',
+  'Interview SWE',
+  'Glossary',
+  'Prompt Library',
+]
 
-export const documents: DocumentPage[] = Object.entries(sourceFiles)
-  .map(([key, markdown]) => {
-    const path = key.replace(/^\.\.\/\.\.\//, '')
-    return {
-      id: idFrom(path),
-      path,
-      title: titleFrom(markdown, path),
-      section: sectionFor(path),
-      markdown,
-      excerpt: excerptFrom(markdown),
-      minutes: Math.max(1, Math.ceil(markdown.trim().split(/\s+/).length / 180)),
-    }
-  })
-  .sort((a, b) => {
-    const bySection = sectionOrder.indexOf(a.section) - sectionOrder.indexOf(b.section)
-    if (bySection) return bySection
-    if (a.path.endsWith('/README.md') && !b.path.endsWith('/README.md')) return -1
-    if (b.path.endsWith('/README.md') && !a.path.endsWith('/README.md')) return 1
-    return a.path.localeCompare(b.path, 'id', { numeric: true })
-  })
+const glossaryDocs: DocumentPage[] = Object.entries(eagerGlossaryFiles).map(([key, markdown]) => {
+  const path = key.replace(/^\.\.\/\.\.\//, '')
+  const parsed = parseOkfFrontmatter(markdown)
+  const fmTitle = typeof parsed.data.title === 'string' ? parsed.data.title.trim() : ''
+  const fmDesc = typeof parsed.data.description === 'string' ? parsed.data.description.trim() : ''
+  const okfType = typeof parsed.data.type === 'string' ? parsed.data.type.trim() : null
+  markdownCache.set(path, markdown)
+  return {
+    id: idFrom(path),
+    path,
+    title: fmTitle || titleFrom(parsed.body, path),
+    section: sectionFor(path),
+    markdown,
+    excerpt: fmDesc || excerptFrom(parsed.body),
+    minutes: Math.max(1, Math.ceil(parsed.body.trim().split(/\s+/).length / 180)),
+    okfType,
+    trustTier: parsed.trustTier,
+    frontmatter: parsed.data,
+  }
+})
 
-export const documentById = new Map(documents.map(doc => [doc.id, doc]))
-export const documentByPath = new Map(documents.map(doc => [doc.path, doc]))
-export const sections = sectionOrder.map(name => ({ name, pages: documents.filter(doc => doc.section === name) }))
+const lazyDocs: DocumentPage[] = Object.entries(lazyDocMeta).map(([path, meta]) => ({
+  id: idFrom(path),
+  path,
+  title: meta.title,
+  section: sectionFor(path),
+  markdown: '',
+  excerpt: meta.excerpt,
+  minutes: meta.minutes,
+  okfType: meta.okfType,
+  trustTier: meta.trustTier,
+  frontmatter: meta.frontmatter,
+}))
 
-const NUMBER_PREFIX_RE = /^\d{1,3}\s*(?:[—–\-]+|\.)\s+/
+export const documents: DocumentPage[] = [...glossaryDocs, ...lazyDocs].sort((a, b) => {
+  const bySection = sectionOrder.indexOf(a.section) - sectionOrder.indexOf(b.section)
+  if (bySection) return bySection
+  if (a.path.endsWith('/README.md') && !b.path.endsWith('/README.md')) return -1
+  if (b.path.endsWith('/README.md') && !a.path.endsWith('/README.md')) return 1
+  return a.path.localeCompare(b.path, 'id', { numeric: true })
+})
+
+export async function loadDocumentMarkdown(doc: DocumentPage): Promise<string> {
+  if (doc.markdown) return doc.markdown
+  const cached = markdownCache.get(doc.path)
+  if (cached !== undefined) return cached
+  const loader = loaderByPath.get(doc.path)
+  if (!loader) return ''
+  const raw = await loader()
+  markdownCache.set(doc.path, raw)
+  return raw
+}
+
+export const documentById = new Map(documents.map((doc) => [doc.id, doc]))
+export const documentByPath = new Map(documents.map((doc) => [doc.path, doc]))
+export const sections = sectionOrder.map((name) => ({
+  name,
+  pages: documents.filter((doc) => doc.section === name),
+}))
+
+const NUMBER_PREFIX_RE = /^\d{1,3}\s*(?:[—–-]+|\.)\s+/
 
 export function displayTitle(title: string): string {
   return title.replace(NUMBER_PREFIX_RE, '').trim() || title
@@ -106,7 +214,15 @@ export function documentUrl(doc: DocumentPage, heading?: string, highlight?: str
   return `/materi/${doc.id}${qs ? `?${qs}` : ''}`
 }
 
-export function resolveDocumentLink(current: DocumentPage, href: string): { doc: DocumentPage; heading?: string } | null {
+export function sourceUrl(docId: string, anchor: string): string {
+  const doc = documentById.get(docId)
+  return doc ? `#${documentUrl(doc, anchor)}` : '#'
+}
+
+export function resolveDocumentLink(
+  current: DocumentPage,
+  href: string,
+): { doc: DocumentPage; heading?: string } | null {
   let path: string
   let heading: string | undefined
 
@@ -114,7 +230,22 @@ export function resolveDocumentLink(current: DocumentPage, href: string): { doc:
     if (href.startsWith('file://')) {
       const url = new URL(href)
       const absolute = decodeURIComponent(url.pathname)
-      const marker = ['computational-thinking/', 'data-structure/', 'algorithm/', 'math/', 'design-pattern/', 'system-design/', 'database-engineering/', 'data-engineering/', 'systems-concurrency-testing/', 'frontend-engineering/', 'study-case/', 'interview-swe/', 'glossary/'].find(part => absolute.includes(part))
+      const marker = [
+        'computational-thinking/',
+        'data-structure/',
+        'algorithm/',
+        'math/',
+        'design-pattern/',
+        'system-design/',
+        'database-engineering/',
+        'data-engineering/',
+        'systems-concurrency-testing/',
+        'frontend-engineering/',
+        'study-case/',
+        'interview-swe/',
+        'glossary/',
+        'prompt-library/',
+      ].find((part) => absolute.includes(part))
       if (!marker) return null
       path = absolute.slice(absolute.indexOf(marker))
       heading = url.hash ? decodeURIComponent(url.hash.slice(1)) : undefined
@@ -134,13 +265,4 @@ export function resolveDocumentLink(current: DocumentPage, href: string): { doc:
 
   const doc = documentByPath.get(path)
   return doc ? { doc, heading } : null
-}
-
-export function searchDocuments(query: string): DocumentPage[] {
-  const terms = query.trim().toLocaleLowerCase('id').split(/\s+/).filter(Boolean)
-  if (!terms.length) return documents
-  return documents.filter(doc => {
-    const haystack = `${doc.title} ${doc.path} ${doc.markdown}`.toLocaleLowerCase('id')
-    return terms.every(term => haystack.includes(term))
-  })
 }
