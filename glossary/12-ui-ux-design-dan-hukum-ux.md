@@ -14,7 +14,7 @@ generated:
 
 Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka yang jelas, rapi, aksesibel, cepat dirasakan, dan bebas tampilan generik—mulai dari *design system*, proses desain, layout, tipografi, warna, kedalaman/permukaan, gerak (*motion*), hukum psikologi UX, *microcopy*, hingga *Design QA*.
 
-> **Batas Domain:** Fokus pada desain produk UI/UX, pola interaksi, hukum psikologi UX, aksesibilitas (WCAG), riset UX, dan *anti-pattern* interaksi. Mekanisme kode browser (`SSR/CSR/Hydration`, `Core Web Vitals`, `SWR`, `Debounce/Throttle`, `AbortController`, `Container Queries`, CSS *overflow/layout bugs*) berada di [11. Frontend Engineering](11-frontend-engineering.md); komposisi seni, teori warna, estetika tipografi, gaya visual web, dan bahasa kritik *design taste* berada di [18. Art Direction, Komposisi & Design Taste](18-art-direction-dan-design-taste.md).
+> **Batas Domain:** Fokus pada desain produk UI/UX, pola interaksi, hukum psikologi UX, riset UX, *microcopy*, dan *anti-pattern* alur/visual. Mekanisme kode browser (`SSR/CSR/Hydration`, `Core Web Vitals`, `SWR`, `Debounce/Throttle`, `AbortController`, `Container Queries`, CSS *overflow/layout bugs*) berada di [11. Frontend Engineering](11-frontend-engineering.md); komposisi seni, teori warna, estetika tipografi, gaya visual web, dan bahasa kritik *design taste* berada di [18. Art Direction, Komposisi & Design Taste](18-art-direction-dan-design-taste.md); ergonomi sentuh & pola native mobile berada di [20. Mobile Design, Touch Ergonomics & Pola Native](20-mobile-design-dan-ergonomics.md); standar inklusivitas, fokus keyboard, *screen reader*, & WCAG berada di [21. Accessibility (a11y) & WCAG](21-accessibility-dan-wcag.md); fisika gerak, kurva *easing*, dan pola animasi web UI berada di [22. Motion, Animation Patterns & Interaction Physics](22-motion-dan-interaction-physics.md).
 
 ---
 
@@ -57,11 +57,12 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
   - **8pt Spacing Scale:** Sistem kelipatan jarak `4px / 8px / 16px / 24px / 32px / 48px` untuk seluruh padding, margin, dan gap agar ritme visual konsisten.
   - **Gutters & Margins:** *Gutter* adalah celah antar-kolom; *Margin* adalah ruang aman di tepi luar kontainer.
 
-### Whitespace, Proximity, Alignment, & Optical Alignment
+### Whitespace, Proximity Rhythm (`2×` Rule), Alignment, & Optical Alignment
 - **Inti Konsep:**
-  - **Whitespace (Negative Space) & Visual Rhythm:** Ruang kosong yang memberi "napas" dan pola jarak berulang agar halaman mudah dipindai (*scannable*).
-  - **Proximity / Grouping:** Elemen yang berkaitan diletakkan berdekatan; elemen berbeda dipisahkan jarak lebih lebar.
-  - **Alignment vs Optical Alignment:** *Alignment* sejajar secara matematis; *Optical Alignment* menggeser elemen 1–2px secara manual agar **terlihat** sejajar di mata manusia (misal ikon segitiga "Play" di dalam lingkaran harus digeser sedikit ke kanan agar tampak di tengah).
+  - **Whitespace (Negative Space) & Spacing Rhythm:** Ruang kosong dan pola jarak vertikal/horizontal berulang berbasis skala desain (`4pt`/`8pt`) agar halaman mudah dipindai (*scannable*).
+  - **Proximity Rhythm (`2×` Rule):** Elemen yang berkaitan diletakkan berdekatan; jarak antar-kelompok berbeda harus minimal **`2×`** lebih lebar daripada jarak antar-elemen di dalam satu kelompok.
+  - **Alignment, Two-Edge Alignment, & Optical Alignment:** *Alignment* sejajar matematis; **Two-Edge Alignment** memastikan setiap kontrol menempel pada minimal dua garis bantu tepi (misal rata kiri kontainer dan rata baseline judul), bukan melayang di ruang kosong; *Optical Alignment* menggeser elemen 1–2px secara manual agar **terlihat** sejajar di mata manusia (misal ikon segitiga "Play" di dalam lingkaran digeser sedikit ke kanan).
+  - **Dissolving Nested Cards:** Teknik positif pengganti *Box Soup*—menghapus kartu di dalam kartu (*border* di atas *border*) dan menggantinya dengan ruang kosong (`2×` proximity) atau garis pemisah `1px` (*hairline divider*).
 
 ### Density, Content Max-Width, Bento Grid, Sticky Elements, & Z-Index Scale
 - **Inti Konsep:**
@@ -113,11 +114,12 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
   - **Semantic Colour Tokens:** Memberi nama warna berdasarkan fungsi (`--bg-surface`, `--text-danger`, `--border-subtle`), bukan nama warnanya (`--blue-500`).
   - **Neutral Ramp & Tinted / Chromatic Neutrals:** Skala abu-abu bertingkat dari latar hingga teks, yang diberi sedikit semburat warna merek (*tinted / chromatic neutrals*, misal abu-abu dingin agak kebiruan atau hangat kekrem-an) agar terasa harmonis alih-alih abu-abu mati.
 
-### 60-30-10 Rule, Contrast Ratio, Dark Mode Elevation, & Scrims
+### 60-30-10 Rule, 90/8/2 Ratio, Contrast Ratio, Dark Mode Elevation, & Scrims
 - **Inti Konsep:**
-  - **Accent Colour / 60-30-10 Rule:** Komposisi warna seimbang: 60% warna netral/latar, 30% permukaan sekunder, 10% warna aksen untuk tombol aksi utama.
+  - **60-30-10 Rule vs 90/8/2 Ratio:** **60-30-10** (60% netral/latar, 30% permukaan sekunder, 10% aksen) umum dipakai di materi visual/marketing kaya; untuk SaaS modern dan aplikasi kerja tenang, **90/8/2 Color Ratio** lebih disiplin (90% kanvas/permukaan netral, 8% kontras struktural berupa teks & border tipis, 2% warna aksen fungsional untuk CTA utama & indikator aktif).
+  - **Tonal Tint (*Semantic Surface Tint*):** Latar berwarna super lembut bernuansa semantik (misal pink pudar untuk kondisi *Before*/masalah, mint lembut untuk *After*/terorganisasi) untuk membedakan blok tanpa menambah border berat.
   - **Saturation Discipline & Colour-Blind Safe Palettes:** Menghindari warna neon berlebihan dan memilih palet grafik yang tetap dapat dibedakan oleh penyandang buta warna.
-  - **Contrast Ratio (WCAG AA) & Dark Mode Elevation:** Rasio kontras minimal `4.5:1` untuk teks normal; pada *dark mode*, kedalaman tidak ditunjukkan dengan bayangan hitam, melainkan permukaan yang makin tinggi dibuat **sedikit lebih terang**.
+  - **Contrast Ratio (WCAG AA) & Dark Mode Elevation:** Rasio kontras minimal `4.5:1` untuk teks normal (lihat [21. Accessibility (a11y) & WCAG](21-accessibility-dan-wcag.md)); pada *dark mode*, kedalaman tidak ditunjukkan dengan bayangan hitam, melainkan permukaan yang makin tinggi dibuat **sedikit lebih terang (`+4%–6%`)**.
   - **Gradients / Mesh Gradients & Overlays / Scrims:** *Scrim* adalah lapisan gradien tipis semi-transparan di atas foto agar teks putih di atasnya tetap terbaca jelas.
 
 ### Elevation Scale, Layered Shadows, & Border vs Shadow
@@ -141,11 +143,12 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
   - **Interaction States:** Tampilan jelas untuk `default`, `hover`, `focus-visible`, `active` (ditekan), dan `disabled`.
   - **Complete State Coverage:** Setiap layar/komponen wajib menangani seluruh kondisi nyata: **Empty State** (data kosong disertai penjelasan & *Call to Action*), **Loading State** (**Skeleton Loader** menyerupai bentuk konten atau **Spinner** untuk proses singkat), **Error State**, **Success State**, dan **Overflow / Long-Content State** (jika nama user 80 karakter).
 
-### Button Hierarchy, Touch Targets, & Focus Rings
+### Button Hierarchy, Inline Lead Capture, Touch Targets, & Focus Rings
 - **Inti Konsep:**
-  - **Button Hierarchy:** Maksimal satu tombol aksi utama (*primary*) per area agar pengguna tidak bingung memilih.
-  - **Touch Targets (44pt):** Ukuran area sentuh minimal `44×44px` di perangkat sentuh agar jari tidak salah pencet.
-  - **Focus Rings:** Garis luar yang jelas saat elemen dipilih via tombol `Tab`.
+  - **Button Hierarchy & Primary CTA Competition:** Maksimal satu tombol aksi utama (*solid primary*) per zona viewport agar fokus mata tidak terbelah—misal bila Hero memiliki tombol solid `Try for free`, tombol `Request demo` di navbar harus diturunkan menjadi *secondary/muted* atau tautan teks.
+  - **Inline Lead Capture (*Frictionless Hero Form*):** Menggabungkan kolom input email langsung sebaris dengan tombol CTA primer di Hero untuk memangkas friksi konversi produk *self-serve*. Pastikan ukuran input `>= 16px` di mobile (`< 640px`) untuk mencegah *auto-zoom* iOS.
+  - **Touch Targets & Hit Slop:** Lihat standar ukuran `44×44pt` / `48×48dp` dan *hit slop* di [20. Mobile Design, Touch Ergonomics & Pola Native](20-mobile-design-dan-ergonomics.md).
+  - **Focus-Visible Ring:** Garis fokus kontras jelas (`>= 3:1`) yang muncul saat navigasi keyboard (`Tab`), tanpa mengganggu klik mouse biasa (detail lengkap di [21. Accessibility (a11y) & WCAG](21-accessibility-dan-wcag.md)).
 
 ### Notification Hierarchy, Two-Tier Empty States, & Destructive Action Tiers
 - **Inti Konsep:**
@@ -182,49 +185,7 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
 
 ## F. Interaction, Motion & Perceived Speed
 
-### Easing Curves, Spring Physics, Duration Scale, & Choreography
-- **Inti Konsep:**
-  - **Easing Curves (Ease-Out vs Ease-In):** Elemen yang masuk layar sebaiknya memakai *ease-out* (cepat di awal, melambat halus di akhir—terasa responsif); elemen yang keluar memakai *ease-in*.
-  - **Spring Physics & Duration Scale:** Animasi berbasis fisika pegas (*mass/stiffness/damping*) yang terasa alami dengan skala durasi konsisten (misal `100ms` mikro, `200ms` transisi UI, `300ms` modal).
-  - **Stagger & Enter/Exit Choreography:** Munculnya item daftar secara berurutan dengan jeda sangat singkat (*stagger*), dan pengaturan urutan elemen masuk/keluar agar mata tidak bingung.
-
-### Shared Element Transitions, Layout Animation, Interruptible, & Frequency-Gated Motion
-- **Inti Konsep:**
-  - **Shared Element Transitions & Spatial Continuity (`transform-origin`):** Elemen yang sama (misal thumbnail foto) membesar mulus menjadi halaman detail dari posisi asalnya.
-  - **Interruptible Animation:** Animasi yang langsung berbalik arah dengan mulus jika user mengklik/membatalkan di tengah jalan tanpa menunggu animasi selesai.
-  - **Frequency-Gated Motion & Reduced Motion:** Aksi yang dilakukan puluhan kali sehari (seperti buka menu cepat) tidak boleh punya animasi lambat yang membuang waktu; serta wajib menghormati pengaturan `prefers-reduced-motion` bagi pengguna yang sensitif terhadap gerak.
-
-### Direct Manipulation, Gestures, Rubber-Banding, Haptics, & Hover Intent
-- **Inti Konsep:**
-  - **Direct Manipulation & Drag and Drop Affordances:** Menggeser/mengubah elemen langsung dengan jari/kursor disertai petunjuk (*grip handle*, *drop zone*).
-  - **Press Feedback / Scale on Tap, Rubber-Banding, & Haptics:** Efek mengecil sedikit saat ditekan, efek memantul elastis saat mentok batas scroll (*rubber-banding*), dan getaran halus di ponsel.
-  - **Hover Intent:** Menunggu beberapa puluh milidetik sebelum membuka menu hover agar tidak terbuka tidak sengaja saat kursor hanya melintas cepat.
-
-### Perceived Latency & Response Time Limits
-- **Inti Konsep:** Kecepatan yang *dirasakan* user sering lebih penting daripada kecepatan server mentah (`<100ms` terasa instan; `<1s` alur pikir tetap terjaga; `>10s` butuh progress bar). Gunakan pola **Animate the Result, Not the Wait** (menganimasikan konten saat tiba alih-alih memutar spinner lama).
-
-### Micro-Interaction vs Micro-Animation vs Macro-Animation
-- **Inti Konsep:**
-  - **Micro-Interaction:** Interaksi kecil berfokus pada **satu tugas spesifik** untuk memberi umpan balik fungsional. Menurut anatomi Dan Saffer, micro-interaction punya 4 bagian: **Trigger** (pemicu: klik, hover, sistem), **Rules** (logika perubahan), **Feedback** (respons visual/suara/haptik), dan **Loops & Modes** (apa yang terjadi saat diulang atau status berubah). Contoh: tombol *Like* berdenyut dan angkanya naik, ikon gembok berputar saat tervalidasi, *toggle switch* bergeser dengan perubahan warna.
-  - **Micro-Animation:** Lapisan gerak kecilnya sendiri (durasi singkat `100–300ms`) yang bisa bersifat fungsional maupun dekoratif halus—misal garis bawah link yang memanjang saat di-hover, rotasi ikon panah accordion, atau efek *ripple* saat tombol ditekan.
-  - **Macro-Animation (Page / Context Transition):** Animasi berskala besar yang mengarahkan fokus saat perpindahan konteks utama, seperti transisi antar-halaman, pembukaan *drawer/modal* penuh, atau perpindahan *onboarding*.
-- **Konteks di Dunia Kerja:** *"Simpan berhasil jangan cuma ganti teks; tambahkan micro-interaction singkat—ikon cek muncul dengan micro-animation `180ms` *ease-out* sebelum balik ke label awal."*
-- **Bedanya dengan Istilah Mirip:** **Micro-Interaction** mencakup alur logika pemicu hingga umpan balik pengguna; **Micro-Animation** hanya merujuk pada gerakan visual kecil yang menyertainya.
-
-### Jenis-Jenis Animasi pada Web UI (Animation Patterns & Techniques)
-- **Inti Konsep:**
-  - **State Transition (`transition`):** Animasi sederhana dari kondisi A ke kondisi B akibat perubahan state (`hover`, `focus`, `active`, `open`). Ideal untuk warna, opasitas, skala tombol, dan bayangan.
-  - **Keyframe Animation (`@keyframes`):** Animasi multi-tahap atau berulang tanpa bergantung pada satu perubahan state sederhana—misal *shimmer skeleton*, *pulse* indikator live, *shake* saat form invalid, atau animasi *loading* berputar.
-  - **FLIP Animation (*First, Last, Invert, Play*):** Teknik animasi perpindahan posisi/ukuran elemen layout (misal mengurutkan ulang kartu atau pindah item dari list ke modal) dengan menghitung posisi awal & akhir lalu menganimasikannya memakai `transform` GPU agar tetap mulus `60fps`.
-  - **View Transitions API:** API bawaan browser modern untuk menganimasikan transisi antar-tampilan SPA maupun antar-halaman MPA secara native, termasuk efek *shared element morph* tanpa library berat.
-  - **Scroll-Driven Animation (`scroll()` / `view()`):** Animasi yang progresnya terikat langsung ke posisi scroll (*scroll-linked*, seperti *reading progress bar* di atas artikel), atau dipicu saat elemen masuk viewport (*scroll-triggered reveal*, seperti *fade-up* kartu). Berbeda dari **Parallax** yang menggerakkan latar belakang lebih lambat daripada latar depan untuk ilusi kedalaman—hati-hati karena penggunaan berlebihan bisa memicu pusing (*motion sickness*).
-  - **SVG Path / Stroke Drawing & Icon Morphing:** Menganimasikan garis vektor (`stroke-dasharray` / `stroke-dashoffset`) sehingga ikon terlihat "tergambar", atau mengubah satu ikon menjadi ikon lain (misal tombol menu hamburger berubah mulus menjadi silang `×`).
-  - **Accordion / Height Reveal Animation:** Membuka/menutup panel bertinggi dinamis dengan halus (umumnya menggunakan teknik CSS Grid `grid-template-rows: 0fr → 1fr` atau `interpolate-size: allow-keywords` agar tidak memakai trik `max-height` tebak-tebakan).
-  - **Shimmer / Skeleton Pulse & Progress Indicator:** Gerakan kilau menyapu pada *skeleton loader* serta pembedaan **Determinate** (progres pasti, misal `60%`) vs **Indeterminate** (durasi belum diketahui).
-  - **Number Roll / Animated Counter:** Perubahan angka metrik/saldo yang berhitung naik/turun secara mulus (wajib dipasangkan dengan `tabular-nums` agar lebarnya tidak bergeser!).
-  - **Ripple, Magnetic, & Spotlight Hover:** Efek riak air dari titik klik (dipopulerkan Material Design), tombol yang sedikit tertarik mengikuti kursor (*magnetic*), atau sorotan cahaya radial mengikuti posisi pointer di atas kartu (*spotlight*).
-  - **Anticipation, Overshoot, & Follow-Through:** Prinsip klasik animasi (Disney) dalam UI: tarikan kecil berlawanan arah sebelum melesat (*anticipation*), sedikit melewati titik akhir lalu kembali (*overshoot*), dan elemen pendukung yang berhenti sedikit belakangan (*follow-through*).
-- **Catatan Teknis (Compositor-Only vs Layout Thrashing):** Untuk menjaga `60fps` tanpa *jank*, utamakan properti yang ditangani compositor GPU (**`transform`**, **`opacity`**, dan **`clip-path`**). Hindari menganimasikan properti pemicu hitung ulang layout (**`width`**, **`height`**, **`top`**, **`left`**, **`margin`**, **`padding`**). Lihat metrik dampaknya di [11. Frontend Engineering](11-frontend-engineering.md) (*Core Web Vitals / INP*).
+Pembahasan lengkap fisika gerak (*easing*, *spring*, *duration scale*, *choreography*), *interruptible transition*, *micro- vs macro-animation*, pola animasi web UI (*FLIP*, *View Transitions API*, *scroll-driven animation*, *number roll*), *perceived latency*, serta aturan *compositor-only* telah dipisahkan ke **[22. Motion, Animation Patterns & Interaction Physics](22-motion-dan-interaction-physics.md)**.
 
 ---
 
@@ -293,30 +254,9 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
 - **Microcopy:** Teks kecil namun krusial di antarmuka—label tombol, pesan error, teks bantuan (*helper text*), *placeholder*, dan konfirmasi hapus—yang menentukan apakah pengguna paham atau bingung.
 - **Voice & Tone, Action-Led / Verb-First Labels, One Verb per Action, Label vs Placeholder, Sentence Case, & Front-Loading:** Gunakan kata kerja spesifik di tombol (*"Simpan Perubahan"* bukan *"OK"*), satu kata kerja untuk satu aksi, jangan jadikan *placeholder* sebagai pengganti *label* (karena hilang saat diketik), gunakan *Sentence case*, dan taruh kata paling penting di awal kalimat (**Front-Loading**).
 
-### Responsive Ergonomics & Pola Mobile Native
-- **Thumb Zone, Safe Areas / Notch, & One-Handed Reachability:** Menaruh aksi utama di area jangkauan ibu jari ponsel, menghindari area poni/garis navigasi sistem (`env(safe-area-inset-*)` bersama `viewport-fit=cover`), dan mendukung kenyamanan penggunaan satu tangan pada layar besar.
-- **Bottom Navigation Bar vs Navigation Rail vs FAB (*Floating Action Button*):**
-  - *Bottom Navigation Bar:* 3–5 tujuan utama di bagian bawah layar ponsel (mudah dijangkau ibu jari).
-  - *Navigation Rail:* Jalur ikon vertikal tipis di sisi kiri layar tablet/layar sedang.
-  - *FAB:* Satu tombol aksi primer mengambang (misal tombol *Compose* / *Tambah*) — gunakan hemat agar tidak menutupi konten bawah.
-- **Bottom Sheet Snap Points (*Detent*):** Titik berhenti tetap saat panel bawah di mobile digeser (*peek* mengintip, *half* setengah layar, dan *full* layar penuh).
-- **Pull-to-Refresh, Swipe-to-Action, & Swipe-to-Dismiss:** Gestur native mobile untuk menyegarkan daftar atau menggeser item ke arsip/hapus. **Kewajiban a11y (WCAG 2.5.1):** setiap aksi berbasis gestur *swipe* wajib punya padanan tombol satu ketuk agar tetap bisa dipakai pengguna keyboard atau keterbatasan motorik.
-- **Edge-Swipe Back Gesture:** Gestur geser dari tepi kiri/kanan layar untuk kembali ke halaman sebelumnya—hindari menaruh *carousel* atau *drawer* yang membajak area tepi tanpa mempertimbangkan konflik gestur sistem.
-- **Virtual Keyboard Avoidance:** Menyesuaikan posisi tombol CTA atau melakukan *scroll-into-view* pada input aktif ketika keyboard layar ponsel terbuka agar pengguna tetap bisa melihat apa yang diketik dan tombol simpan.
-- **Shrinking / Hide-on-Scroll Header (*Sticky Header*):** Header atas menempel (*sticky/fixed*) yang menyusut atau bersembunyi saat pengguna menggulir ke bawah dan muncul kembali saat menggulir ke atas untuk memaksimalkan ruang baca pada layar kecil. Pasangkan dengan `scroll-padding-top` ([11. Frontend Engineering](11-frontend-engineering.md)) agar anchor/fokus tidak tertutup header.
-- **Permission Priming (*Pre-Prompt*):** Layar atau dialog penjelasan ringan *sebelum* memunculkan popup izin resmi OS (notifikasi, kamera, lokasi) agar pengguna paham alasannya dan tidak langsung menekan "Tolak".
-- **Platform Conventions (iOS vs Android):** Menghormati kebiasaan ekosistem masing-masing—penempatan navigasi *Back*, pola *action sheet/dialog*, serta tipografi sistem (*SF Pro* di iOS vs *Roboto* di Android) agar terasa akrab alih-alih asing.
-- **Adaptive Navigation & Responsive Tables:** Menyesuaikan pola navigasi (misal sidebar → mobile *Sheet*) serta mengubah tabel lebar menjadi tumpukan kartu atau scroll horizontal terkendali di layar sempit.
-
-### Accessibility (a11y) & WCAG
-- **Inti Konsep:** Praktik merancang dan membangun aplikasi agar dapat digunakan oleh semua orang, termasuk pengguna dengan keterbatasan penglihatan, pendengaran, atau motorik (keyboard-only / *screen reader*). **WCAG** adalah standar pedoman internasionalnya (level A, AA, AAA).
-- **Detail Wajib:** **Semantic HTML & ARIA** (pakai `<button>` sebelum atribut `aria-*`), **Focus Management / Focus Trap** (fokus tetap di dalam modal sampai ditutup), **Color Contrast** (`≥ 4.5:1` teks normal, `≥ 3:1` teks besar & batas komponen UI), **Skip Links**, **Alt Text**, **Dynamic Type / Text Scaling**, **Colour Never the Only Signal** (status error/sukses wajib disertai ikon atau teks), **RTL / Localization**, serta **Text Expansion** (antisipasi teks terjemahan 30–40% lebih panjang).
-- **Teknis Interaksi Lanjutan (a11y):**
-  - **Live Regions (`aria-live`: `polite` vs `assertive`):** Memberi tahu *screen reader* saat konten berubah dinamis (misal jumlah hasil filter, *toast*, atau error validasi) tanpa memindahkan fokus pengguna. Gunakan `polite` untuk info rutin dan `assertive` hanya untuk error/peringatan mendesak.
-  - **Roving Tabindex:** Pola navigasi tombol panah di dalam *tabs*, *toolbar*, atau *radio group* sehingga pengguna keyboard cukup satu kali `Tab` untuk masuk/keluar grup tersebut (bukan menekan `Tab` puluhan kali).
-  - **`inert` Attribute:** Atribut HTML native untuk menonaktifkan klik, seleksi, fokus, dan keterbacaan *screen reader* pada seluruh halaman di belakang modal/drawer yang sedang terbuka.
-  - **Forced Colors Mode (`forced-colors: active` / Windows High Contrast):** Mode sistem yang mengganti warna dan menghapus `box-shadow`—itulah sebabnya kartu *shadow-only* tetap harus diberi `border: 1px solid transparent` agar tepinya masih tampak.
-  - **Photosensitivity / Flashing Limit (WCAG 2.3.1):** Hindari animasi yang berkedip lebih dari **3 kali per detik** karena dapat memicu gangguan fotosensitif.
+### Responsive Ergonomics, Pola Mobile Native, & Accessibility (a11y/WCAG)
+- Pembahasan lengkap ergonomi satu tangan, *Thumb Zone*, *Safe Areas*, *Hit Slop*, *Bottom Navigation / Rail / FAB*, *Bottom Sheet Snap Points*, gestur mobile, *Virtual Keyboard Avoidance*, dan *Permission Priming* telah dipisahkan ke **[20. Mobile Design, Touch Ergonomics & Pola Native](20-mobile-design-dan-ergonomics.md)**.
+- Pembahasan lengkap standar *WCAG*, kontras warna, `:focus-visible`, *Focus Trap*, *Live Regions (`aria-live`)*, *Roving Tabindex*, `inert`, *Forced Colors Mode*, serta *anti-pattern* aksesibilitas telah dipisahkan ke **[21. Accessibility (a11y) & WCAG](21-accessibility-dan-wcag.md)**.
 - *Catatan runtime CSS/browser pendukung:* Mekanisme `svh/lvh/dvh`, `hover/pointer` media query (`sticky hover`), `overscroll-behavior`, `scroll-snap`, `scrollbar-gutter`, `subgrid`, `FOUT/FOIT`, dan `FOUC Dark Mode` berada di [11. Frontend Engineering](11-frontend-engineering.md).
 
 ### Riset UX, Validasi, & Design Ops
@@ -333,10 +273,8 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
   - *Dark Mode Parity & Design QA:* Memastikan kualitas mode gelap setara mode terang dan memeriksa kesesuaian implementasi terhadap desain sebelum rilis.
   - *Kenapa Istilah Backend Terasa di UI:* Lonjakan **Tail Latency (p99)**, **Cold Start**, **Backpressure**, dan **Eventual Consistency** memengaruhi pengalaman pengguna; UI harus menyiasatinya dengan feedback yang jujur (indikator sinkronisasi atau *Optimistic UI*—lihat [06. Distributed Systems & System Design](06-distributed-systems-dan-system-design.md) dan [08. DevOps, Cloud, CI/CD & Observability](08-devops-cloud-dan-observability.md)).
 
-### Terminology Consistency & Spacing Rhythm
-- **Inti Konsep:**
-  - **Terminology Consistency:** Disiplin memakai **satu istilah baku untuk satu konsep** di seluruh microcopy UI, dokumentasi, dan pesan error (misal jangan mencampur *"Invoice"*, *"Tagihan"*, dan *"Faktur"* untuk entitas yang sama).
-  - **Spacing Rhythm:** Pola jarak vertikal dan horizontal yang berulang dan terukur berbasis skala desain (seperti kelipatan 4pt/8pt) untuk menciptakan keterbacaan (*scannability*) serta membedakan jarak antar-elemen dalam satu grup dari jarak antar-seksi.
+### Terminology Consistency
+- **Inti Konsep:** Disiplin memakai **satu istilah baku untuk satu konsep** di seluruh microcopy UI, dokumentasi, dan pesan error (misal jangan mencampur *"Invoice"*, *"Tagihan"*, dan *"Faktur"* untuk entitas yang sama). *(Untuk `Spacing Rhythm` & `Proximity Rhythm 2×`, lihat bagian [B. Layout, Hierarki Visual & Spacing](#b-layout-hierarki-visual--spacing).)*
 
 ---
 
@@ -349,7 +287,7 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
 Daftar *anti-pattern* dan *edge case* bernama baku yang sering muncul pada antarmuka web maupun mobile—berguna untuk mempercepat *design review* maupun memberi konteks presisi ke *coding agent*.
 
 ### Anti-Pattern Visual & Layout
-- **Box Soup (*Card-inside-Card*):** Membungkus kartu di dalam kartu dengan border berlapis dan padding ganda sehingga ruang terasa sesak dan hierarki kabur. *Solusi:* pisahkan konten internal lewat jarak (*spacing*), garis tipis tunggal (*divider*), atau latar lembut.
+- **Box Soup (*Card-inside-Card*):** Membungkus kartu di dalam kartu dengan border berlapis dan padding ganda sehingga ruang terasa sesak dan hierarki kabur. *Solusi:* terapkan **Dissolving Nested Cards** (lihat bagian B)—pisahkan konten internal lewat jarak (`2×` proximity), garis tipis tunggal (*hairline divider*), atau latar lembut.
 - **False Bottom:** Ruang kosong terlalu lebar di tengah halaman yang membuat pengguna mengira halaman sudah berakhir padahal masih ada konten di bawah.
 - **Unscrimmed Text (*Low Contrast over Media*):** Menempatkan teks langsung di atas foto atau gradien terang tanpa lapisan penutup (*scrim*) sehingga rasio kontras gagal terbaca.
 - **Dark-Mode Halation & OLED Smearing:** Memakai teks putih murni (`#FFFFFF`) di atas latar hitam murni (`#000000`) menyebabkan efek silau (*halation*) serta jejak ungu saat digulir pada layar OLED. *Solusi:* gunakan permukaan slate/charcoal gelap dan teks *off-white*.
@@ -359,21 +297,13 @@ Daftar *anti-pattern* dan *edge case* bernama baku yang sering muncul pada antar
 - **Dead Click & Rage Click:** Klik pada elemen yang tampak interaktif tetapi tidak merespons (*dead click*), lalu pengguna mengklik berkali-kali karena frustrasi (*rage click*).
 - **Disabled Button Dead-End:** Menonaktifkan tombol (`disabled`) tanpa menjelaskan syarat mana yang belum terpenuhi; warna pucatnya juga sulit dibaca dan tidak bisa difokus untuk melihat penjelasan.
 - **Premature Validation:** Memunculkan error merah segera saat pengguna baru mengetik karakter pertama, bukan setelah keluar dari kolom (*blur*) atau saat *submit*.
-- **Focus Loss & Focus Stealing:** Fokus keyboard jatuh kembali ke `<body>` setelah dialog ditutup atau item dihapus (*focus loss*), atau berpindah paksa secara mengejutkan karena *auto-focus* agresif (*focus stealing*).
-- **Keyboard Trap (WCAG 2.1.2):** Pengguna keyboard bisa masuk ke widget/modal dengan `Tab`, tetapi tidak memiliki jalan keluar.
-- **Hover-Only Action Discovery:** Tombol edit/hapus baru tampil saat `:hover`, sehingga tidak pernah terlihat di layar sentuh maupun navigasi keyboard.
-- **Unreachable Truncation:** Memotong informasi penting (email, ID transaksi, nama file) dengan `...` tanpa menyediakan cara melihat isi penuh di keyboard/mobile (jangan hanya mengandalkan atribut `title` yang khusus mouse).
-- **Unlabelled Icon-Only Control:** Tombol yang hanya memuat ikon tanpa `aria-label` sehingga *screen reader* hanya membacakan *"button"*.
 - **Stacked Modals (*Modal-on-Modal*):** Membuka modal baru di atas modal lain sehingga urutan fokus, layar redup (*scrim*), dan perilaku tombol `Esc` menjadi kacau.
 - **Destructive Default Focus:** Menaruh fokus awal atau gaya tombol utama (*primary*) pada aksi berbahaya (*"Hapus Permanen"*) di dalam dialog konfirmasi.
-- **Link-vs-Button Semantic Misuse:** Memakai `<div @click>` atau `<a href="#">` untuk aksi state (merusak fokus `Tab`, aktivasi `Enter`/`Space`, dan *screen reader*), atau memakai `<button>` untuk navigasi halaman (mematikan fitur klik tengah *buka di tab baru*).
-- **DOM vs Visual Order Mismatch (WCAG 2.4.3):** Memakai `flex-row-reverse` atau CSS `order` untuk mengubah tampilan tanpa menyelaraskan urutan DOM sehingga navigasi `Tab` melompat berlawanan arah mata.
-- **Over-Eager Autofocus (Mobile):** Memasang `autofocus` saat halaman/modal terbuka di ponsel langsung memunculkan *virtual keyboard* yang menutupi separuh layar sebelum pengguna sempat membaca konteks.
-- **Paste Blocking (WCAG 3.3.8):** Memblokir `paste` pada input password, OTP, atau email sehingga memutus alur *password manager* dan menyulitkan aksesibilitas.
-- **Touch-Target Collision (*Fat-Finger Error*):** Dua tombol berdekatan (terutama **Hapus** di sebelah **Simpan**) berjarak terlalu rapat atau memiliki area sentuh diperluas yang saling tumpang tindih.
-- **Unpausable Auto-Advance / Auto-Rotation (WCAG 2.2.2):** *Carousel* atau pengumuman bergerak otomatis tanpa tombol jeda sehingga pengguna tidak sempat membaca.
+- **Unreachable Truncation:** Memotong informasi penting (email, ID transaksi, nama file) dengan `...` tanpa menyediakan cara melihat isi penuh di keyboard/mobile (jangan hanya mengandalkan atribut `title` yang khusus mouse).
 - **Ambiguous Icon Reuse:** Satu ikon yang sama (misal `×`) dipakai untuk arti berbeda di satu layar (*Tutup modal*, *Hapus item*, dan *Reset filter*).
 - **Unclear Required vs Optional Fields:** Memberi tanda `*` merah pada hampir semua kolom (atau tidak menandai sama sekali) alih-alih hanya menandai kelompok minoritas (misal *"(Opsional)"*).
+- **Primary CTA Competition:** Menaruh 2+ tombol *solid primary* berkontras tinggi dalam satu zona viewport (misal navbar `Start For Free` gelap bersebelahan dengan Hero `Get Started` ungu) sehingga fokus aksi pengguna terbelah.
+- *Anti-pattern fokus keyboard, ARIA/semantik, `Paste Blocking`, & `Unpausable Auto-Advance`* telah dipindahkan ke [21. Accessibility (a11y) & WCAG](21-accessibility-dan-wcag.md); *anti-pattern touch/autofocus mobile* berada di [20. Mobile Design, Touch Ergonomics & Pola Native](20-mobile-design-dan-ergonomics.md).
 
 ### Anti-Pattern Alur, Error Copy, & Notifikasi UX
 - **Toast Flood / Notification Fatigue:** Menumpuk banyak *toast* sekaligus untuk setiap klik kecil, atau meletakkan pesan error penting yang perlu ditindaklanjuti di dalam *toast* yang hilang otomatis sebelum selesai dibaca.
