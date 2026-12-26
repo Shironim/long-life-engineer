@@ -124,7 +124,7 @@ describe('term-search-core indexing', () => {
     )
     assert.equal(
       searchTerms(index, 'sticky header', 1)[0]?.entry.headingSlug,
-      'responsive-ergonomics-pola-mobile-native',
+      'virtual-keyboard-avoidance-shrinking-header',
     )
     assert.equal(
       searchTerms(index, 'theme flash', 2)[1]?.entry.term,
