@@ -20,6 +20,13 @@ Istilah-istilah di domain ini membahas **seni visual, komposisi, teori warna, es
 
 ## A. Komposisi & Keseimbangan Visual
 
+### Macrostructure & Pola Komposisi Landing Page
+- **Inti Konsep:**
+  - **Macrostructure:** Kerangka besar layar (sidebar kiri + top bar tipis, centered stack, split 2 kolom, atau *bento grid*). Selalu tentukan dan perbaiki *macrostructure* lebih dulu sebelum memoles warna atau font.
+  - **Alternating Split (*Zig-Zag* Layout):** Urutan blok fitur 2 kolom yang posisi teks dan visualnya saling bertukar (kiri–kanan → kanan–kiri) agar ritme pemindaian panjang tidak monoton.
+  - **Before/After Comparison Panel:** Dua panel visual berdampingan yang mengontraskan kondisi lama yang kacau (*Before*, mis. *tonal tint* merah/pink lembut) dengan kondisi rapi memakai produk (*After*, mis. *tonal tint* mint lembut)—mempercepat pemahaman nilai tanpa paragraf panjang.
+- **Konteks di Dunia Kerja:** *"Ubah dulu **macrostructure**-nya dari 3 kartu seragam menjadi **alternating split** dengan satu blok **before/after comparison panel**."*
+
 ### Symmetrical vs Asymmetrical Balance (*Dynamic Balance*)
 - **Inti Konsep:**
   - **Symmetrical Balance:** Elemen diseimbangkan seperti cermin di kiri dan kanan sumbu tengah—terasa formal, stabil, dan tenang (cocok untuk sertifikat, landing page klasik, atau dialog fokus).
@@ -69,9 +76,10 @@ Istilah-istilah di domain ini membahas **seni visual, komposisi, teori warna, es
 
 ## C. Tipografi sebagai Seni (*Typographic Craft*)
 
-### Display Font vs Text Font & Typographic Voice
+### Display Font vs Text Font, Two-Tone Headline, & Typographic Voice
 - **Inti Konsep:**
   - **Display Font vs Text (Body) Font:** *Display font* dirancang dengan karakter dan kontras tebal-tipis kuat agar memukau di ukuran besar (judul/hero), sedangkan *text font* dirancang netral, terbuka, dan nyaman dibaca pada paragraf panjang (`14–18px`).
+  - **Two-Tone Headline:** Teknik tipografi Hero di mana klausa utama memakai *ink* gelap penuh dan sub-frasa pendukung memakai warna *slate/muted* agar pesan terpenting tertangkap lebih cepat tanpa memperbesar ukuran font.
   - **Typographic Voice / Personality:** Kesan emosional dari jenis huruf—*Geometric Sans* (modern, teknis), *Humanist Sans* (hangat, mudah dibaca), *Editorial Serif* (berwibawa, jurnalistik), dan *Monospace* (presisi, kode, data).
 
 ### X-Height, Ascender, & Descender
@@ -144,8 +152,9 @@ Istilah-istilah di domain ini membahas **seni visual, komposisi, teori warna, es
   - **Ornament vs Craft:** *Ornament* adalah hiasan permukaan yang ditempel untuk menutupi struktur lemah; *craft* adalah ketepatan detail fungsional yang sering tidak disadari secara eksplisit namun terasa nyaman (radius konsentris, *optical alignment*, transisi halus, *text rag* rapi).
   - **Visual Signature (*Brand Character*):** Satu atau dua ciri khas visual kuat yang membuat produk tetap langsung dikenali meskipun logonya ditutup.
 
-### Generic Template Look (*Cookie-Cutter / AI Slop*) & Tactile Polish
+### Generic Template Look (*Cookie-Cutter / AI Slop*), Visual Proof, & Tactile Polish
 - **Inti Konsep:**
+  - **Visual Proof:** Bukti nyata produk yang ditampilkan di *Hero* atau blok fitur (cuplikan antarmuka asli, dashboard KPI, tabel/grafik domain nyata, alur kerja interaktif) sebagai pengganti ilustrasi abstrak 3D atau foto stok generik.
   - **Generic Template Look (*Cookie-Cutter / AI Slop*):** Tampilan klise tanpa karakter merek—ciri umumnya gradien ungu–biru neon seragam, tiga kartu fitur simetris identik dengan ikon lingkaran di atasnya, bayangan berat merata, dan penggunaan emoji berlebihan pada UI kerja.
   - **Tactile Polish:** Sentuhan mikro yang memberi kesan fisik pada permukaan digital—seperti sorotan tepi terang `1px` di sisi atas tombol, *press depth* halus (`translateY(1px)` atau `scale(0.98)`), serta bayangan berlapis yang selaras dengan arah cahaya.
 - **Konteks di Dunia Kerja:** *"Perkuat **scale drama** dan **macro whitespace**, turunkan **visual noise** dengan prinsip **restraint**, lalu beri **tactile polish** tipis supaya keluar dari kesan **generic template look**."*
