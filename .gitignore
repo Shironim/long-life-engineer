@@ -62,3 +62,5 @@ books/
 
 # Septum local database and cache
 .septum/
+
+plan-next.md
