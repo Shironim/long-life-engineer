@@ -228,3 +228,136 @@ Istilah-istilah di domain ini membahas **struktur modul**, **batas tanggung jawa
 - **Inti Konsep:** Aturan penegakan kebenaran data yang dipasang permanen di batas penyimpanan atau lintas lapisan (misal constraint `CHECK`, `UNIQUE`, `FOREIGN KEY`, `NOT NULL`, dan penggunaan integer/numeric untuk uang serta UTC timestamp di database) agar bug di aplikasi, worker, atau skrip ad-hoc tidak bisa diam-diam menyimpan state rusak.
 - **Konteks di Dunia Kerja:** *"Jangan hanya validasi `sisa_bayar >= 0` di controller; pasang `CHECK (sisa_bayar >= 0)` sebagai anti-corruption invariant langsung di skema PostgreSQL."*
 - **Bedanya dengan Istilah Mirip:** `Anti-Corruption Layer (ACL)` menerjemahkan kontrak dari sistem eksternal; *Anti-Corruption Invariant* adalah sabuk pengaman di batas data internal agar data tidak valid mustahil tersimpan.
+
+---
+
+## Single Responsibility Principle (SRP)
+
+> **Catatan sumber:** Rangkuman istilah OOP, SOLID, *coupling*, pola pembanding, dan studi kasus domain `Order` di bawah merujuk pada artikel *"The Single Responsibility Principle: Beyond Myths to Metrics"* oleh Andreas Wagner (25 Maret 2026). Bagian yang merangkum konsep *Service Pattern*, *Vertical/Horizontal Decorator*, dan *CBO* dilengkapi dari ringkasan pencarian sekunder atas artikel dan literatur standar (*Chidamber & Kemerer*).
+
+- **Inti Konsep:** Prinsip pertama SOLID (Robert C. Martin) yang dalam artikel Wagner diformalisasi secara objektif mengikuti formulasi Robert Bräutigam: `SRP ≡ max(COHESION) ∧ min(COUPLING)`. Metrik kuantitatif pendukungnya (`LCOM4`, `CBO`, dan *graph analysis*) dibahas di [02. Static Analysis, Hygiene & Compiler Checks](02-static-analysis-dan-code-quality.md).
+- **Mitos Umum:** Interpretasi literal *"satu kelas hanya boleh melakukan satu hal"* (*do only one thing*) terlalu kabur/subjektif dan sering memicu *over-engineering* berupa pecahan kelas sangat kecil (*code fragmentation*) dengan kopling tinggi.
+- **Istilah Turunan yang Sering Muncul:**
+  - **Reason to change:** Formulasi klasik SRP (2007)—satu modul hanya boleh memiliki satu alasan untuk berubah. Dinilai terlalu subjektif saat dievaluasi di awal implementasi.
+  - **Actor / Business person:** Interpretasi lanjut SRP (2014)—sumber perubahan berasal dari satu aktor atau peran bisnis yang sama.
+  - **Operationalization:** Proses mengubah prinsip konseptual/abstrak (SRP) menjadi metrik dan aturan yang dapat dieksekusi dalam penulisan kode sehari-hari.
+  - **Strategic domain modeling:** Aktivitas pemodelan domain tingkat tinggi; konteks tempat istilah *business person* relevan, meski kurang praktis pada level implementasi kode harian.
+- **Konteks di Dunia Kerja:** *"Daripada berdebat di code review soal berapa 'reason to change' kelas ini, kita cek metrik kohesi dan koplingnya secara objektif—tetapi gunakan metrik sebagai kompas, bukan hukum absolut."*
+- **Bedanya dengan Istilah Mirip:** *Separation of Concerns (SoC)* adalah prinsip umum memisahkan urusan lintas lapisan; SRP berfokus pada kohesi dan kopling di level kelas/modul.
+
+---
+
+## Open-Closed Principle (OCP)
+
+- **Inti Konsep:** Prinsip SOLID agar ekstensi fungsional dilakukan tanpa menciptakan *coupling* langsung baru di dalam kelas yang sudah ada (*open for extension, closed for modification*).
+- **Konteks di Dunia Kerja:** *"Tambahkan strategi diskon baru lewat implementasi interface, bukan menumpuk `if/else` baru di kelas inti."*
+
+---
+
+## Liskov Substitution Principle (LSP)
+
+- **Inti Konsep:** Prinsip SOLID yang mengharuskan *subclass* dapat menggantikan *base class* sepenuhnya tanpa mengubah atau merusak perilaku program yang diharapkan.
+- **Konteks di Dunia Kerja:** *"Kalau subclass melempar `UnsupportedOperationException` untuk method induknya, kontrak LSP-nya rusak."*
+
+---
+
+## Interface Segregation Principle (ISP)
+
+- **Inti Konsep:** Prinsip SOLID yang menyatakan kelas hanya boleh terikat pada *partial interface* spesifik yang benar-benar dibutuhkannya, bukan interface gemuk yang memaksanya bergantung pada method tak terpakai.
+- **Bedanya dengan Istilah Mirip:** *Consumer-Defined Interface* (umum di Go/Hexagonal) adalah penerapan praktis ISP di level paket.
+
+---
+
+## Dependency Inversion Principle (DIP)
+
+- **Inti Konsep:** Prinsip SOLID untuk memutus keterikatan modul tingkat tinggi dari implementasi konkret melalui abstraksi yang stabil.
+- **Konteks di Dunia Kerja:** *"Use case bergantung pada interface repository, bukan langsung pada driver PostgreSQL."*
+
+---
+
+## Encapsulation
+
+- **Inti Konsep:** Mekanisme menyembunyikan state internal sehingga objek mengelola informasinya secara otonom dan hanya menyediakan operasi yang relevan dengan domain.
+- **Konteks di Dunia Kerja:** *"Jangan ekspos setter publik untuk semua field; sediakan method domain yang menjaga invariant objek."*
+
+---
+
+## Encapsulate What Varies
+
+- **Inti Konsep:** Prinsip desain yang mengisolasi logika yang rentan berubah di balik *interface* agar bagian kode yang stabil tidak ikut terpengaruh saat aturan berubah.
+- **Konteks di Dunia Kerja:** *"Aturan tarif ongkir paling sering berubah, jadi kita isolasi di balik interface `ShippingCalculator`."*
+
+---
+
+## Law of Demeter
+
+- **Inti Konsep:** Aturan desain yang membatasi jalur akses objek hanya kepada "tetangga langsung" (*immediate neighbors*) untuk menghindari rantai pemanggilan dalam seperti `user.getAddress().getCity()`.
+- **Konteks di Dunia Kerja:** *"Rantai getter tiga level melanggar Law of Demeter dan memicu semantic coupling yang rapuh."*
+
+---
+
+## Tell, Don't Ask
+
+- **Inti Konsep:** Pedoman untuk memberikan perintah ke objek agar menjalankan perilaku domainnya daripada menanyakan (*query*) state internalnya lalu memutuskan logika di luar; menjaga enkapsulasi.
+- **Contoh Nyata:** Alih-alih membaca `order.getStatus()` dan mengubah `order.setStatus("PAID")` dari luar, panggil `order.pay(amount)`.
+
+---
+
+## Physical Coupling & Semantic Coupling
+
+- **Inti Konsep:** Dua bentuk ketergantungan (*coupling*) yang memengaruhi keamanan perubahan kode:
+  - **Physical coupling / dependency:** Dependensi yang dapat diidentifikasi secara statis oleh *compiler* melalui tipe *field* atau deklarasi impor.
+  - **Semantic coupling / dependency:** Dependensi tersembunyi akibat pengetahuan implisit terhadap struktur objek eksternal (contoh: rantai *getter* `user.getAddress().getCity()`), tidak terlihat oleh *compiler*, dan rawan memicu *error propagation*.
+- **Risiko Turunan:**
+  - **Error propagation:** Penyebaran error yang sulit dilacak saat kode berubah, biasanya dipicu oleh *semantic coupling*.
+  - **Code fragmentation:** Risiko pemecahan kode yang tidak perlu akibat interpretasi SRP yang terlalu abstrak.
+- **Konteks di Dunia Kerja:** *"Secara compiler cuma ada satu physical dependency ke `User`, tetapi semantic coupling-nya dalam karena memanggil detail struktur `Address`."*
+
+---
+
+## Service Pattern (Data-Centric)
+
+- **Inti Konsep:** Pendekatan arsitektur berpusat pada data (*data-centric cut*, dibandingkan pada Bagian 5 artikel Wagner) yang memisahkan struktur data dari operasi di kelas *service*. Cenderung tumbuh secara **horizontal**; tanpa batas struktural yang ketat, tanggung jawab mudah menumpuk sehingga menaikkan kopling, menggerus kohesi, dan berisiko berubah menjadi *spaghetti code*.
+- **Strategi Pemecahan:**
+  - **Split by Method:** Memecah *service* berdasarkan operasi/method tunggal (berisiko memecah kode berlebihan bila tidak berakar pada domain).
+  - **Split by Domain Context:** Memecah *service* mengikuti batas domain bisnis (*Bounded Context*) alih-alih lapisan teknis, sehingga alasan perubahan tetap terisolasi pada aktor atau domain yang sama.
+- **Bedanya dengan Istilah Mirip:** Berlawanan dengan *Decorator Pattern (Object-Oriented)* yang menyusun kedalaman perilaku secara berorientasi objek.
+
+---
+
+## Decorator Pattern (Object-Oriented)
+
+- **Inti Konsep:** Pendekatan berorientasi objek sebagai pembanding *Service Pattern* untuk menambahkan perilaku secara modular lewat komposisi *wrapper* (*structural depth*). Pada perbandingan arsitektur dibagi menjadi dua arah penumpukan:
+  - **Vertical Decorator Pattern:** Menumpuk perilaku spesifik-domain secara hierarkis dalam satu alur/pipeline satu tujuan (*single-purpose*), menjaga identitas domain inti tetap jelas dan kopling tetap rendah.
+  - **Horizontal Decorator Pattern:** Membungkus aspek lintas-potong (*cross-cutting/technical concerns* seperti *logging* atau *caching*) secara seragam di berbagai objek; jika berlebihan dapat mengaburkan batas domain.
+- **Konteks di Dunia Kerja:** *"Pilih apakah kedalaman struktural Decorator atau keluasan fungsional Service Pattern yang paling sesuai dengan kompleksitas domain—lalu pantau `LCOM4` dan `CBO` agar tanggung jawab tidak menumpuk."*
+
+---
+
+## Adapter, Bridge, Strategy, & Visitor Pattern
+
+- **Inti Konsep:** Kumpulan *design patterns* yang disebutkan sebagai alat bantu menerapkan *Open-Closed Principle (OCP)* dan memindahkan tanggung jawab baru ke kelas independen tanpa memodifikasi kelas lama.
+
+---
+
+## Pure Data Container
+
+- **Inti Konsep:** Kelas yang hanya menyimpan data tanpa *method* (`LCOM4 = 0`), dievaluasi netral oleh metrik kohesi LCOM4.
+
+---
+
+## Studi Kasus SRP: Order Management Domain
+
+Daftar entitas, *field*, dan *method* dari contoh kode Java pada artikel Andreas Wagner (*The Single Responsibility Principle: Beyond Myths to Metrics*) yang mengilustrasikan pemecahan kelas dengan `LCOM4 = 2` menjadi dua kelas dengan `LCOM4 = 1`:
+
+| Istilah / Simbol | Jenis | Peran dalam Domain |
+| :--- | :--- | :--- |
+| **Order** | Class / Entity | Contoh kelas awal yang menggabungkan dua tanggung jawab (`LCOM4 = 2`). |
+| **OrderView** | Class | Hasil pemecahan `Order` yang berfokus pada tampilan/konten (`LCOM4 = 1`). |
+| **OrderPayment** | Class | Hasil pemecahan `Order` yang berfokus pada transaksi/pembayaran (`LCOM4 = 1`). |
+| **Cart** | Field / Entity | Keranjang belanja yang diakses oleh logika tampilan (`cart.itemCount()`). |
+| **Customer** | Field / Entity | Pelanggan yang diakses oleh logika tampilan (`customer.getName()`). |
+| **status** | Field | Status pesanan (contoh nilai: `"OPEN"`, `"PAID"`). |
+| **amount** | Field | Nominal pembayaran pada transaksi pesanan. |
+| **display()** | Method | Operasi logika tampilan (menggunakan `cart` dan `customer`). |
+| **pay(int amount)** | Method | Operasi logika pembayaran (mengubah `amount` dan `status`). |

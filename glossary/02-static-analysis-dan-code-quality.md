@@ -75,6 +75,27 @@ Istilah-istilah di domain ini membahas **pemeriksaan kode sumber tanpa menjalank
 
 ---
 
+## LCOM4 (Lack of Cohesion of Methods v4)
+
+- **Inti Konsep:** Metrik kohesi kelas (Hitz & Montazeri, 1995) yang menggunakan **graph analysis** untuk menghitung jumlah grup elemen (*connected subgraph*) yang saling terhubung melalui akses *instance variable* yang sama atau pemanggilan *method* di dalam sebuah kelas.
+- **Istilah & Nilai Evaluasi:**
+  - **Graph analysis:** Metode visualisasi/analisis keterhubungan *field* dan *method* untuk menentukan nilai LCOM4.
+  - **Connected subgraph:** Sub-graf terhubung yang terbentuk ketika *method* mengakses *instance variable* yang sama atau saling memanggil satu sama lain.
+  - **LCOM4 = 1:** Kondisi ideal; seluruh *method* dan *field* terhubung langsung maupun tidak langsung (kohesi tinggi).
+  - **LCOM4 > 1:** Indikasi objektif pelanggaran *Single Responsibility Principle (SRP)*; kelas terpecah menjadi beberapa sub-graf independen.
+  - **LCOM4 = 0:** Kelas tanpa *method* (contoh: *pure data container*), dievaluasi netral.
+- **Konteks di Dunia Kerja:** *"Kelas `Order` punya LCOM4 = 2 karena `display()` dan `pay()` membentuk dua sub-graf terpisah; pecah jadi `OrderView` dan `OrderPayment`."* (Lihat studi kasus di [01. Arsitektur & Desain Kode](01-arsitektur-dan-desain-kode.md).)
+
+---
+
+## CBO (Coupling Between Objects)
+
+- **Inti Konsep:** Salah satu metrik inti **Chidamber & Kemerer (CK)** yang menghitung jumlah kelas lain yang terhubung/bergantung dengan suatu kelas (melalui pemanggilan *method*, akses *field*, pewarisan, atau tipe parameter). Nilai CBO tinggi menandakan kelas terlalu banyak tahu tentang dunia luar dan berpotensi melanggar *Single Responsibility Principle (SRP)*.
+- **Konteks di Dunia Kerja:** *"Pantau CBO bersamaan dengan LCOM4 supaya pemecahan kelas tidak sekadar menukar kohesi rendah dengan ledakan dependensi baru. Gunakan keduanya sebagai kompas desain, bukan aturan absolut."*
+- **Bedanya dengan Istilah Mirip:** Berbeda dengan **Cost-Based Optimizer (CBO)** pada database engine di [04. Database Engineering & Internals](04-database-engineering-dan-internals.md).
+
+---
+
 ## Exhaustiveness Checking
 
 - **Inti Konsep:** Pengecekan kompilator atau linter yang memaksa **semua** kemungkinan nilai enum/union pada `switch`/`match` ditangani agar tidak ada cabang baru yang terlewat diam-diam.

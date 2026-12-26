@@ -25,7 +25,7 @@ Istilah-istilah di domain ini adalah bahasa kerja tim engineering sehari-hari pa
   - **LGTM (*Looks Good To Me*):** Kode sudah oke dan disetujui untuk di-*merge*.
   - **Nit / Nitpick:** Komentar kecil bersifat opsional (gaya penulisan, penamaan variabel yang sedikit lebih rapi) yang **tidak menahan** PR untuk di-*merge*.
   - **Blocker / Must-Fix:** Masalah serius (bug logika, celah keamanan, potensi crash) yang **wajib diperbaiki** sebelum PR boleh digabung.
-- **Konteks di Dunia Kerja:** *"Nit: nama fungsi ini bisa lebih jelas, tapi selebihnya LGTM!"*
+- **Konteks di Dunia Kerja:** *"Nit: nama fungsi ini bisa lebih jelas, tapi selebihnya LGTM!"* Dalam diskusi desain, definisi SRP yang subjektif sering memicu debat berkepanjangan saat *code review* jika tidak disertai kriteria objektif seperti `LCOM4` dan `CBO` (lihat [01](01-arsitektur-dan-desain-kode.md) & [02](02-static-analysis-dan-code-quality.md)).
 
 ### Merge vs Squash vs Rebase
 - **Inti Konsep:** Tiga cara menggabungkan riwayat commit di Git:
