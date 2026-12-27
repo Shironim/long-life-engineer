@@ -23,7 +23,8 @@ Istilah-istilah di domain ini membahas **seni visual, komposisi, teori warna, es
 ### Macrostructure & Pola Komposisi Landing Page
 - **Inti Konsep:**
   - **Macrostructure:** Kerangka besar layar (sidebar kiri + top bar tipis, centered stack, split 2 kolom, atau *bento grid*). Selalu tentukan dan perbaiki *macrostructure* lebih dulu sebelum memoles warna atau font.
-  - **Alternating Split (*Zig-Zag* Layout):** Urutan blok fitur 2 kolom yang posisi teks dan visualnya saling bertukar (kiri–kanan → kanan–kiri) agar ritme pemindaian panjang tidak monoton.
+  - **Split Layout:** Komposisi dua bagian berdampingan (*side by side*), umumnya membagi teks/aksi di satu sisi dan visual/pratinjau di sisi lain.
+  - **Alternating Split (*Zigzag Layout*):** Urutan blok fitur 2 kolom yang posisi teks dan visualnya saling bertukar setiap baris (kiri–kanan → kanan–kiri) agar ritme pemindaian panjang tidak monoton.
   - **Before/After Comparison Panel:** Dua panel visual berdampingan yang mengontraskan kondisi lama yang kacau (*Before*, mis. *tonal tint* merah/pink lembut) dengan kondisi rapi memakai produk (*After*, mis. *tonal tint* mint lembut)—mempercepat pemahaman nilai tanpa paragraf panjang.
 - **Konteks di Dunia Kerja:** *"Ubah dulu **macrostructure**-nya dari 3 kartu seragam menjadi **alternating split** dengan satu blok **before/after comparison panel**."*
 

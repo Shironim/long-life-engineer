@@ -64,14 +64,18 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
   - **Alignment, Two-Edge Alignment, & Optical Alignment:** *Alignment* sejajar matematis; **Two-Edge Alignment** memastikan setiap kontrol menempel pada minimal dua garis bantu tepi (misal rata kiri kontainer dan rata baseline judul), bukan melayang di ruang kosong; *Optical Alignment* menggeser elemen 1–2px secara manual agar **terlihat** sejajar di mata manusia (misal ikon segitiga "Play" di dalam lingkaran digeser sedikit ke kanan).
   - **Dissolving Nested Cards:** Teknik positif pengganti *Box Soup*—menghapus kartu di dalam kartu (*border* di atas *border*) dan menggantinya dengan ruang kosong (`2×` proximity) atau garis pemisah `1px` (*hairline divider*).
 
-### Density, Content Max-Width, Bento Grid, Sticky Elements, & Z-Index Scale
+### Density, Container, Bento Grid, Masonry, Sticky Header, & Floating Nav
 - **Inti Konsep:**
   - **Density / Information Density:** Seberapa padat data dalam satu layar (dashboard analitik butuh *high density*; landing page butuh *low density*).
-  - **Content Max-Width:** Batas lebar maksimum kontainer agar teks tidak melebar tak terkendali di monitor ultrawide.
-  - **Bento Grid:** Tata letak kotak-kotak asimetris rapi (terinspirasi kotak bento Jepang) untuk menampilkan beberapa sorotan fitur.
-  - **Sticky Elements & Layering / Z-Index Scale:** Elemen yang menempel saat scroll (`position: sticky`, misal header tabel atau tombol simpan) serta skala `z-index` terstandar agar dropdown, modal, dan toast tidak saling menimpa sembarangan.
+  - **Container (*Content Max-Width*):** Pembungkus yang membatasi lebar maksimum konten agar teks tidak melebar tak terkendali di monitor ultrawide.
+  - **Bento Grid:** Tata letak kotak-kotak dengan ukuran kartu bervariasi dan asimetris rapi (terinspirasi kotak bento Jepang) untuk menampilkan beberapa sorotan fitur.
+  - **Masonry Layout:** Tata letak multi-kolom dengan lebar kartu sama tetapi tinggi bebas mengikuti isi alaminya (seperti Pinterest), sehingga celah vertikal antar-kartu rapat tanpa ruang kosong canggung.
+  - **Sticky Header & Sticky Elements:** Header atau elemen yang menempel di tepi layar saat pengguna menggulir (`position: sticky`, misal header tabel, toolbar, atau tombol simpan; untuk *shrinking header* di mobile lihat [20. Mobile Design](20-mobile-design-dan-ergonomics.md)).
+  - **Floating Nav (*Detached Pill Menu*):** Bilah navigasi berbentuk kapsul yang melayang terlepas dari tepi atas atau bawah viewport (dengan margin luar dan bayangan/*backdrop blur*), populer pada *landing page* dan aplikasi modern.
+  - **Layering / Z-Index Scale:** Skala `z-index` terstandar agar dropdown, modal, dan toast tidak saling menimpa sembarangan.
   - **Above the Fold & F/Z-Pattern:** Area layar yang langsung terlihat sebelum user scroll, serta pola alami mata memindai teks padat (F) atau halaman visual (Z).
   - **Let the Layout Explain:** Menggunakan tata letak dan kedekatan posisi untuk menjelaskan hubungan antar-elemen tanpa perlu menulis teks instruksi tambahan.
+- **Rujukan Komposisi:** Untuk **Split Layout** (*two halves side by side*) dan **Zigzag Layout** (*alternating split*), lihat [18. Art Direction, Komposisi & Design Taste](18-art-direction-dan-design-taste.md#macrostructure--pola-komposisi-landing-page).
 
 ### Full-Bleed vs Contained Layout, Breakout, & Peek Cue
 - **Inti Konsep:**
@@ -98,11 +102,13 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
   - **Font Pairing & Weight Contrast:** Memadukan dua jenis font (misal *sans-serif* + *monospace* untuk angka/kode) dan membedakan ketebalan (`400` vs `600`/`700`) alih-alih hanya mengandalkan ukuran.
   - **Optical Sizing & Variable Fonts:** Satu file font modern yang ketebalan dan proporsinya bisa berubah halus secara dinamis sesuai ukuran tampilan.
 
-### Tabular Numerals, Text Wrap Balance, Widows/Orphans, & Truncation
+### Tabular Numerals, Balanced Text, Eyebrow, Subhead, & Line Clamp
 - **Inti Konsep:**
   - **Tabular Numerals (`tabular-nums`):** Memaksa setiap angka `0–9` memiliki lebar yang sama persis—wajib pada tabel harga, timer, dan angka metrik agar kolom sejajar vertikal dan tidak bergetar saat berubah.
-  - **Text Wrap Balance / Pretty:** Atribut CSS (`text-wrap: balance` / `pretty`) agar judul dua baris terpotong seimbang dan tidak menyisakan satu kata sendirian di baris terakhir (**Widows / Orphans**).
-  - **Truncation / Line Clamp & Overline Labels:** Memotong teks panjang dengan elipsis (`...`) setelah N baris (`line-clamp`), serta memakai label kecil huruf kapital di atas judul (**Overline Labels / Small Caps**).
+  - **Balanced Text (`text-wrap: balance` / `pretty`):** Atribut CSS agar judul beberapa baris terpotong seimbang (panjang baris merata) dan tidak menyisakan satu kata sendirian di baris terakhir (**Widows / Orphans**).
+  - **Eyebrow (*Overline Label*):** Baris teks kecil (sering *uppercase* atau berwarna aksen) tepat **di atas** *headline* utama untuk memberi konteks kategori atau topik.
+  - **Subhead:** Baris teks pendukung tepat **di bawah** *headline* utama yang menjelaskan nilai atau detail singkat sebelum aksi utama (*CTA*).
+  - **Line Clamp / Truncation:** Memotong teks panjang dengan elipsis (`...`) setelah sejumlah baris tertentu (`line-clamp`) agar tinggi kartu atau baris tabel tetap konsisten.
 
 ---
 
@@ -128,11 +134,13 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
   - **Inset Highlights & Hairline Borders:** Garis tepi super tipis (`1px` atau `0.5px` semi-transparan) serta sorotan cahaya tipis di sisi atas komponen untuk memberi kesan kedalaman di mode gelap maupun terang.
   - **Border vs Shadow Separation & Dividers vs Spacing:** Memilih kapan memisahkan area cukup dengan jarak (*spacing*), garis tipis (*divider*), atau perbedaan warna permukaan (*surface*).
 
-### Concentric Radii, Corner Smoothing (Squircles), Glass, & Grain
+### Concentric Radii, Corner Smoothing (Squircles), Glass, Grain, Dot Grid, & Edge Fade
 - **Inti Konsep:**
   - **Corner Radius Scale & Concentric Radii:** Jika sebuah kartu luar punya `border-radius: 16px` dan padding `8px`, maka elemen di dalamnya harus memakai `16 - 8 = 8px` (**Concentric Radii**) agar lengkungannya sejajar sempurna.
   - **Corner Smoothing / Squircles:** Lengkungan sudut yang transisinya halus seperti ikon iOS/macOS, bukan seperempat lingkaran kaku.
-  - **Background Blur / Glass & Noise / Grain:** Efek kaca buram (`backdrop-filter: blur`) untuk konteks berlapis serta tekstur *grain* halus agar gradien tidak tampak patah (*banding*).
+  - **Backdrop Blur (*Frosted Glass*) & Noise / Grain:** Efek kaca buram (`backdrop-filter: blur`) untuk permukaan melayang/berlapis serta tekstur *grain* halus agar gradien tidak tampak patah (*banding*).
+  - **Dot Grid:** Pola titik-titik kecil berulang pada latar kanvas atau seksi (biasanya kontras sangat rendah) untuk memberi kesan presisi struktural dan ruang kerja tanpa mengganggu konten.
+  - **Edge Fade:** Efek memudar transparan secara bertahap di tepi kontainer (`mask-image` / gradien senada latar) untuk menandakan area *scroll* horizontal, *carousel*, atau *marquee* agar potongan konten tidak tampak kaku.
 
 ---
 
@@ -168,14 +176,26 @@ Istilah-istilah di domain ini adalah kosakata presisi untuk merancang antarmuka 
 - **Passkey / Biometric & OTP Auto-Fill UX:** Pengalaman login modern yang mengurangi friksi ketik manual (`inputmode="numeric"`, `autocomplete="one-time-code"` untuk OTP, serta fallback kode manual bila biometrik gagal).
 - **Double-Submit Prevention:** Menonaktifkan tombol atau mengunci request saat form sedang diproses (dilengkapi indikator *pending* yang menjaga lebar tombol agar tidak bergeser) supaya klik berulang tidak mengirim aksi ganda.
 - **Inline Validation & Input Masks:** Validasi error langsung di bawah field begitu user selesai mengetik (bukan setelah submit), serta *input mask* yang otomatis memformat nomor kartu/telepon.
-- **Toasts / Snackbars:** Notifikasi singkat non-mengganggu di sudut layar untuk konfirmasi aksi (*"Tersimpan"*).
-- **Modals / Sheets / Drawers / Popovers & Tooltips:**
+- **Modals / Drawer / Bottom Sheet / Popover / Tooltip / Toast / Banner:**
   - *Modal:* Dialog tengah yang mengunci fokus untuk keputusan penting.
-  - *Sheet / Drawer:* Panel geser dari samping atau bawah (umum di mobile).
-  - *Popover:* Kotak mengambang kecil di dekat tombol pemicu yang berisi menu/form ringan.
-  - *Tooltip:* Penjelasan teks singkat saat hover/focus (jangan taruh tombol penting di dalamnya).
-- **Command Palette (`Cmd+K`), Segmented Controls / Tabs, & Combobox / Typeahead:** Pencarian cepat berbasis keyboard, pemilih opsi sejajar (*segmented control*), dan dropdown yang bisa diketik untuk menyaring ribuan opsi (*combobox*).
-- **Stepper / Wizard, Chips / Badges / Tags, Data Tables, Pagination / Infinite Scroll, Avatars / Fallbacks, & Icon Grid / Stroke Weight:** Panduan langkah bertahap, label status/filter kecil, tabel data kaya aksi, fallback inisial bila foto profil gagal dimuat, serta keseragaman ketebalan garis (*stroke weight*) antar-ikon.
+  - *Drawer:* Panel overlay yang meluncur masuk dari samping kiri/kanan layar untuk navigasi, filter, atau detail tambahan.
+  - *Bottom Sheet:* Panel yang meluncur naik dari bawah layar pada ponsel (di dalam *thumb zone*; detail *snap points* ada di [20. Mobile Design, Touch Ergonomics & Pola Native](20-mobile-design-dan-ergonomics.md)).
+  - *Popover:* Panel mengambang kecil yang terbuka saat klik di dekat tombol pemicu (berisi menu, pemilih tanggal, atau form ringan).
+  - *Tooltip:* Label teks singkat yang muncul saat *hover* atau *focus* untuk menjelaskan elemen (jangan taruh tombol penting di dalamnya).
+  - *Toast / Snackbar:* Notifikasi singkat non-memblokir yang muncul sementara lalu menghilang otomatis.
+  - *Banner:* Pesan status tingkat halaman atau seksi yang tetap bertahan di layar sampai masalah selesai atau ditutup pengguna.
+- **Breadcrumbs:** Jalur navigasi hierarkis (*Beranda > Produk > Sepatu*) yang menunjukkan posisi pengguna saat ini dan memungkinkan lompat cepat ke level induk.
+- **Command Palette (`Cmd+K`) & Combobox / Typeahead:** Pencarian dan eksekusi perintah cepat berbasis keyboard (*command palette*), serta *dropdown* yang bisa diketik untuk menyaring banyak opsi (*combobox*).
+- **Tabs vs Segmented Control:**
+  - *Tabs:* Berpindah antar-seksi atau kategori konten berbeda di dalam satu halaman.
+  - *Segmented Control:* Mengganti mode atau tampilan (*view*) pada dataset yang sama (misal *Daftar / Grid* atau *Bulanan / Tahunan*).
+- **Chip vs Badge:**
+  - *Chip:* Elemen kecil interaktif yang dapat diklik, dipilih, atau dihapus (misal filter aktif atau tag kategori).
+  - *Badge:* Label status kecil yang umumnya statis untuk penanda singkat (misal *"Baru"*, *"Aktif"*, atau jumlah notifikasi).
+- **Kebab Menu & Split Button:**
+  - *Kebab Menu (`⋮`):* Tombol ikon tiga titik vertikal yang menampung daftar aksi tambahan/sekunder agar baris tabel atau kartu tetap bersih.
+  - *Split Button:* Tombol gabungan yang memisahkan **satu aksi utama** (langsung dieksekusi saat diklik) dengan tombol panah kecil untuk **menu opsi turunan** (misal *Simpan* | `▾` *Simpan sebagai draf*).
+- **Stepper / Wizard, Data Tables, Pagination / Infinite Scroll, Avatars / Fallbacks, & Icon Grid / Stroke Weight:** Indikator urutan langkah pada proses bertahap (*stepper*), tabel data kaya aksi, fallback inisial bila foto profil gagal dimuat, serta keseragaman ketebalan garis (*stroke weight*) antar-ikon.
 
 ### Interactive State Matrix
 - **Inti Konsep:** Daftar periksa sistematis yang memastikan setiap komponen interaktif memiliki visual dan perilaku jelas untuk seluruh kondisi: `default`, `hover`, `focus-visible`, `active`, `disabled`, `loading`, `empty`, dan `error`—bukan hanya tampilan statis *happy path*.

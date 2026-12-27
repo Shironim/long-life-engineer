@@ -124,7 +124,7 @@ describe('term-search-core indexing', () => {
     )
     assert.equal(
       searchTerms(index, 'sticky header', 1)[0]?.entry.headingSlug,
-      'virtual-keyboard-avoidance-shrinking-header',
+      'density-container-bento-grid-masonry-sticky-header-floating-nav',
     )
     assert.equal(
       searchTerms(index, 'theme flash', 2)[1]?.entry.term,
