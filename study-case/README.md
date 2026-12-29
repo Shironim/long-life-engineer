@@ -23,3 +23,6 @@ Di dunia nyata, masalah teknik jarang hanya memakai satu struktur data atau satu
 | 03 | [Gmail](03-gmail-search-inbox-sync.md) | Pencarian instan di jutaan email, threading, Undo Send, spam | Inverted Index, Two Pointers, Bayes Log-Prob, Delayed Queue, Pipeline |
 | 04 | [Uber / Gojek](04-uber-gojek-geospatial-dispatch.md) | 250k GPS ping/detik, driver terdekat, anti double-book | H3 Hex Grid, Haversine, A\*, Atomic Lock, State Machine, Surge Clamp |
 | 05 | [Stripe / Payment Ledger](05-stripe-payment-gateway-ledger.md) | Anti double-charge, pembukuan akurat, webhook reliabel | Integer Minor Units, Double-Entry ACID, Outbox, Idempotency, Adapter |
+| 06 | [Netflix](06-netflix-video-streaming-cdn-dan-chaos.md) | Streaming 4K tanpa *rebuffer*, ratusan Tbps CDN, *regional failover* | ABR (HLS/DASH, BOLA), Open Connect CDN, Transcoding DAG, VMAF, Chaos Kong |
+| 07 | [TikTok](07-tiktok-recommendation-feed-ranking.md) | Seleksi 100M+ video dalam `< 150 ms`, adaptasi *real-time*, *cold start* | Multi-Stage Funnel, HNSW ANN, Online Feature Store, Bandit, Latency Budget |
+| 08 | [Figma](08-figma-realtime-multiplayer-crdt.md) | Multiplayer kanvas tanpa konflik, *undo* kolaboratif, 100k+ objek 60 FPS | Property-Level LWW, Fractional Indexing, Authoritative WS, WebGL/Wasm, BVH |

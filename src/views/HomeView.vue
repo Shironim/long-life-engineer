@@ -4,16 +4,20 @@ import { RouterLink } from 'vue-router'
 import {
   ArrowRight,
   BookOpen,
+  Bot,
   Boxes,
   Brain,
   BrainCircuit,
   BriefcaseBusiness,
   Building2,
   Calculator,
+  CloudCog,
+  Compass,
   Cpu,
   Database,
   Globe,
   Layers,
+  Lock,
   Network,
   ShieldCheck,
   Terminal,
@@ -85,6 +89,13 @@ const paths: LearningPathItem[] = [
     page: documentByPath.get('design-pattern/README.md'),
   },
   {
+    title: 'Software Architecture',
+    description:
+      'DDD & bounded context, Clean/Hexagonal, Modular Monolith vs Microservices, EDA/CQRS/Saga, evolusi API, dan ADR/RFC.',
+    icon: Compass,
+    page: documentByPath.get('software-architecture/README.md'),
+  },
+  {
     title: 'System Design',
     description:
       'Alur HTTP, indexing SQL, ACID, caching, load balancing, queue, dan observability.',
@@ -94,35 +105,56 @@ const paths: LearningPathItem[] = [
   {
     title: 'Database Engineering',
     description:
-      'B-Tree vs LSM-Tree, WAL & buffer pool, MVCC/vacuum, query planner, connection pooling, dan vector/TSDB.',
+      'B-Tree vs LSM-Tree, WAL, MVCC, query planner & EXPLAIN ANALYZE, pooling, distributed SQL/sharding, hingga zero-downtime migration & DR.',
     icon: Database,
     page: documentByPath.get('database-engineering/README.md'),
   },
   {
     title: 'Data Engineering',
     description:
-      'OLTP vs OLAP, Parquet, star schema & SCD, ETL/ELT, CDC, streaming, lakehouse, dan data quality.',
+      'OLTP vs OLAP, Parquet, star schema, ETL/ELT, CDC, Kafka/Flink streaming state, lakehouse, feature store, dan data governance.',
     icon: Workflow,
     page: documentByPath.get('data-engineering/README.md'),
   },
   {
     title: 'OS, Concurrency & Testing',
     description:
-      'Virtual memory, CPU cache, epoll/event loop, mutex/deadlock, worker pool, test doubles, dan deterministic testing.',
+      'Virtual memory, CPU cache, epoll, mutex/deadlock, worker pool, deterministic testing, distributed tracing/eBPF, dan chaos/fuzz testing.',
     icon: ShieldCheck,
     page: documentByPath.get('systems-concurrency-testing/README.md'),
   },
   {
     title: 'Frontend Engineering',
     description:
-      'Rendering pipeline, event loop & web workers, state/async flow, Core Web Vitals, dan browser security.',
+      'Rendering pipeline, event loop, state/async flow, Core Web Vitals, security, SSR/RSC/edge, design systems/a11y/i18n, dan micro-frontends.',
     icon: Globe,
     page: documentByPath.get('frontend-engineering/README.md'),
   },
   {
+    title: 'DevOps, Cloud & SRE',
+    description:
+      'Linux containers & cgroups, Kubernetes scheduling, CI/CD & GitOps, Terraform IaC, VPC/service mesh, SLI/SLO/incident, dan FinOps.',
+    icon: CloudCog,
+    page: documentByPath.get('devops-cloud-sre/README.md'),
+  },
+  {
+    title: 'Security Engineering',
+    description:
+      'Threat modeling STRIDE, applied cryptography & KMS, OAuth 2.1/OIDC/Passkeys, OWASP Top 10, Zero Trust secrets, dan supply chain SBOM.',
+    icon: Lock,
+    page: documentByPath.get('security-engineering/README.md'),
+  },
+  {
+    title: 'AI & Agent Engineering',
+    description:
+      'LLM internals, context engineering, hybrid RAG, AI agents & MCP, evaluasi RAGAS/CI, evaluation-driven skills, guardrails, serta latensi & biaya.',
+    icon: Bot,
+    page: documentByPath.get('ai-agent-engineering/README.md'),
+  },
+  {
     title: 'Study Case',
     description:
-      'Bedah arsitektur WhatsApp, Discord, Gmail, Uber/Gojek, dan Stripe di skala industri.',
+      'Bedah arsitektur WhatsApp, Discord, Gmail, Uber/Gojek, Stripe, Netflix, TikTok, dan Figma di skala industri.',
     icon: Building2,
     page: documentByPath.get('study-case/README.md'),
   },

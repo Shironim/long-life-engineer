@@ -1,0 +1,151 @@
+[
+  {
+    "id": "sec-01-threat-q1",
+    "track": "security-engineering",
+    "docId": "security-engineering-01-threat-modeling-stride-dan-attack-surface",
+    "sectionAnchor": "3-insiden-nyata-failure-modes",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Pada insiden Capital One (2019), satu celah *misconfiguration* WAF yang memicu SSRF berujung pada kebocoran >100 juta data nasabah. Bagaimana prinsip **Defense in Depth** dan **Trust Boundary** seharusnya membatasi *blast radius* insiden tersebut?",
+    "keyPoints": [
+      "Kesalahan tidak berhenti di lapisan WAF; IAM role pada instans EC2 yang tertembus ternyata *over-privileged* dan bisa membaca ratusan S3 bucket sensitif.",
+      "Defense in Depth memastikan tidak ada satu lapisan pertahanan tunggal: meski WAF/aplikasi tertembus, prinsip *least privilege* di IAM dan segmentasi *trust boundary* membatasi akses hanya ke resource minimum.",
+      "Di sisi metadata service, mengaktifkan IMDSv2 dan memblokir akses ke `169.254.169.254` dari proxy aplikasi menambah lapisan pencegahan tambahan."
+    ],
+    "explanation": "Threat modeling dengan DFD + trust boundary memaksa tim mengasumsikan setiap komponen publik suatu saat bisa tertembus, sehingga dampak kebocoran tetap terisolasi.",
+    "tags": ["threat-modeling", "defense-in-depth", "least-privilege", "stride"]
+  },
+  {
+    "id": "sec-02-crypto-q1",
+    "track": "security-engineering",
+    "docId": "security-engineering-02-applied-cryptography-hashing-tls-kms",
+    "sectionAnchor": "3-insiden-nyata-failure-modes",
+    "type": "mcq",
+    "difficulty": 3,
+    "sourceOrigin": "curated",
+    "prompt": "Sebuah microservice mengenkripsi data sensitif menggunakan **AES-256-GCM** dengan *counter* nonce di memori yang mulai dari `0` setiap kali container di-restart (memakai kunci yang sama). Apa dampak kriptografis yang terjadi?",
+    "options": [
+      "Tidak ada dampak karena AES-256-GCM otomatis mengacak kunci internalnya.",
+      "Terjadi *AES-GCM Nonce Reuse*: XOR dua plaintext langsung bocor dan kunci autentikasi GCM dapat direkonstruksi (*Forbidden Attack*), menghancurkan kerahasiaan sekaligus integritas.",
+      "Hanya membuat proses dekripsi 2× lebih lambat tanpa dampak keamanan.",
+      "Hanya berdampak jika plaintext berukuran lebih dari 1 GB."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Ingat sifat mode CTR/GCM ketika pasangan `(key, nonce)` yang sama dipakai lebih dari sekali."
+    ],
+    "keyPoints": [
+      "Pada AES-GCM, memakai ulang `nonce` dengan kunci yang sama menghasilkan *keystream* identik sehingga `C1 XOR C2 = P1 XOR P2`.",
+      "Lebih parah lagi, *nonce reuse* pada GCM membocorkan *authentication subkey* (GHASH) sehingga penyerang dapat memalsukan ciphertext valid (*Forbidden Attack*).",
+      "Solusi: hasilkan nonce 96-bit acak dari CSPRNG per enkripsi (atau rotasi DEK via KMS envelope encryption)."
+    ],
+    "explanation": "Keunikan nonce adalah syarat mutlak keamanan AES-GCM. Counter in-memory yang kembali ke 0 saat container restart adalah bug kriptografi fatal di lingkungan cloud/container.",
+    "tags": ["cryptography", "aes-gcm", "nonce-reuse", "kms"]
+  },
+  {
+    "id": "sec-02-crypto-q2",
+    "track": "security-engineering",
+    "docId": "security-engineering-02-applied-cryptography-hashing-tls-kms",
+    "sectionAnchor": "1-teori-cara-kerja",
+    "type": "compare",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "compareSides": ["SHA-256", "Argon2id / bcrypt"],
+    "prompt": "Bandingkan **SHA-256** vs **Argon2id** untuk penyimpanan *password* pengguna di database. Mengapa SHA-256 (meski diberi salt) tetap tidak aman untuk password?",
+    "keyPoints": [
+      "SHA-256 dirancang agar sangat cepat dihitung (miliaran hash per detik di GPU modern), sehingga jika database dump bocor, penyerang dapat melakukan *offline brute-force/dictionary attack* dengan sangat murah.",
+      "Argon2id adalah *password hashing / KDF* yang sengaja lambat, *memory-hard*, dan selalu menyertakan *unique random salt* per password, membuat serangan paralel via GPU/ASIC jauh lebih mahal.",
+      "SHA-256 tepat untuk integritas file/checksum atau HMAC token berentropi tinggi, bukan untuk password manusia yang berentropi rendah."
+    ],
+    "explanation": "Memilih fungsi hash yang tepat bergantung pada entropi input dan model ancaman. Untuk password pengguna, gunakan selalu Argon2id (atau bcrypt/scrypt) dengan parameter cost memadai.",
+    "tags": ["cryptography", "password-hashing", "argon2id", "sha256"]
+  },
+  {
+    "id": "sec-03-identity-q1",
+    "track": "security-engineering",
+    "docId": "security-engineering-03-identity-oauth2-oidc-jwt-dan-passkeys",
+    "sectionAnchor": "3-insiden-nyata-failure-modes",
+    "type": "mcq",
+    "difficulty": 3,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa **FIDO2 / WebAuthn Passkeys** kebal terhadap serangan *real-time phishing reverse proxy* (seperti Evilginx) yang sering berhasil menembus kombinasi password + TOTP/SMS?",
+    "options": [
+      "Karena Passkeys mengirim kode OTP 12 digit lewat saluran SMS terenkripsi.",
+      "Karena autentikasi WebAuthn menggunakan tanda tangan kriptografi asimetris yang secara kriptografis terikat pada *origin* (domain) sebenarnya di browser; domain palsu phishing tidak akan cocok.",
+      "Karena Passkeys menonaktifkan penggunaan cookie sesi di seluruh aplikasi web.",
+      "Karena Passkeys menyimpan password plaintext di server OAuth."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Pada phishing proxy, pengguna tertipu memasukkan password dan kode TOTP ke domain palsu (`login-perusahaan.evil.com`), lalu proxy meneruskannya secara real-time ke server asli.",
+      "WebAuthn/Passkeys mengikat *challenge* dan kredensial kunci publik/privat pada *origin* (`rpId`) yang diverifikasi langsung oleh browser/OS.",
+      "Saat berada di domain phishing, authenticator tidak akan mengeluarkan tanda tangan valid untuk domain asli, mematahkan serangan AiTM (*Adversary-in-the-Middle*)."
+    ],
+    "explanation": "Insiden besar seperti Uber dan Twilio (2022) mendorong adopsi WebAuthn/Passkeys karena *origin-bound cryptographic authentication* adalah pertahanan paling kuat melawan phishing modern.",
+    "tags": ["identity", "passkeys", "webauthn", "phishing"]
+  },
+  {
+    "id": "sec-04-owasp-q1",
+    "track": "security-engineering",
+    "docId": "security-engineering-04-owasp-top-10-dan-secure-coding",
+    "sectionAnchor": "2-contoh-kode-vulnerable-vs-fixed",
+    "type": "debug",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Temukan kerentanan **BOLA/IDOR** dan **TOCTOU Race Condition** pada handler penarikan saldo berikut, lalu jelaskan perbaikannya.",
+    "codeLanguage": "ts",
+    "codeSnippet": "app.post('/wallets/:walletId/withdraw', authMiddleware, async (req, res) => {\n  const wallet = await db.wallets.findById(req.params.walletId);\n  if (!wallet || wallet.balance < req.body.amount) {\n    return res.status(400).json({ error: 'Saldo tidak cukup' });\n  }\n  await db.wallets.update(wallet.id, { balance: wallet.balance - req.body.amount });\n  return res.json({ ok: true });\n});",
+    "hints": [
+      "Periksa apakah `req.user.id` pernah dicocokkan dengan pemilik wallet, dan apa yang terjadi jika 20 request datang bersamaan."
+    ],
+    "keyPoints": [
+      "**BOLA/IDOR:** Handler tidak memverifikasi `wallet.ownerId === req.user.id`, sehingga pengguna terautentikasi bisa menarik saldo dari `walletId` milik orang lain.",
+      "**TOCTOU Race Condition (Double-Spend):** Pola *check-then-act* terpisah memungkinkan beberapa request paralel (mis. *HTTP/2 single-packet attack*) sama-sama lolos cek `balance >= amount` sebelum saldo berkurang.",
+      "Perbaikan: wajibkan filter kepemilikan (`WHERE id = $1 AND owner_id = $2`) dan lakukan pengurangan secara atomik (`AND balance >= $3` dalam satu `UPDATE ... RETURNING` atau `SELECT ... FOR UPDATE` dalam transaksi)."
+    ],
+    "explanation": "Menggabungkan validasi kepemilikan objek dengan update atomik di database menutup dua celah OWASP/fintech paling sering dieksploitasi sekaligus.",
+    "tags": ["owasp", "idor", "race-condition", "secure-coding"]
+  },
+  {
+    "id": "sec-05-secrets-q1",
+    "track": "security-engineering",
+    "docId": "security-engineering-05-secrets-management-dan-zero-trust",
+    "sectionAnchor": "3-insiden-nyata-failure-modes",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa menulis `COPY .env /app/.env` diikuti `RUN rm /app/.env` di dalam `Dockerfile` tetap membocorkan seluruh rahasia di dalam container image?",
+    "keyPoints": [
+      "Container image dibangun dari tumpukan *immutable filesystem layers* (overlayfs).",
+      "Perintah `RUN rm /app/.env` hanya menulis *whiteout marker* di layer atas agar file tersembunyi saat runtime, tetapi file `.env` asli tetap tersimpan utuh di layer `COPY` sebelumnya.",
+      "Siapa pun yang memiliki akses pull image dapat mengekstrak `.env` dari layer lama lewat `docker save` / `docker history`; rahasia wajib disuntikkan saat runtime (Secret Manager/Vault) atau lewat `--mount=type=secret` di BuildKit."
+    ],
+    "explanation": "Rahasia tidak boleh pernah masuk ke dalam layer image atau repositori Git. Gunakan *runtime secret injection* atau **OIDC Workload Identity** untuk menghilangkan kunci statis sama sekali.",
+    "tags": ["secrets-management", "docker", "zero-trust", "oidc"]
+  },
+  {
+    "id": "sec-06-supplychain-q1",
+    "track": "security-engineering",
+    "docId": "security-engineering-06-supply-chain-security-sbom-dan-ci-hardening",
+    "sectionAnchor": "3-insiden-nyata-failure-modes",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Pada insiden kompromi GitHub Action `tj-actions/changed-files` (Maret 2025), penyerang memindahkan *version tag* (`@v35`, `@v45`) ke commit berbahaya yang membocorkan secrets runner. Praktik CI hardening mana yang secara langsung melindungi repositori dari serangan ini?",
+    "options": [
+      "Menggunakan tag `@main` agar selalu mendapat perbaikan keamanan terbaru.",
+      "Mengunci (*pin*) seluruh GitHub Actions pihak ketiga ke **full 40-char commit SHA** yang immutable, dikombinasikan dengan prinsip *least-privilege* `permissions:` pada workflow.",
+      "Menjalankan `pull_request_target` dengan checkout langsung ke kode PR eksternal.",
+      "Menonaktifkan lockfile (`package-lock.json`) agar dependensi selalu segar."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Tag Git (`@v4`, `@v35`) bersifat *mutable* dan bisa diarahkan ulang jika akun maintainer atau repo pihak ketiga dibajak.",
+      "Commit SHA 40-karakter bersifat *immutable* secara kriptografis, sehingga workflow tidak akan diam-diam menjalankan kode berbahaya meski tag dipindahkan.",
+      "Membatasi `permissions:` secara eksplisit (mis. `contents: read`) dan menghindari `pull_request_target` pada kode PR tak tepercaya memperkecil dampak bila runner berkompromi."
+    ],
+    "explanation": "Supply chain security di CI/CD dimulai dari hal deterministik: pin Actions ke commit SHA, gunakan `npm ci` dengan lockfile, dan terapkan least-privilege permissions.",
+    "tags": ["supply-chain", "ci-hardening", "github-actions", "sbom"]
+  }
+]

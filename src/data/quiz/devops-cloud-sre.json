@@ -1,0 +1,157 @@
+[
+  {
+    "id": "devops-01-containers-q1",
+    "track": "devops-cloud-sre",
+    "docId": "devops-cloud-sre-01-linux-containers-cgroups-namespaces",
+    "sectionAnchor": "6-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa penggunaan *exec form* (`ENTRYPOINT [\"/app/server\"]`) pada `Dockerfile` jauh lebih disarankan daripada *shell form* (`ENTRYPOINT /app/server`) di Kubernetes?",
+    "options": [
+      "Shell form tidak mendukung variabel lingkungan dari ConfigMap.",
+      "Exec form menjalankan binary aplikasi langsung sebagai PID 1 sehingga sinyal `SIGTERM` saat pod berhenti diterima langsung untuk *graceful shutdown*, bukan tertahan oleh proses `/bin/sh`.",
+      "Exec form otomatis menonaktifkan cgroups memory limit agar container tidak terkena OOMKill.",
+      "Shell form hanya bisa berjalan di image distroless."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Pikirkan proses mana yang menjadi PID 1 saat `SIGTERM` dikirim oleh kubelet."
+    ],
+    "keyPoints": [
+      "Pada shell form, `/bin/sh -c` menjadi PID 1 dan sering tidak meneruskan `SIGTERM` ke proses anak.",
+      "Akibatnya aplikasi tidak melakukan *graceful shutdown*, koneksi aktif terputus mendadak, dan pod baru mati paksa via `SIGKILL` setelah `terminationGracePeriodSeconds`.",
+      "Exec form (JSON array) menempatkan binary aplikasi sebagai PID 1 dan kompatibel dengan image *distroless* yang memang tidak punya shell."
+    ],
+    "explanation": "Graceful shutdown sangat krusial agar *in-flight request* selesai bersih saat rolling deployment atau scale-down. Exec form memastikan sinyal `SIGTERM` dari runtime langsung sampai ke proses aplikasi.",
+    "tags": ["containers", "dockerfile", "sigterm", "linux"]
+  },
+  {
+    "id": "devops-02-k8s-q1",
+    "track": "devops-cloud-sre",
+    "docId": "devops-cloud-sre-02-kubernetes-architecture-dan-scheduling",
+    "sectionAnchor": "4-mode-kegagalan-produksi-pitfalls",
+    "type": "debug",
+    "difficulty": 3,
+    "sourceOrigin": "curated",
+    "prompt": "Saat PostgreSQL mengalami lonjakan latensi 5 detik, seluruh pod `order-api` di Kubernetes tiba-tiba di-restart serentak (*restart storm*) hingga layanan lumpuh total. Identifikasi kesalahan pada konfigurasi probe berikut dan jelaskan perbaikannya.",
+    "codeLanguage": "yaml",
+    "codeSnippet": "livenessProbe:\n  httpGet:\n    path: /healthz/full # menjalankan SELECT 1 ke PostgreSQL & ping Redis\n    port: 8080\n  periodSeconds: 5\n  timeoutSeconds: 2\n  failureThreshold: 2",
+    "hints": [
+      "Bedakan fungsi `livenessProbe` dan `readinessProbe` terhadap dependensi eksternal."
+    ],
+    "keyPoints": [
+      "`livenessProbe` memeriksa dependensi eksternal (PostgreSQL & Redis), sehingga gangguan sementara di DB membuat kubelet mengira semua pod aplikasi rusak dan membunuhnya serentak.",
+      "Restart massal justru memicu *thundering herd* (lonjakan koneksi baru & cold start) tepat saat DB sedang mencoba pulih.",
+      "Perbaikan: buat `livenessProbe` hanya mengecek kesehatan internal proses (tidak deadlock/hang), dan taruh pengecekan kesiapan melayani trafik di `readinessProbe` (bahkan hati-hati agar tidak memutus semua endpoint sekaligus)."
+    ],
+    "explanation": "Aturan emas Kubernetes: me-restart pod tidak akan menyembuhkan database yang sedang lambat. Liveness harus ringan dan terisolasi pada proses lokal; readiness yang mengatur apakah pod boleh menerima trafik Service.",
+    "tags": ["kubernetes", "liveness-probe", "readiness-probe", "resilience"]
+  },
+  {
+    "id": "devops-03-cicd-q1",
+    "track": "devops-cloud-sre",
+    "docId": "devops-cloud-sre-03-cicd-pipeline-dan-deployment-strategies",
+    "sectionAnchor": "4-mode-kegagalan-produksi-pitfalls",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Saat menjalankan *Canary Deployment* untuk rilis `v2`, skrip migrasi pra-deploy langsung mengganti nama kolom `user_phone` menjadi `phone_number`. Mengapa ini langsung menyebabkan outage dan membuat *rollback* gagal, serta pola apa yang harus dipakai?",
+    "keyPoints": [
+      "Selama canary/rolling deployment, pod `v1` dan `v2` hidup berdampingan mengakses database yang sama; menghapus atau me-rename kolom langsung memecahkan query pod `v1` yang masih melayani mayoritas trafik.",
+      "Rollback ke `v1` juga gagal karena skema database sudah tidak lagi kompatibel dengan kode `v1`.",
+      "Solusi: gunakan pola **Expand-and-Contract** — rilis 1 menambah kolom baru + dual-write, rilis 2 backfill & beralih membaca kolom baru, rilis 3 barulah menghapus kolom lama setelah `v1` tidak ada lagi."
+    ],
+    "explanation": "Strategi deployment modern seperti Rolling, Blue-Green, maupun Canary mensyaratkan perubahan skema database bersifat *backward-compatible* minimal satu versi ke belakang.",
+    "tags": ["cicd", "canary", "database-migration", "expand-and-contract"]
+  },
+  {
+    "id": "devops-04-iac-q1",
+    "track": "devops-cloud-sre",
+    "docId": "devops-cloud-sre-04-infrastructure-as-code-terraform-state",
+    "sectionAnchor": "4-mode-kegagalan-produksi-pitfalls",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Saat meninjau output `terraform plan` untuk database produksi RDS, Anda melihat simbol `-/+` (*must be replaced*) pada resource `aws_db_instance.prod`. Apa arti simbol tersebut dan perlindungan berlapis apa yang seharusnya terpasang?",
+    "options": [
+      "Terraform hanya akan menambahkan tag baru secara *in-place* tanpa downtime.",
+      "Terraform akan menghancurkan instance database lama lalu membuat yang baru (kehilangan data jika tanpa snapshot); lindungi dengan `deletion_protection = true` di level cloud API, `lifecycle { prevent_destroy = true }`, dan peer review plan di PR.",
+      "Terraform akan otomatis melakukan *blue-green cutover* zero-downtime tanpa intervensi.",
+      "State lock sedang aktif sehingga `terraform apply` akan mengabaikan resource tersebut."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Simbol `-/+` berarti *force replacement* (destroy lalu create) karena atribut yang diubah tidak mendukung update *in-place*.",
+      "Perlindungan berlapis diperlukan: `prevent_destroy = true` di Terraform untuk menolak plan destruktif, dan `deletion_protection = true` di sisi cloud provider sebagai pengaman terakhir.",
+      "Menjalankan `terraform plan` otomatis di CI/PR dengan peer review wajib mencegah perubahan destruktif lolos tanpa disadari."
+    ],
+    "explanation": "Kesalahan membaca simbol `-/+` di `terraform plan` adalah salah satu penyebab insiden penghapusan database produksi paling klasik di era IaC.",
+    "tags": ["terraform", "iac", "state-management", "rds"]
+  },
+  {
+    "id": "devops-05-networking-q1",
+    "track": "devops-cloud-sre",
+    "docId": "devops-cloud-sre-05-cloud-networking-vpc-dns-service-mesh",
+    "sectionAnchor": "4-mode-kegagalan-produksi-pitfalls",
+    "type": "recall",
+    "difficulty": 3,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa pengaturan default `ndots:5` di `/etc/resolv.conf` pod Kubernetes sering memicu **DNS Amplification Storm** pada CoreDNS saat aplikasi banyak memanggil API eksternal seperti `api.stripe.com`?",
+    "hints": [
+      "Hitung jumlah tanda titik pada `api.stripe.com` lalu bandingkan dengan `ndots:5`."
+    ],
+    "keyPoints": [
+      "Karena `api.stripe.com` hanya punya 2 titik (< 5), resolver tidak langsung menganggapnya FQDN dan terlebih dahulu mencoba urutan *search domain* internal cluster (`*.svc.cluster.local`, dll.).",
+      "Satu lookup eksternal berubah menjadi hingga 5 query DNS (4 NXDOMAIN internal + 1 sukses eksternal), melipatgandakan beban CoreDNS di trafik tinggi.",
+      "Mitigasi: tambahkan *trailing dot* pada FQDN eksternal (`api.stripe.com.`), turunkan `ndots:2` pada `dnsConfig` pod, atau aktifkan **NodeLocal DNSCache**."
+    ],
+    "explanation": "Memahami perilaku `ndots:5` menjelaskan mengapa klaster Kubernetes berskala besar sering mengalami *intermittent DNS timeout* meskipun CPU pod aplikasi masih rendah.",
+    "tags": ["networking", "kubernetes", "coredns", "dns"]
+  },
+  {
+    "id": "devops-06-sre-q1",
+    "track": "devops-cloud-sre",
+    "docId": "devops-cloud-sre-06-sre-sli-slo-error-budget-dan-incident",
+    "sectionAnchor": "5-mode-kegagalan-produksi-pitfalls",
+    "type": "compare",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "compareSides": ["SLI di Level Pod Internal", "SLI Dekat Pengguna (LB / Gateway / Synthetic)"],
+    "prompt": "Bandingkan pengukuran SLI ketersediaan di level pod internal vs sedekat mungkin dengan pengguna (Load Balancer / API Gateway + *synthetic external probes*).",
+    "keyPoints": [
+      "SLI di level pod internal bisa menampilkan 100% `HTTP 200` padahal pengguna mengalami outage total akibat sertifikat TLS kedaluwarsa di CDN/ALB, DNS salah, atau timeout di gateway.",
+      "SLI yang diukur di Load Balancer / API Gateway bersama *synthetic external probes* mencerminkan pengalaman pengguna yang sesungguhnya (termasuk kegagalan jaringan dan TLS).",
+      "Metrik pod tetap berguna untuk *debugging* akar masalah, tetapi keputusan Error Budget dan alerting SLO wajib bertumpu pada SLI yang dekat dengan pengguna."
+    ],
+    "explanation": "SLI harus mengukur apa yang benar-benar dirasakan pengguna. Jika SLI tidak menangkap gangguan di edge/TLS, tim SRE akan terlambat menyadari outage kritis.",
+    "tags": ["sre", "sli-slo", "error-budget", "monitoring"]
+  },
+  {
+    "id": "devops-07-finops-q1",
+    "track": "devops-cloud-sre",
+    "docId": "devops-cloud-sre-07-cloud-cost-finops-dan-capacity-planning",
+    "sectionAnchor": "6-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Sebuah layanan produksi berjalan di 3 Availability Zone (AZ) dengan kebutuhan kapasitas puncak total 120 core. Agar layanan tetap sanggup menahan trafik puncak jika **1 AZ mati total** (*N+1 AZ redundancy*), berapa minimal kapasitas total yang harus disediakan?",
+    "options": [
+      "120 core (40 core per AZ).",
+      "150 core (50 core per AZ).",
+      "180 core (60 core per AZ).",
+      "240 core (80 core per AZ)."
+    ],
+    "correctIndex": 2,
+    "hints": [
+      "Jika 1 dari 3 AZ mati, hanya 2 AZ yang tersisa untuk menanggung seluruh beban 120 core."
+    ],
+    "keyPoints": [
+      "Ketika 1 AZ gagal, 2 AZ yang tersisa harus menanggung 100% beban puncak (120 core), artinya setiap AZ wajib menyediakan minimal `120 / 2 = 60` core.",
+      "Karena ada 3 AZ yang beroperasi normal, kapasitas total yang harus di-provision adalah `3 × 60 = 180` core (overhead 50%).",
+      "Menyediakan hanya 120 core akan membuat 2 AZ tersisa kelebihan beban (overload 150%) dan memicu *cascading failure* saat failover."
+    ],
+    "explanation": "Dalam *capacity planning* multi-AZ dengan $K$ zona, kapasitas per zona minimal adalah $\\text{Peak} / (K - 1)$. Untuk 3 AZ dan puncak 120 core, dibutuhkan 60 core/AZ atau 180 core total.",
+    "tags": ["finops", "capacity-planning", "multi-az", "high-availability"]
+  }
+]

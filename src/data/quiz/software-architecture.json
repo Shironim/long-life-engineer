@@ -1,0 +1,151 @@
+[
+  {
+    "id": "arch-01-ddd-q1",
+    "track": "software-architecture",
+    "docId": "software-architecture-01-domain-driven-design-bounded-context",
+    "sectionAnchor": "4-failure-modes-anti-patterns-di-produksi",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Tim memasukkan entitas `Customer` bersama seluruh array riwayat `Order` (puluhan ribu baris) di dalam satu **DDD Aggregate** yang sama. Dampak produksi paling cepat terasa ketika pelanggan aktif membuat order baru adalah:",
+    "options": [
+      "Database otomatis beralih dari B-Tree ke LSM-Tree.",
+      "Seluruh grafik objek berjumlah besar di-load ke memori setiap transaksi dan terjadi *optimistic locking contention* tinggi antar-request paralel pada pelanggan yang sama.",
+      "Bounded Context otomatis terpecah menjadi dua microservice terpisah.",
+      "Tidak ada dampak karena DDD Aggregate hanya berlaku di lapisan UI."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Ingat aturan batas konsistensi transaksional pada Aggregate di Tactical DDD."
+    ],
+    "keyPoints": [
+      "Aggregate adalah batas konsistensi transaksional (*consistency boundary*); memuat koleksi tak terbatas di dalamnya menciptakan **God Aggregate**.",
+      "Setiap operasi tulis harus memuat grafik besar dan memicu perebutan versi (*optimistic locking contention*) pada root yang sama.",
+      "Solusi: jaga Aggregate tetap kecil dan hanya menyimpan referensi ID (`customerId`) ke Aggregate lain, bukan seluruh objek anak."
+    ],
+    "explanation": "Aggregate seharusnya hanya membungkus *invariant* yang benar-benar harus konsisten secara atomik dalam satu transaksi; hubungan lintas Aggregate cukup memakai ID dan *eventual consistency*.",
+    "tags": ["ddd", "aggregate", "bounded-context", "architecture"]
+  },
+  {
+    "id": "arch-02-hexagonal-q1",
+    "track": "software-architecture",
+    "docId": "software-architecture-02-clean-hexagonal-dan-layered-architecture",
+    "sectionAnchor": "4-failure-modes-anti-patterns",
+    "type": "debug",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Identifikasi anti-pattern **Leaky Abstraction di Port** pada kode Hexagonal Architecture berikut dan jelaskan bagaimana memperbaikinya.",
+    "codeLanguage": "ts",
+    "codeSnippet": "import { Prisma, Order as PrismaOrder } from '@prisma/client';\n\n// domain/ports/OrderRepository.ts\nexport interface OrderRepository {\n  findById(id: string, tx?: Prisma.TransactionClient): Promise<PrismaOrder | null>;\n  save(order: PrismaOrder): Promise<void>;\n}",
+    "hints": [
+      "Periksa apakah domain port bergantung pada tipe dari library ORM eksternal."
+    ],
+    "keyPoints": [
+      "Interface `OrderRepository` di lapisan domain mengimpor langsung `PrismaOrder` dan `Prisma.TransactionClient` dari `@prisma/client`.",
+      "Hal ini membalik *Dependency Inversion Principle*: domain jadi terikat erat pada detail ORM sehingga sulit diuji tanpa Prisma dan mahal diganti.",
+      "Perbaikan: definisikan entity `Order` murni di domain, kembalikan `Promise<Order | null>`, lakukan mapping Prisma <-> Domain di dalam Adapter, dan gunakan abstraksi *Unit of Work* di Port bila butuh batas transaksi."
+    ],
+    "explanation": "Dalam Clean/Hexagonal Architecture, arah dependensi selalu mengarah ke dalam (Adapter bergantung pada Port/Domain), bukan sebaliknya.",
+    "tags": ["hexagonal-architecture", "clean-architecture", "dependency-inversion", "ports-and-adapters"]
+  },
+  {
+    "id": "arch-03-monolith-q1",
+    "track": "software-architecture",
+    "docId": "software-architecture-03-modular-monolith-vs-microservices",
+    "sectionAnchor": "2-modular-monolith-vs-microservices",
+    "type": "compare",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "compareSides": ["Modular Monolith", "Microservices"],
+    "prompt": "Startup dengan 7 engineer sedang mengejar *product-market fit*, tetapi domain mulai kompleks (Orders, Billing, Inventory). Bandingkan **Modular Monolith** vs **Microservices** untuk fase ini.",
+    "keyPoints": [
+      "Modular Monolith memisahkan batas modul secara tegas di kode (dan skema DB per modul) sambil tetap 1 deployment unit, sehingga refactor batas domain murah, transaksi lokal sederhana, dan overhead operasional minim.",
+      "Microservices memberi *independent scaling* dan *independent deployment* antar banyak tim otonom, tetapi membawa pajak terdistribusi besar (network latency, distributed tracing, Saga, CI/CD banyak repo, dan risiko *Distributed Monolith*).",
+      "Untuk tim kecil (< 15–20 engineer), mulai dari Modular Monolith dengan kontrak modul yang disiplin memungkinkan ekstraksi ke microservice nanti via *Strangler Fig* hanya ketika ada kebutuhan skala/organisasi nyata."
+    ],
+    "explanation": "Jika batas modul di dalam monolith saja belum rapi, memecahnya lewat jaringan hanya akan melahirkan *Distributed Monolith* dengan biaya operasional berlipat.",
+    "tags": ["modular-monolith", "microservices", "conways-law", "tradeoff"]
+  },
+  {
+    "id": "arch-04-eda-saga-q1",
+    "track": "software-architecture",
+    "docId": "software-architecture-04-event-driven-architecture-cqrs-dan-saga",
+    "sectionAnchor": "5-failure-modes-anti-patterns-di-produksi",
+    "type": "mcq",
+    "difficulty": 3,
+    "sourceOrigin": "curated",
+    "prompt": "Service Order melakukan `await db.insert(order)` lalu memanggil `await kafka.publish('OrderPlaced', order)` secara terpisah. Jika pod mengalami crash tepat setelah commit DB tetapi sebelum `kafka.publish` sukses, apa nama masalah ini dan pola solusinya?",
+    "options": [
+      "Split-Brain Consensus; selesaikan dengan menaikkan replication factor Kafka.",
+      "Dual-Write Problem; selesaikan dengan **Transactional Outbox Pattern** (menulis event ke tabel `outbox` dalam transaksi DB yang sama, lalu me-relay ke broker via polling atau CDC).",
+      "Thundering Herd; selesaikan dengan menambahkan Redis cache di depan Kafka.",
+      "Anemic Domain Model; selesaikan dengan menambahkan setter pada entity Order."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Menulis ke dua sistem terpisah (DB + Message Broker) tanpa transaksi atomik menciptakan **Dual-Write Problem**: state DB dan event stream bisa tidak sinkron saat crash atau error jaringan.",
+      "**Transactional Outbox Pattern** menyimpan baris event ke tabel `outbox` dalam satu transaksi ACID bersama data bisnis.",
+      "Proses relay (polling worker atau Debezium CDC) mengirim event dari tabel `outbox` ke broker dengan jaminan *at-least-once*, sehingga consumer tetap wajib dibuat **idempoten**."
+    ],
+    "explanation": "Transactional Outbox menghilangkan jendela inkonsistensi dual-write tanpa memerlukan protokol *Two-Phase Commit* (2PC) yang rapuh di sistem terdistribusi.",
+    "tags": ["eda", "transactional-outbox", "saga", "idempotency"]
+  },
+  {
+    "id": "arch-04-eda-saga-q2",
+    "track": "software-architecture",
+    "docId": "software-architecture-04-event-driven-architecture-cqrs-dan-saga",
+    "sectionAnchor": "3-saga-pattern-transaksi-terdistribusi-tanpa-2pc",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Pada **Saga Pattern** (mis. alur `CreateOrder -> ReserveInventory -> ChargePayment`), mengapa setiap langkah kompensasi (*compensating transaction*) wajib bersifat **idempoten** dan dapat di-retry?",
+    "keyPoints": [
+      "Dalam komunikasi terdistribusi dengan *at-least-once delivery* dan retry otomatis, perintah kompensasi (mis. `ReleaseInventory` atau `RefundPayment`) bisa diterima lebih dari satu kali.",
+      "Jika kompensasi tidak idempoten, retry akan mengembalikan stok dua kali atau melakukan *double refund* ke pelanggan.",
+      "Idempotensi dicapai dengan mencatat `sagaId`/`idempotencyKey` pada state layanan sehingga eksekusi ulang mengembalikan hasil sukses yang sama tanpa efek samping ganda."
+    ],
+    "explanation": "Berbeda dengan `ROLLBACK` ACID lokal, Saga mengandalkan *semantic undo* lewat jaringan yang tidak andal, sehingga idempotensi pada aksi maju maupun kompensasi bersifat wajib.",
+    "tags": ["saga", "distributed-transactions", "idempotency", "eda"]
+  },
+  {
+    "id": "arch-05-api-evo-q1",
+    "track": "software-architecture",
+    "docId": "software-architecture-05-api-evolution-versioning-dan-backward-compatibility",
+    "sectionAnchor": "6-failure-modes-anti-patterns",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Sebuah tim backend mengubah urutan default daftar item pada endpoint `GET /v1/products` (yang tidak pernah dijanjikan di dokumentasi API) serta mengubah kalimat pesan error teks. Beberapa hari kemudian, aplikasi mobile klien pihak ketiga rusak. Fenomena ini dikenal sebagai:",
+    "options": [
+      "Conway's Law.",
+      "Hyrum's Law — dengan jumlah pengguna API cukup banyak, semua perilaku sistem yang dapat diamati akan menjadi ketergantungan seseorang meskipun tidak didokumentasikan.",
+      "CAP Theorem.",
+      "Amdahl's Law."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "**Hyrum's Law** mengingatkan bahwa perilaku implisit (urutan default, format pesan error teks, timing) sering dijadikan asumsi oleh klien di dunia nyata.",
+      "Perubahan perilaku implisit pada API publik tetap dapat menyebabkan *breaking change* secara praktis.",
+      "Mitigasi: gunakan kode error mesin yang stabil (`error_code`), terapkan *Expand-and-Contract* + *Contract Testing*, dan sediakan periode *graceful deprecation* dengan telemetri pemakaian klien."
+    ],
+    "explanation": "Evolusi API yang aman tidak hanya menjaga skema formal (OpenAPI/Protobuf), tetapi juga menghormati perilaku observable yang mungkin sudah diandalkan konsumen lama.",
+    "tags": ["api-design", "versioning", "backward-compatibility", "hyrums-law"]
+  },
+  {
+    "id": "arch-06-adr-q1",
+    "track": "software-architecture",
+    "docId": "software-architecture-06-adr-rfc-technical-debt-dan-refactoring",
+    "sectionAnchor": "3-architectural-fitness-functions",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa menulis **ADR (Architecture Decision Record)** saja sering berakhir menjadi *ADR Graveyard*, dan bagaimana **Architectural Fitness Functions** membantu menegakkan keputusan arsitektur secara berkelanjutan?",
+    "keyPoints": [
+      "Dokumen ADR yang hanya tersimpan di repo tanpa otomatisasi mudah terlupakan saat tim berkembang atau status `Superseded`-nya tidak diperbarui.",
+      "**Architectural Fitness Function** adalah pemeriksaan otomatis di CI (mis. rule ESLint/ArchUnit untuk melarang modul `billing` mengimpor langsung internal `orders`, budget bundle size, atau batas latensi p99) yang menggagalkan build jika aturan dilanggar.",
+      "Kombinasi ADR (menjelaskan *mengapa* keputusan diambil beserta trade-off-nya) dan Fitness Function (menegakkan *aturan* secara objektif di CI) menjaga arsitektur tidak mengalami *drift*."
+    ],
+    "explanation": "Arsitektur yang hanya bergantung pada ingatan manusia dan review manual akan cepat lapuk; Fitness Functions menjadikan batasan arsitektur dapat diverifikasi otomatis di setiap Pull Request.",
+    "tags": ["adr", "fitness-functions", "technical-debt", "refactoring"]
+  }
+]
