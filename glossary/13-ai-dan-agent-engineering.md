@@ -195,6 +195,17 @@ Istilah-istilah di domain ini mencakup cara mengarahkan model bahasa (LLM), mera
   - **Compound Engineering Loop:** Pola `Plan → Work → Review → Compound`, di mana setiap kesalahan berulang agent atau bug yang lolos diubah menjadi *guardrail* permanen (lint rule, regression test, assertion, atau holdout case) agar harness semakin kuat di siklus berikutnya.
   - **Background Agents & Checkpointing / Resumability:** Agent yang bekerja asinkron di latar belakang untuk **Long-Running Tasks**, sambil menyimpan status di setiap tahap (*checkpoint*) agar bisa dilanjutkan bila terputus.
 
+### Deterministic Harness vs Nondeterministic Loop
+- **Inti Konsep:** Pemisahan tanggung jawab arsitektur AI modern: segala sesuatu yang dapat diverifikasi secara deterministik (type checker, linter, unit/integration test, CI gate, fitness function, schema validator) ditegakkan oleh **Deterministic Harness** di lapisan kode; sedangkan **Nondeterministic Loop** (penalaran LLM, pemilihan trade-off, riset desain) diarahkan oleh *skill* ringkas yang tetap diuji secara empiris lewat *evals*.
+- **Konteks di Dunia Kerja:** *"Jangan tulis 50 baris instruksi prompt soal formatting dan import rules—pindahkan ke ESLint/CI di deterministic harness, lalu sisakan loop agent untuk keputusan arsitektur."*
+
+### Judgment-Level Skills
+- **Inti Konsep:** Evolusi *agent skill* dari playbook langkah-demi-langkah yang panjang menjadi himpunan kriteria penilaian (*judgment criteria*) spesifik proyek yang ringkas namun berdaya ungkit tinggi, umumnya berporos pada tiga skill inti:
+  - **`design-principles`:** Kriteria desain konkret yang diekstrak dari codebase & PR nyata (bukan slogan generik) agar agent bisa memilih trade-off tanpa terus bertanya ke manusia.
+  - **`project-goals`:** Target keberhasilan terukur per subsistem (*metric*, *baseline*, *target*, dan apa yang *belum terukur*) sebagai pengganti klaim subjektif *"done"*.
+  - **`empirical-research`:** Protokol mengecek ide terhadap prinsip & target lalu memverifikasinya secara empiris sebelum implementasi penuh.
+- **Konteks di Dunia Kerja:** *"Begitu model makin pintar, workflow skill yang terlalu kaku malah usang—kompres jadi judgment-level skills agar agent tahu standar kualitas repo kita."*
+
 ---
 
 ## E. Evals (Evaluasi Sistem AI)
@@ -238,6 +249,14 @@ Istilah-istilah di domain ini mencakup cara mengarahkan model bahasa (LLM), mera
   - **Sub-Question Decomposition:** Memecah pertanyaan besar menjadi sub-pertanyaan ortogonal (arsitektur, batas skala/biaya, risiko *vendor lock-in*, kesiapan produksi).
   - **Primary Source Verification:** Memverifikasi klaim langsung ke sumber primer (dokumentasi resmi, spesifikasi protokol, release notes, benchmark terbuka).
   - **Unresolved Conflicts:** Bagian eksplisit yang mencatat fakta atau hasil benchmark yang masih saling bertentangan atau belum terverifikasi alih-alih memaksakan kesimpulan semu.
+
+### Evaluation-Driven Development (EDD)
+- **Inti Konsep:** Pendekatan pengembangan sistem AI & coding agent di mana kriteria keberhasilan, baseline metrik, dan rangkaian *evals* didefinisikan sejak awal bersama manusia, lalu kualitas *evals* dimatangkan bertahap sebelum agen diberi otonomi penuh (*automation comes last*). Setiap perubahan prompt, *skill*, atau arsitektur dinilai dari peningkatan skor terukur—bukan klaim subjektif model.
+- **Konteks di Dunia Kerja:** *"Jangan langsung otomatis penuh di hari pertama; terapkan EDD—definisikan prinsip dan eval suite dulu bareng tim sampai coverage-nya matang."*
+
+### Empirical Verification Loop
+- **Inti Konsep:** Siklus kerja *evaluate → hypothesize → run minimal spike/test/benchmark → measure → decide* sebelum menulis implementasi penuh. Agent mengecek ide terhadap prinsip desain dan target proyek, lalu **menjalankan dan mengukur bukti nyata** alih-alih mengandalkan penalaran LLM murni (*reasoning-without-running*) sehingga memotong *rework* sejak awal.
+- **Konteks di Dunia Kerja:** *"Sebelum refactor 15 file, jalankan empirical verification loop dengan benchmark mini 30 baris supaya kita tahu bottleneck-nya benar-benar di situ."*
 
 ---
 

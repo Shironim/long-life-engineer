@@ -8,11 +8,15 @@ export type Section =
   | 'Algorithm'
   | 'Math'
   | 'Design Pattern'
+  | 'Software Architecture'
   | 'System Design'
   | 'Database Engineering'
   | 'Data Engineering'
   | 'OS, Concurrency & Testing'
   | 'Frontend Engineering'
+  | 'DevOps, Cloud & SRE'
+  | 'Security Engineering'
+  | 'AI & Agent Engineering'
   | 'Study Case'
   | 'Interview SWE'
   | 'Glossary'
@@ -53,11 +57,15 @@ const lazyLessonLoaders = import.meta.glob<string>(
     '../../algorithm/**/*.md',
     '../../math/**/*.md',
     '../../design-pattern/**/*.md',
+    '../../software-architecture/**/*.md',
     '../../system-design/**/*.md',
     '../../database-engineering/**/*.md',
     '../../data-engineering/**/*.md',
     '../../systems-concurrency-testing/**/*.md',
     '../../frontend-engineering/**/*.md',
+    '../../devops-cloud-sre/**/*.md',
+    '../../security-engineering/**/*.md',
+    '../../ai-agent-engineering/**/*.md',
     '../../study-case/**/*.md',
     '../../interview-swe/**/*.md',
     '../../prompt-library/**/*.md',
@@ -80,11 +88,15 @@ function sectionFor(path: string): Section {
   if (path.startsWith('algorithm/')) return 'Algorithm'
   if (path.startsWith('math/')) return 'Math'
   if (path.startsWith('design-pattern/')) return 'Design Pattern'
+  if (path.startsWith('software-architecture/')) return 'Software Architecture'
   if (path.startsWith('system-design/')) return 'System Design'
   if (path.startsWith('database-engineering/')) return 'Database Engineering'
   if (path.startsWith('data-engineering/')) return 'Data Engineering'
   if (path.startsWith('systems-concurrency-testing/')) return 'OS, Concurrency & Testing'
   if (path.startsWith('frontend-engineering/')) return 'Frontend Engineering'
+  if (path.startsWith('devops-cloud-sre/')) return 'DevOps, Cloud & SRE'
+  if (path.startsWith('security-engineering/')) return 'Security Engineering'
+  if (path.startsWith('ai-agent-engineering/')) return 'AI & Agent Engineering'
   if (path.startsWith('interview-swe/')) return 'Interview SWE'
   if (path.startsWith('glossary/')) return 'Glossary'
   if (path.startsWith('prompt-library/')) return 'Prompt Library'
@@ -129,11 +141,15 @@ const sectionOrder: Section[] = [
   'Algorithm',
   'Math',
   'Design Pattern',
+  'Software Architecture',
   'System Design',
   'Database Engineering',
   'Data Engineering',
   'OS, Concurrency & Testing',
   'Frontend Engineering',
+  'DevOps, Cloud & SRE',
+  'Security Engineering',
+  'AI & Agent Engineering',
   'Study Case',
   'Interview SWE',
   'Glossary',
@@ -236,11 +252,15 @@ export function resolveDocumentLink(
         'algorithm/',
         'math/',
         'design-pattern/',
+        'software-architecture/',
         'system-design/',
         'database-engineering/',
         'data-engineering/',
         'systems-concurrency-testing/',
         'frontend-engineering/',
+        'devops-cloud-sre/',
+        'security-engineering/',
+        'ai-agent-engineering/',
         'study-case/',
         'interview-swe/',
         'glossary/',
