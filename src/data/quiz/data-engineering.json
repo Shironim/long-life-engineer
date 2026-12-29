@@ -1,0 +1,168 @@
+[
+  {
+    "id": "de-01-columnar-q1",
+    "track": "data-engineering",
+    "docId": "data-engineering-01-oltp-olap-columnar-storage",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "compare",
+    "difficulty": 1,
+    "sourceOrigin": "curated",
+    "compareSides": ["Row-Oriented (OLTP)", "Columnar Storage (OLAP / Parquet)"],
+    "prompt": "Bandingkan **Row-Oriented Storage** vs **Columnar Storage (mis. Parquet)** ketika menjalankan query analitik `SELECT SUM(amount) FROM transactions WHERE region = 'ID'` pada tabel dengan 80 kolom.",
+    "keyPoints": [
+      "Row-oriented menyimpan seluruh 80 kolom per baris secara bersebelahan di disk sehingga sangat cepat untuk membaca/menulis 1 baris utuh (transaksi OLTP), tetapi boros I/O untuk agregasi karena harus memindai 78 kolom yang tidak dibutuhkan.",
+      "Columnar storage menyimpan nilai dari kolom yang sama secara berurutan, sehingga query hanya membaca kolom `amount` dan `region` (*column pruning*).",
+      "Data sejenis dalam satu kolom juga menghasilkan rasio kompresi jauh lebih tinggi (RLE, dictionary encoding) dan memanfaatkan *min/max statistics* per row group untuk *predicate pushdown*."
+    ],
+    "explanation": "Memisahkan beban OLTP (row-oriented) dan OLAP (columnar) memangkas drastis biaya scan di cloud data warehouse serta menjaga performa transaksi produksi tidak terganggu query laporan.",
+    "tags": ["olap", "columnar", "parquet", "data-warehouse"]
+  },
+  {
+    "id": "de-02-modeling-q1",
+    "track": "data-engineering",
+    "docId": "data-engineering-02-analytical-data-modeling",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Seorang pelanggan pindah domisili dari Jakarta ke Surabaya pada bulan Juli. Tim keuangan tetap perlu agar laporan penjualan bulan Januari–Juni tercatat di wilayah Jakarta, sedangkan transaksi mulai Juli tercatat di Surabaya. Teknik dimensi mana yang paling tepat pada `dim_customers`?",
+    "options": [
+      "SCD Type 1 — menimpa langsung nilai kota lama dengan `Surabaya`.",
+      "SCD Type 2 — menutup baris versi Jakarta (`valid_to`, `is_current = false`) dan menyisipkan baris baru versi Surabaya dengan `surrogate_key` baru.",
+      "Menghapus baris transaksi Januari–Juni agar laporan konsisten dengan kota terbaru.",
+      "Menyimpan seluruh daftar kota sebagai string koma dalam satu kolom tanpa tanggal."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "SCD Type 1 menghapus sejarah sehingga laporan historis berubah secara retrospektif (merusak audit komisi/keuangan).",
+      "SCD Type 2 mempertahankan riwayat lengkap dengan `surrogate_key` berbeda per versi dan rentang waktu (`valid_from`, `valid_to`, `is_current`).",
+      "Tabel fakta (`fact_sales`) merujuk ke `customer_sk` yang berlaku pada saat transaksi terjadi sehingga agregasi historis selalu akurat."
+    ],
+    "explanation": "Slowly Changing Dimension (SCD) Type 2 adalah standar industri di *Star Schema* untuk menjaga keakuratan historis ketika atribut dimensi berubah seiring waktu.",
+    "tags": ["data-modeling", "star-schema", "scd-type-2", "analytics"]
+  },
+  {
+    "id": "de-04-cdc-q1",
+    "track": "data-engineering",
+    "docId": "data-engineering-04-change-data-capture",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa **logical replication slot** PostgreSQL yang dipakai konektor CDC (seperti Debezium) dapat membuat disk database produksi penuh hingga crash jika konsumer CDC mati selama berhari-hari?",
+    "hints": [
+      "Pikirkan hubungan antara posisi LSN terakhir yang diakui konsumer dengan pembersihan file WAL."
+    ],
+    "keyPoints": [
+      "PostgreSQL menahan seluruh segmen WAL sejak posisi LSN terakhir yang dikonfirmasi oleh replication slot agar konsumer tidak kehilangan perubahan saat hidup kembali.",
+      "Jika konsumer/Debezium mati lama tanpa intervensi, file WAL di `pg_wal` terus menumpuk tanpa bisa di-recycle hingga menghabiskan seluruh disk server utama.",
+      "Mitigasi: pasang alert pada replication slot lag, atur `max_slot_wal_keep_size` di PostgreSQL 13+, dan siapkan prosedur re-snapshot jika slot terpaksa di-drop."
+    ],
+    "explanation": "CDC berbasis WAL sangat efisien karena tidak membebani tabel dengan polling query, tetapi mewajibkan monitoring ketat terhadap *replication slot lag* agar tidak melumpuhkan database sumber.",
+    "tags": ["cdc", "debezium", "postgresql", "wal"]
+  },
+  {
+    "id": "de-05-stream-q1",
+    "track": "data-engineering",
+    "docId": "data-engineering-05-batch-vs-stream-processing",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa menghitung jumlah transaksi per jam menggunakan **Processing Time** (waktu saat server menerima event) bisa menghasilkan grafik lonjakan palsu ketika koneksi seluler pengguna sempat terputus selama 30 menit?",
+    "options": [
+      "Karena Processing Time selalu membuang event yang datang lebih dari 1 detik.",
+      "Karena seluruh event yang tertunda di ponsel baru masuk serentak saat sinyal pulih, sehingga semuanya terhitung di jendela jam penerimaan alih-alih jam kejadian asli (**Event Time**).",
+      "Karena Processing Time hanya berjalan pada pipeline batch harian.",
+      "Karena Kafka tidak menyimpan timestamp di dalam pesan."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Processing Time bergantung pada kapan mesin pemroses menerima data, bukan kapan peristiwa bisnis benar-benar terjadi.",
+      "Gangguan jaringan atau restart pipeline membuat tumpukan data lama masuk bersamaan dan menciptakan *spike* semu pada jendela waktu saat ini.",
+      "Gunakan **Event Time** bersama **Watermark** agar agregasi mencerminkan waktu kejadian asli secara deterministik."
+    ],
+    "explanation": "Event Time + Watermark adalah fondasi *stream processing* yang benar untuk menangani data terlambat (*out-of-order / late events*) di dunia nyata.",
+    "tags": ["stream-processing", "event-time", "watermark", "windowing"]
+  },
+  {
+    "id": "de-06-lakehouse-q1",
+    "track": "data-engineering",
+    "docId": "data-engineering-06-warehouse-vs-lakehouse",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Bagaimana mekanisme **Snapshot** pada *open table format* seperti Apache Iceberg atau Delta Lake memungkinkan transaksi ACID dan fitur **Time Travel** di atas object storage (S3/GCS)?",
+    "keyPoints": [
+      "File data Parquet di object storage bersifat *immutable*; operasi UPDATE/DELETE/INSERT menulis file data baru tanpa menimpa file lama.",
+      "Setiap commit menciptakan file metadata **Snapshot** baru yang mencatat daftar pasti file Parquet aktif pada versi tersebut, lalu pointer versi aktif diperbarui secara atomik.",
+      "Pembaca selalu melihat satu snapshot konsisten (snapshot isolation / ACID) dan dapat melakukan query ke versi historis (*Time Travel*) atau rollback cepat cukup dengan menunjuk `snapshot_id` sebelumnya."
+    ],
+    "explanation": "Lapisan metadata transaksi inilah yang mengubah Data Lake biasa (raw Parquet di S3 yang rawan partial read) menjadi **Data Lakehouse** berfitur ACID tanpa *vendor lock-in*.",
+    "tags": ["lakehouse", "iceberg", "delta-lake", "time-travel"]
+  },
+  {
+    "id": "de-07-quality-q1",
+    "track": "data-engineering",
+    "docId": "data-engineering-07-data-quality-contracts-lineage",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Jelaskan mengapa pola **Write-Audit-Publish (WAP)** jauh lebih aman dibandingkan menulis langsung ke tabel analitik produksi lalu menjalankan *data quality test* sesudahnya.",
+    "keyPoints": [
+      "Jika pipeline menulis langsung ke tabel produksi lalu baru menguji, data rusak (duplikat, null di primary key, nilai negatif) sudah terlanjur terbaca oleh dashboard eksekutif dan pipeline hilir sebelum alert ditangani.",
+      "Pada pola **WAP**, data ditulis terlebih dahulu ke staging/branch terisolasi (**Write**), lalu diverifikasi dengan automated quality checks (**Audit**).",
+      "Hanya jika seluruh audit lolos barulah data dipromosikan secara atomik ke tabel produksi (**Publish**); jika gagal, produksi tetap bersih pada snapshot terakhir yang valid."
+    ],
+    "explanation": "Status job orkestrasi `SUCCESS` hanya berarti kode tidak crash, bukan berarti datanya benar. WAP menggabungkan *quality gate* ke dalam alur publikasi agar data cacat tidak pernah bocor ke konsumen.",
+    "tags": ["data-quality", "wap", "data-contracts", "lineage"]
+  },
+  {
+    "id": "de-08-kafka-flink-q1",
+    "track": "data-engineering",
+    "docId": "data-engineering-08-streaming-state-windowing-watermark-dan-kafka",
+    "sectionAnchor": "5-production-failure-modes-mitigasi",
+    "type": "mcq",
+    "difficulty": 3,
+    "sourceOrigin": "curated",
+    "prompt": "Sebuah job Apache Flink dengan RocksDB state backend berjalan mulus selama 3 minggu, lalu tiba-tiba mengalami **State Explosion** hingga disk penuh dan *checkpoint* gagal terus-menerus. Penyebab dan mitigasi paling umum adalah:",
+    "options": [
+      "Jumlah partisi Kafka terlalu sedikit; kurangi menjadi 1 partisi.",
+      "Penggunaan *keyed state* atau *stream-stream join* tanpa batas waktu (*unbounded*) dan tanpa `StateTtlConfig`; wajib tetapkan *interval join* berbatas waktu dan konfigurasi TTL agar state kedaluwarsa dibersihkan.",
+      "RocksDB tidak mendukung penyimpanan state di atas 100 MB.",
+      "Consumer group tidak menyetel `auto.offset.reset=earliest`."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Keyed state atau join tanpa batas waktu menumpuk key baru selamanya (mis. jutaan `user_id` atau `order_id` unik yang tidak pernah muncul lagi).",
+      "Akibatnya ukuran state RocksDB tumbuh tak terbatas, durasi checkpoint membengkak, dan disk node akhirnya penuh.",
+      "Mitigasi: gunakan *interval join* / window berbatas waktu dan pasang `StateTtlConfig` agar state lama otomatis di-expire saat compaction."
+    ],
+    "explanation": "Di *stateful stream processing*, setiap state yang dibuat harus punya siklus hidup (TTL atau window expiry) yang jelas agar pertumbuhan disk tetap terprediksi dalam jangka panjang.",
+    "tags": ["flink", "kafka", "stateful-streaming", "rocksdb"]
+  },
+  {
+    "id": "de-09-feature-store-q1",
+    "track": "data-engineering",
+    "docId": "data-engineering-09-feature-store-ml-pipelines-dan-data-governance",
+    "sectionAnchor": "5-production-failure-modes-mitigasi",
+    "type": "debug",
+    "difficulty": 3,
+    "sourceOrigin": "curated",
+    "prompt": "Model *fraud detection* mendapat skor AUC `0.98` saat evaluasi offline, tetapi performa di produksi anjlok parah. Temukan bug **Data Leakage** pada query pembuat dataset training berikut dan jelaskan perbaikannya.",
+    "codeLanguage": "sql",
+    "codeSnippet": "SELECT\n  l.tx_id,\n  l.is_fraud,\n  f.user_chargeback_count_30d\nFROM fraud_labels l\nJOIN user_features_snapshot f\n  ON l.user_id = f.user_id\nWHERE f.snapshot_date = CURRENT_DATE; -- mengambil snapshot terbaru hari ini",
+    "hints": [
+      "Bandingkan waktu terjadinya transaksi (`l.event_ts`) dengan waktu fitur dihitung (`f.snapshot_date`)."
+    ],
+    "keyPoints": [
+      "Query menggabungkan label transaksi masa lalu dengan snapshot fitur hari ini (`CURRENT_DATE`), sehingga informasi masa depan (termasuk chargeback yang terjadi *setelah* transaksi tersebut) bocor ke fitur training (**Target / Future Data Leakage**).",
+      "Saat serving di produksi, informasi masa depan itu belum ada sehingga performa model jatuh drastis (*training-serving skew*).",
+      "Perbaikan: gunakan **Point-in-Time (PIT) Join / ASOF JOIN** yang hanya mengambil nilai fitur terbaru dengan syarat `f.feature_ts <= l.event_ts`, serta tambahkan unit test otomatis yang memverifikasi tidak ada baris dengan `feature_ts > label_ts`."
+    ],
+    "explanation": "Point-in-Time Join adalah alasan utama tim ML membangun Feature Store: menjamin definisi fitur dan batas waktu saat training 100% konsisten dengan kondisi nyata saat inferensi online.",
+    "tags": ["feature-store", "point-in-time-join", "data-leakage", "ml-pipelines"]
+  }
+]

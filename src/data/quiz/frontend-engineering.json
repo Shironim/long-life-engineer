@@ -1,0 +1,165 @@
+[
+  {
+    "id": "fe-01-rendering-q1",
+    "track": "frontend-engineering",
+    "docId": "frontend-engineering-01-browser-rendering-pipeline",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 1,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa animasi sidebar slide-in menggunakan `transform: translateX(...)` jauh lebih mulus (60 FPS) dibandingkan menganimasikan properti `left`?",
+    "options": [
+      "Karena `transform` menonaktifkan JavaScript Event Loop selama animasi berlangsung.",
+      "Karena `left` memicu ulang tahap **Layout (Reflow)** dan **Paint** di Main Thread pada setiap frame, sedangkan `transform` cukup ditangani langsung di tahap **Composite** oleh GPU.",
+      "Karena properti `left` tidak didukung pada elemen dengan `position: fixed`.",
+      "Karena `transform` otomatis mengurangi ukuran bundle CSS sebesar 50%."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Mengubah properti geometri (`left`, `top`, `width`, `height`) memaksa browser menghitung ulang posisi/ukuran elemen (**Layout**) lalu menggambar ulang piksel (**Paint**).",
+      "`transform` dan `opacity` dapat langsung dijalankan pada **Compositor Thread / GPU** tanpa memicu Layout maupun Paint ulang.",
+      "Akibatnya frame time tetap di bawah anggaran `16.6 ms` (60 FPS) meski Main Thread sedang sibuk."
+    ],
+    "explanation": "Memahami urutan *Browser Rendering Pipeline* (Style -> Layout -> Paint -> Composite) membantu memilih properti CSS yang tidak membebani Main Thread saat beranimasi.",
+    "tags": ["rendering-pipeline", "css", "composite", "performance"]
+  },
+  {
+    "id": "fe-02-eventloop-q1",
+    "track": "frontend-engineering",
+    "docId": "frontend-engineering-02-browser-event-loop-web-workers",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa callback `Promise.then()` selalu dieksekusi sebelum `setTimeout(..., 0)`, dan apa bahayanya jika sebuah *microtask* terus menjadwalkan *microtask* baru secara rekursif tanpa henti?",
+    "keyPoints": [
+      "`Promise.then()` masuk ke **Microtask Queue**, sedangkan `setTimeout` masuk ke **Macrotask (Task) Queue**.",
+      "Setelah call stack sinkron kosong, Event Loop wajib menguras **seluruh** Microtask Queue sampai benar-benar kosong sebelum mengambil satu Macrotask berikutnya atau melakukan render frame.",
+      "Jika microtask terus memicu microtask baru tanpa henti (*microtask starvation*), browser tidak pernah sempat masuk ke tahap render maupun memproses klik/input pengguna sehingga tab membeku (*freeze*)."
+    ],
+    "explanation": "Memahami prioritas Microtask vs Macrotask dan anggaran frame membantu menghindari *UI jank* serta menentukan kapan pekerjaan CPU berat harus dipindah ke **Web Worker**.",
+    "tags": ["event-loop", "microtask", "web-workers", "javascript"]
+  },
+  {
+    "id": "fe-03-async-q1",
+    "track": "frontend-engineering",
+    "docId": "frontend-engineering-03-state-management-async-flow",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "debug",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Pengguna mengetik `\"react\"` lalu cepat mengubahnya menjadi `\"rust\"`, tetapi hasil yang tampil di layar sering kali malah hasil untuk `\"react\"`. Temukan penyebab *race condition* pada efek pencarian berikut dan jelaskan perbaikannya.",
+    "codeLanguage": "ts",
+    "codeSnippet": "useEffect(() => {\n  if (!query) return;\n  fetch(`/api/search?q=${encodeURIComponent(query)}`)\n    .then((res) => res.json())\n    .then((data) => setResults(data));\n}, [query]);",
+    "hints": [
+      "Apakah respons jaringan selalu tiba sesuai urutan request yang dikirim?"
+    ],
+    "keyPoints": [
+      "Request jaringan bersifat asinkron dengan latensi bervariasi; jika respons `\"react\"` (request lama) datang lebih lambat daripada `\"rust\"` (request baru), `setResults(data)` akan menimpa hasil terbaru dengan data basi.",
+      "Perbaikan: buat `const controller = new AbortController()`, teruskan `{ signal: controller.signal }` ke `fetch`, dan panggil `controller.abort()` di fungsi cleanup `useEffect` (serta abaikan `AbortError`).",
+      "Tambahkan *debounce* (mis. 200–300 ms) agar tidak membanjiri server pada setiap ketikan huruf, atau gunakan library server-state seperti TanStack Query."
+    ],
+    "explanation": "Membatalkan request usang dengan `AbortController` (atau *ignore flag* di cleanup) mencegah *out-of-order response race condition* sekaligus menghemat bandwidth.",
+    "tags": ["async-flow", "abort-controller", "race-condition", "state-management"]
+  },
+  {
+    "id": "fe-04-cwv-q1",
+    "track": "frontend-engineering",
+    "docId": "frontend-engineering-04-web-performance-core-web-vitals",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "prompt": "Mengapa memasang atribut `loading=\"lazy\"` pada **gambar Hero utama di bagian paling atas halaman (above-the-fold)** justru sering memperburuk skor **LCP (Largest Contentful Paint)**?",
+    "options": [
+      "Karena `loading=\"lazy\"` mengubah format gambar WebP menjadi PNG yang lebih besar.",
+      "Karena browser menunda pengunduhan gambar sampai layout selesai dihitung dan memastikan elemen masuk viewport, sehingga gambar LCP kehilangan prioritas unduh awal (*preload scanner*).",
+      "Karena `loading=\"lazy\"` memaksa gambar dirender di dalam Web Worker.",
+      "Karena `loading=\"lazy\"` menonaktifkan HTTP/2 multiplexing."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Gambar Hero above-the-fold hampir selalu menjadi elemen **LCP**.",
+      "Memasang `loading=\"lazy\"` menunda fetch gambar hingga fase layout, menghalangi *browser preload scanner* mengunduhnya sejak awal parsing HTML.",
+      "Untuk gambar Hero LCP, gunakan eager loading (default) dengan `fetchpriority=\"high\"` serta tentukan `width`/`height` eksplisit agar tidak memicu **CLS**."
+    ],
+    "explanation": "`loading=\"lazy\"` sangat bagus untuk gambar di bawah lipatan (*below-the-fold*), tetapi menjadi anti-pattern serius jika diterapkan pada gambar LCP utama.",
+    "tags": ["web-performance", "core-web-vitals", "lcp", "cls"]
+  },
+  {
+    "id": "fe-05-security-q1",
+    "track": "frontend-engineering",
+    "docId": "frontend-engineering-05-browser-storage-frontend-security",
+    "sectionAnchor": "4-cek-pemahaman",
+    "type": "compare",
+    "difficulty": 2,
+    "sourceOrigin": "cek-pemahaman",
+    "compareSides": ["Token di localStorage", "HttpOnly + Secure + SameSite Cookie"],
+    "prompt": "Bandingkan penyimpanan *session token* autentikasi SPA di **`localStorage`** vs **`HttpOnly; Secure; SameSite=Lax` Cookie** dari sisi ketahanan terhadap XSS dan CSRF.",
+    "keyPoints": [
+      "`localStorage` dapat dibaca bebas oleh skrip JavaScript mana pun di origin yang sama; satu celah **XSS** (atau library pihak ketiga yang terkompromi) langsung memungkinkan pencurian token (*token exfiltration*).",
+      "Cookie bertanda **`HttpOnly`** tidak dapat diakses lewat `document.cookie`, sehingga meski terjadi XSS, penyerang tidak bisa langsung menyalin mentah token sesi ke servernya.",
+      "Cookie dikirim otomatis oleh browser sehingga perlu perlindungan **CSRF** melalui `SameSite=Lax` (atau `Strict`) dan/atau anti-CSRF token, serta `Secure` agar hanya lewat HTTPS."
+    ],
+    "explanation": "Untuk aplikasi web dengan kebutuhan keamanan tinggi, pola BFF + `HttpOnly; Secure; SameSite=Lax` cookie jauh lebih sulit dieksploitasi daripada menyimpan JWT jangka panjang di `localStorage`.",
+    "tags": ["frontend-security", "xss", "csrf", "cookies"]
+  },
+  {
+    "id": "fe-06-rsc-q1",
+    "track": "frontend-engineering",
+    "docId": "frontend-engineering-06-ssr-rsc-hydration-dan-edge-rendering",
+    "sectionAnchor": "3-production-failure-modes-mitigasinya",
+    "type": "recall",
+    "difficulty": 3,
+    "sourceOrigin": "curated",
+    "prompt": "Seorang developer menaruh `'use client'` di `RootLayout` agar bisa membungkus aplikasi dengan `ThemeProvider`, namun ukuran client JS bundle malah melonjak drastis. Bagaimana pola **Donut / Children Composition** menyelesaikan masalah ini di React Server Components (RSC)?",
+    "keyPoints": [
+      "Menaruh `'use client'` langsung di file yang mengimpor komponen halaman lain membuat seluruh modul yang diimpor masuk ke *client module graph* dan ikut dibundel ke browser.",
+      "Dengan pola **Donut / Children Composition**, `ThemeProvider` tetap menjadi Client Component kecil, tetapi menerima `{children}` sebagai props alih-alih mengimpor komponen halaman langsung.",
+      "`RootLayout` tetap menjadi Server Component yang merender halaman/komponen berat di server dan meneruskan hasilnya ke dalam `<ThemeProvider>{children}</ThemeProvider>`, menjaga client bundle tetap ramping."
+    ],
+    "explanation": "Di RSC, batas `'use client'` berlaku berdasarkan *import graph*, bukan sekadar *render tree*. Meneruskan Server Component via `children` menjaga kode server tidak bocor ke browser.",
+    "tags": ["rsc", "ssr", "hydration", "bundle-size"]
+  },
+  {
+    "id": "fe-07-a11y-i18n-q1",
+    "track": "frontend-engineering",
+    "docId": "frontend-engineering-07-design-systems-accessibility-dan-i18n",
+    "sectionAnchor": "3-production-failure-modes-mitigasinya",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Dalam implementasi **i18n** dan **Accessibility (WCAG 2.2)**, mengapa menggabungkan string seperti `t('you_have') + ' ' + count + ' ' + t('items')` merusak terjemahan lintas bahasa, dan apa yang harus terjadi pada fokus keyboard saat pengguna menutup modal dialog dengan `Esc`?",
+    "keyPoints": [
+      "**i18n:** Urutan subjek-objek-kata kerja dan aturan bentuk jamak (*CLDR pluralization*) berbeda jauh antar bahasa (mis. Jepang, Turki, Arab); gunakan selalu *interpolated full-sentence message* (`t('cart_summary', { count })`) dan `Intl` API.",
+      "**Accessibility (Focus Restoration):** Saat modal ditutup dengan `Esc`, fokus tidak boleh hilang ke `<body>` paling atas; aplikasi wajib mengembalikan fokus ke elemen pemicu (`opener?.focus()`) atau memakai `<dialog>` / headless primitive yang menanganinya otomatis.",
+      "Untuk layout multi-bahasa termasuk RTL (Arab/Ibrani), gunakan *CSS Logical Properties* (`margin-inline-start`, `padding-inline`) alih-alih `margin-left`/`padding-right`."
+    ],
+    "explanation": "Aksesibilitas keyboard dan internasionalisasi jauh lebih murah dirancang sejak awal di level Design System/primitif daripada ditambal belakangan pada puluhan halaman.",
+    "tags": ["accessibility", "i18n", "design-system", "wcag"]
+  },
+  {
+    "id": "fe-08-arch-testing-q1",
+    "track": "frontend-engineering",
+    "docId": "frontend-engineering-08-frontend-architecture-microfrontends-dan-testing",
+    "sectionAnchor": "3-production-failure-modes-mitigasinya",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Suite E2E Playwright di CI memakan waktu 40 menit dan sering *flaky* (gagal acak) karena memakai selector `.btn-primary > div:nth-child(2)`, `waitForTimeout(3000)`, dan berbagi 1 akun login antar test paralel. Perbaikan mana yang paling tepat?",
+    "options": [
+      "Menaikkan semua `waitForTimeout` menjadi `15000` ms dan menonaktifkan paralelisme.",
+      "Beralih ke locator semantik (`getByRole`, `getByLabel`) dengan *auto-waiting* bawaan Playwright, mengisolasi state/akun unik per worker via API seed, serta mengaktifkan *sharding* di CI.",
+      "Menghapus seluruh tes integrasi dan hanya mempertahankan tes snapshot DOM mentah.",
+      "Memecah aplikasi menjadi 8 Micro-Frontends agar tiap repo tidak perlu menjalankan E2E."
+    ],
+    "correctIndex": 1,
+    "keyPoints": [
+      "Selector berbasis struktur CSS rapuh mudah patah setiap kali layout berubah, sedangkan locator semantik (`getByRole`, `getByLabel`) lebih stabil sekaligus memvalidasi aksesibilitas.",
+      "Menghapus `sleep`/`waitForTimeout` dan mengandalkan *auto-waiting* + *web-first assertions* menghilangkan ketergantungan pada kecepatan mesin CI.",
+      "Isolasi akun/data per worker mencegah test paralel saling merusak state, dan *sharding* memangkas waktu eksekusi CI secara linear."
+    ],
+    "explanation": "E2E test yang bernilai tinggi harus cepat, deterministik, dan memfokuskan diri pada alur bisnis kritis (*Testing Trophy*) tanpa bergantung pada timing arbitrer atau state bersama.",
+    "tags": ["testing", "playwright", "e2e", "frontend-architecture"]
+  }
+]

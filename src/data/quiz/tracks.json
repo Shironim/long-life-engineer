@@ -28,5 +28,41 @@
     "label": "OS, Concurrency & Testing",
     "description": "Cache locality, Event Loop, Mutex/Deadlock, Worker Pool/Backpressure, dan strategi testing deterministik.",
     "file": "systems-concurrency-testing.json"
+  },
+  {
+    "id": "data-engineering",
+    "label": "Data Engineering",
+    "description": "Columnar Storage, Star Schema & SCD, CDC, Stream Processing, Lakehouse, Data Quality, Kafka/Flink, dan Feature Store.",
+    "file": "data-engineering.json"
+  },
+  {
+    "id": "frontend-engineering",
+    "label": "Frontend Engineering",
+    "description": "Rendering Pipeline, Event Loop, Async State, Core Web Vitals, Security, RSC/Hydration, A11y/i18n, dan Testing.",
+    "file": "frontend-engineering.json"
+  },
+  {
+    "id": "software-architecture",
+    "label": "Software Architecture",
+    "description": "DDD & Bounded Context, Clean/Hexagonal, Modular Monolith vs Microservices, EDA/Saga, API Evolution, dan ADR/Fitness Functions.",
+    "file": "software-architecture.json"
+  },
+  {
+    "id": "devops-cloud-sre",
+    "label": "DevOps, Cloud & SRE",
+    "description": "Linux Containers, Kubernetes Probes/Scheduling, CI/CD Canary, Terraform State, VPC/DNS, SLI/SLO, dan FinOps.",
+    "file": "devops-cloud-sre.json"
+  },
+  {
+    "id": "security-engineering",
+    "label": "Security Engineering",
+    "description": "Threat Modeling STRIDE, Applied Cryptography, OAuth2/OIDC/Passkeys, OWASP Top 10, Secrets/Zero Trust, dan Supply Chain.",
+    "file": "security-engineering.json"
+  },
+  {
+    "id": "ai-agent-engineering",
+    "label": "AI & Agent Engineering",
+    "description": "LLM Internals, Prompt Caching, Hybrid RAG, Bounded Agents, LLM Eval/RAGAS, Guardrails, Production AI, dan Evaluation-Driven Agent Skills.",
+    "file": "ai-agent-engineering.json"
   }
 ]
