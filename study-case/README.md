@@ -26,3 +26,6 @@ Di dunia nyata, masalah teknik jarang hanya memakai satu struktur data atau satu
 | 06 | [Netflix](06-netflix-video-streaming-cdn-dan-chaos.md) | Streaming 4K tanpa *rebuffer*, ratusan Tbps CDN, *regional failover* | ABR (HLS/DASH, BOLA), Open Connect CDN, Transcoding DAG, VMAF, Chaos Kong |
 | 07 | [TikTok](07-tiktok-recommendation-feed-ranking.md) | Seleksi 100M+ video dalam `< 150 ms`, adaptasi *real-time*, *cold start* | Multi-Stage Funnel, HNSW ANN, Online Feature Store, Bandit, Latency Budget |
 | 08 | [Figma](08-figma-realtime-multiplayer-crdt.md) | Multiplayer kanvas tanpa konflik, *undo* kolaboratif, 100k+ objek 60 FPS | Property-Level LWW, Fractional Indexing, Authoritative WS, WebGL/Wasm, BVH |
+| 09 | [E-Commerce Flash Sale](09-ecommerce-flash-sale-high-contention.md) | 500K RPS pada 1 SKU, anti-overselling, *ghost stock* | Virtual Queue, Redis Atomic Lua, Sharded Counters, Async Settlement |
+| 10 | [GitHub / GitLab](10-github-git-storage-dan-ci-runner-isolation.md) | Deduplikasi ribuan *fork*, eksekusi CI kode tidak tepercaya | Git Object Pool, Packfiles, Firecracker MicroVM, Ephemeral OIDC |
+| 11 | [LLM Inference Platform](11-llm-inference-platform-streaming-scale.md) | *Streaming* jutaan pengguna, *TTFT* < 400 ms, efisiensi GPU | KV-Cache-Aware Router, Disaggregated Prefill-Decode, TPM Rate Limit |
