@@ -1,0 +1,92 @@
+[
+  {
+    "id": "mob-01-fps-q1",
+    "track": "mobile-engineering",
+    "docId": "mobile-engineering-01-mobile-rendering-lifecycle-dan-performance",
+    "sectionAnchor": "01-mobile-rendering-lifecycle-performa-60120-fps",
+    "type": "mcq",
+    "difficulty": 1,
+    "sourceOrigin": "curated",
+    "prompt": "Pada layar mobile 120 Hz, berapa batas waktu maksimum per *frame* sebelum aplikasi mengalami *frame drop (jank)*?",
+    "options": [
+      "50 ms",
+      "16.6 ms",
+      "8.3 ms",
+      "100 ms"
+    ],
+    "correctIndex": 2,
+    "hints": [
+      "Hitung 1000 ms / 120 frame."
+    ],
+    "keyPoints": [
+      "60 FPS memberi anggaran 16.6 ms per frame; 120 FPS memangkas anggaran menjadi hanya 8.3 ms.",
+      "Operasi berat (JSON parsing, SQLite sinkron, decode gambar) harus dipindahkan keluar dari Main/UI thread."
+    ],
+    "explanation": "Satu blocking I/O 20 ms di UI thread sudah cukup menyebabkan 2–3 frame terlewat di layar 120 Hz.",
+    "tags": ["mobile", "performance", "ui-thread"]
+  },
+  {
+    "id": "mob-02-offline-q1",
+    "track": "mobile-engineering",
+    "docId": "mobile-engineering-02-offline-first-sync-sqlite-dan-push",
+    "sectionAnchor": "02-offline-first-sync-sqlite-push-notifications",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Bagaimana pola **Mutation Outbox Queue** di aplikasi mobile *offline-first* mencegah duplikasi aksi ketika pengguna menekan tombol kirim di jaringan seluler yang putus-nyambung?",
+    "hints": [
+      "Pikirkan penyimpanan lokal SQLite dan `client_mutation_id`."
+    ],
+    "keyPoints": [
+      "Aksi tulis disimpan terlebih dahulu ke tabel outbox lokal dengan `client_mutation_id` (UUID) yang unik.",
+      "Sync engine mengirim ulang mutasi saat online dan backend memakai `client_mutation_id` sebagai Idempotency Key agar retry tidak membuat data ganda."
+    ],
+    "explanation": "Menggabungkan outbox lokal dan idempotency key di server membuat sinkronisasi aman terhadap retry dan jaringan flaky.",
+    "tags": ["offline-first", "sqlite", "idempotency"]
+  },
+  {
+    "id": "mob-02-push-q2",
+    "track": "mobile-engineering",
+    "docId": "mobile-engineering-02-offline-first-sync-sqlite-dan-push",
+    "sectionAnchor": "02-offline-first-sync-sqlite-push-notifications",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa *Push Notification* (APNs/FCM) sebaiknya diperlakukan sebagai **sinyal bangun** alih-alih saluran pengiriman data utama yang dijamin 100% sampai?",
+    "options": [
+      "Karena APNs/FCM tidak mendukung JSON.",
+      "Karena push bersifat best-effort (bisa tertunda, di-coalesce, atau diblokir mode hemat baterai OS) dan memiliki batas ukuran payload kecil.",
+      "Karena push notification hanya bekerja di Wi-Fi.",
+      "Karena push notification selalu menghapus database SQLite lokal."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Pikirkan keterandalan APNs/FCM saat perangkat dalam mode Doze/Low Power."
+    ],
+    "keyPoints": [
+      "APNs/FCM bersifat best-effort dan dibatasi ukuran payload-nya (~4 KB).",
+      "Aplikasi harus melakukan sync/fetch state terbaru dari API saat dibuka atau via background fetch."
+    ],
+    "explanation": "Mengirim ID entitas lewat push lalu mengambil data lengkap dari API menjaga integritas state aplikasi.",
+    "tags": ["push-notification", "apns", "fcm"]
+  },
+  {
+    "id": "mob-03-release-q1",
+    "track": "mobile-engineering",
+    "docId": "mobile-engineering-03-mobile-release-ota-dan-app-size",
+    "sectionAnchor": "03-store-release-versioning-deep-linking-ota",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa menghapus sebuah *field* JSON di API backend jauh lebih berbahaya bagi aplikasi mobile dibanding aplikasi web?",
+    "hints": [
+      "Bandingkan kecepatan pengguna mendapatkan versi terbaru di web vs App Store/Play Store."
+    ],
+    "keyPoints": [
+      "Di web, refresh browser langsung memuat frontend terbaru; di mobile, versi aplikasi lama bisa tetap aktif berbulan-bulan di ponsel pengguna.",
+      "Backend wajib menjaga backward compatibility (additive changes) dan memantau metrik `App-Version` sebelum deprecation."
+    ],
+    "explanation": "Satu breaking change di API dapat memicu crash massal pada puluhan persen pengguna mobile yang belum update.",
+    "tags": ["mobile-release", "backward-compatibility"]
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "dx-01-cache-q1",
+    "track": "dx-monorepo-tooling",
+    "docId": "dx-monorepo-tooling-01-monorepo-build-caching-dan-task-graph",
+    "sectionAnchor": "2-content-addressed-remote-build-caching",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Bagaimana **Content-Addressed Remote Build Caching** (seperti Turborepo/Nx/Bazel) memutuskan apakah suatu paket perlu di-build ulang di CI?",
+    "options": [
+      "Berdasarkan timestamp terakhir file diubah di laptop developer.",
+      "Berdasarkan hash dari seluruh file input paket, hash output dependensi upstream, versi runtime/lockfile, dan env vars yang dideklarasikan.",
+      "Berdasarkan nama branch Git PR.",
+      "Hanya jika ukuran file melebihi 1 MB."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Jika hash input sama persis dengan yang pernah sukses dibangun, artefak bisa langsung diunduh."
+    ],
+    "keyPoints": [
+      "Build runner menghitung hash deterministik dari input sumber + dependensi upstream + konfigurasi.",
+      "Jika hash cocok di remote cache, artefak hasil build langsung dipulihkan dalam hitungan detik tanpa kompilasi ulang."
+    ],
+    "explanation": "Remote caching memangkas waktu CI monorepo secara drastis karena pekerjaan yang sama tidak pernah dihitung dua kali.",
+    "tags": ["monorepo", "build-cache", "dx"]
+  },
+  {
+    "id": "dx-02-codemod-q1",
+    "track": "dx-monorepo-tooling",
+    "docId": "dx-monorepo-tooling-02-ast-codemods-linting-dan-ci-speed",
+    "sectionAnchor": "02-ast-codemods-custom-linting-ci-speed",
+    "type": "compare",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "compareSides": ["Regex Find & Replace", "AST Codemod (jscodeshift / ts-morph)"],
+    "prompt": "Mengapa **AST Codemod** jauh lebih aman daripada *Regex Find & Replace* saat melakukan migrasi API internal di 2.000 file?",
+    "hints": [
+      "Pikirkan bagaimana regex memperlakukan komentar, string literal, dan pemformatan multi-baris."
+    ],
+    "keyPoints": [
+      "Regex hanya melihat teks mentah sehingga rawan mengubah komentar, string literal, atau gagal pada pemanggilan fungsi multi-baris.",
+      "AST Codemod memodifikasi pohon sintaks terstruktur sehingga hanya menyentuh node kode yang tepat secara semantik."
+    ],
+    "explanation": "AST codemod membuat refaktor skala ribuan file dapat diulang dan aman dari false-positive.",
+    "tags": ["codemod", "ast", "refactoring"]
+  },
+  {
+    "id": "dx-02-mergequeue-q2",
+    "track": "dx-monorepo-tooling",
+    "docId": "dx-monorepo-tooling-02-ast-codemods-linting-dan-ci-speed",
+    "sectionAnchor": "02-ast-codemods-custom-linting-ci-speed",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Masalah apa yang diselesaikan oleh **Merge Queue** di repositori aktif ketika dua PR sama-sama berstatus hijau (*CI passed*) secara terpisah?",
+    "hints": [
+      "Pikirkan konflik semantik (semantic conflict) saat PR A dan PR B digabung ke `main`."
+    ],
+    "keyPoints": [
+      "PR A dan PR B bisa lolos CI masing-masing terhadap `main` lama, namun kombinasi keduanya memecahkan build/test di `main` (mis. PR A mengubah signature fungsi yang baru dipanggil PR B).",
+      "Merge Queue menguji PR terhadap state gabungan terbaru sebelum benar-benar masuk ke `main`."
+    ],
+    "explanation": "Merge Queue menjaga branch `main` selalu hijau pada repositori dengan frekuensi merge tinggi.",
+    "tags": ["ci", "merge-queue", "dx"]
+  }
+]

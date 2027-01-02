@@ -1,0 +1,93 @@
+[
+  {
+    "id": "prod-01-flags-q1",
+    "track": "product-engineering",
+    "docId": "product-engineering-01-feature-flags-dan-progressive-delivery",
+    "sectionAnchor": "2-deterministic-bucketing-sticky-assignment",
+    "type": "debug",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "codeSnippet": "function isBetaEnabled(): boolean {\n  return Math.random() < 0.1; // 10% rollout\n}",
+    "prompt": "Fungsi di atas dipakai untuk *rollout* fitur checkout baru ke 10% pengguna. Pengguna mengeluh tampilan berubah-ubah setiap kali me-refresh halaman. Apa penyebabnya dan bagaimana memperbaikinya?",
+    "hints": [
+      "Gunakan hash deterministik dari `flagKey + userId`."
+    ],
+    "keyPoints": [
+      "`Math.random()` tidak sticky; setiap pemanggilan menghasilkan nilai acak baru.",
+      "Gunakan hash deterministik (mis. SHA-256 atau MurmurHash dari `flagKey:userId` modulo 10000) agar pengguna yang sama selalu mendapat assignment konsisten."
+    ],
+    "explanation": "Deterministic bucketing menjamin pengalaman pengguna konsisten dan data eksperimen A/B tidak terkontaminasi.",
+    "tags": ["feature-flags", "bucketing"]
+  },
+  {
+    "id": "prod-02-srm-q1",
+    "track": "product-engineering",
+    "docId": "product-engineering-02-ab-testing-statistik-dan-experimentation",
+    "sectionAnchor": "2-tiga-jebakan-mematikan",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Anda menjalankan eksperimen A/B dengan konfigurasi split 50:50. Setelah seminggu, tercatat 52.000 pengguna di varian A dan 48.000 di varian B (`p < 0.0001` untuk rasio split). Apa arti fenomena **Sample Ratio Mismatch (SRM)** ini?",
+    "options": [
+      "Varian A pasti lebih disukai pengguna sebesar 4%.",
+      "Ada bug instrumentasi, bias routing, atau crash di salah satu varian sehingga hasil eksperimen tidak valid dan tidak boleh dipercaya.",
+      "Eksperimen sudah siap dirilis ke 100% pengguna.",
+      "Ukuran sampel kurang dari 100.000 sehingga wajar."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Jika split 50:50 sehat, selisih 4.000 user dari 100.000 hampir mustahil terjadi secara kebetulan."
+    ],
+    "keyPoints": [
+      "SRM menandakan kegagalan integritas eksperimen (mis. varian B crash sebelum mengirim event, bot tidak seimbang, atau bug bucketing).",
+      "Keputusan produk tidak boleh diambil dari eksperimen yang mengalami SRM sebelum bug diperbaiki."
+    ],
+    "explanation": "SRM adalah alarm otomatis terpenting dalam platform eksperimen untuk mencegah pengambilan keputusan dari data rusak.",
+    "tags": ["ab-testing", "srm", "statistics"]
+  },
+  {
+    "id": "prod-02-peeking-q2",
+    "track": "product-engineering",
+    "docId": "product-engineering-02-ab-testing-statistik-dan-experimentation",
+    "sectionAnchor": "2-tiga-jebakan-mematikan",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa mengecek *p-value* setiap hari dan menghentikan A/B test begitu `p < 0.05` (**peeking problem**) berbahaya bagi kualitas keputusan produk?",
+    "hints": [
+      "Pikirkan apa yang terjadi pada tingkat false positive (Type I error)."
+    ],
+    "keyPoints": [
+      "Pengujian berulang tanpa koreksi statistik menaikkan peluang false positive secara drastis (dari 5% menjadi 25–30%+).",
+      "Tentukan sample size dan durasi tetap di awal (minimal 1–2 minggu penuh untuk siklus mingguan), atau gunakan sequential testing."
+    ],
+    "explanation": "Banyak 'kemenangan' A/B test palsu berasal dari menghentikan tes terlalu cepat saat fluktuasi acak harian.",
+    "tags": ["ab-testing", "peeking-problem"]
+  },
+  {
+    "id": "prod-03-telemetry-q1",
+    "track": "product-engineering",
+    "docId": "product-engineering-03-product-telemetry-funnel-dan-metrics",
+    "sectionAnchor": "1-desain-event-schema-yang-disiplin",
+    "type": "mcq",
+    "difficulty": 1,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa setiap event *telemetry* sebaiknya menyertakan `event_id` (UUID) dan menghindari penyimpanan email/nomor telepon mentah?",
+    "options": [
+      "Agar ukuran payload menjadi lebih besar dan mudah dibaca.",
+      "Untuk deduplikasi saat klien me-retry pengiriman event di jaringan buruk, serta melindungi privasi/kepatuhan PII.",
+      "Karena UUID otomatis mempercepat query SQL tanpa index.",
+      "Agar event bisa langsung dipakai sebagai password."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Pikirkan retry jaringan mobile dan privasi pengguna."
+    ],
+    "keyPoints": [
+      "`event_id` memungkinkan pipeline analitik membuang duplikat akibat retry jaringan.",
+      "Menghindari PII mentah di event telemetry mencegah kebocoran data sensitif ke vendor analitik pihak ketiga."
+    ],
+    "explanation": "Event schema yang bersih menjaga akurasi funnel sekaligus kepatuhan privasi.",
+    "tags": ["telemetry", "analytics", "privacy"]
+  }
+]
