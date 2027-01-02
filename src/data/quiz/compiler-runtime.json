@@ -1,0 +1,93 @@
+[
+  {
+    "id": "cr-01-ast-q1",
+    "track": "compiler-runtime",
+    "docId": "compiler-runtime-01-lexer-parser-dan-ast",
+    "sectionAnchor": "1-alur-front-end-compiler",
+    "type": "mcq",
+    "difficulty": 1,
+    "sourceOrigin": "curated",
+    "prompt": "Apa perbedaan peran antara **Lexer (Scanner)** dan **Parser** di front-end compiler?",
+    "options": [
+      "Lexer menghasilkan kode mesin, sedangkan Parser mengoptimalkan register CPU.",
+      "Lexer mengubah teks mentah menjadi token stream, sedangkan Parser menyusun token stream menjadi pohon sintaks (AST) sesuai grammar dan operator precedence.",
+      "Lexer melakukan Garbage Collection, sedangkan Parser memeriksa tipe data.",
+      "Keduanya melakukan hal yang persis sama."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Ingat urutan Source Code -> Token Stream -> AST."
+    ],
+    "keyPoints": [
+      "Lexer mengelompokkan karakter menjadi token bermakna dan membuang whitespace/komentar.",
+      "Parser membangun pohon AST yang merepresentasikan struktur hierarkis dan prioritas operator."
+    ],
+    "explanation": "Pemisahan Lexer dan Parser membuat aturan tata bahasa jauh lebih sederhana dan pesan error sintaks lebih akurat.",
+    "tags": ["compiler", "lexer", "parser", "ast"]
+  },
+  {
+    "id": "cr-02-jit-gc-q1",
+    "track": "compiler-runtime",
+    "docId": "compiler-runtime-02-bytecode-vm-jit-dan-garbage-collection",
+    "sectionAnchor": "1-bytecode-vm-vs-tiered-jit",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa fungsi JavaScript yang selalu menerima objek dengan bentuk properti konsisten (**monomorphic**) berjalan jauh lebih cepat di V8 dibanding fungsi yang menerima bentuk objek berubah-ubah (**megamorphic**)?",
+    "hints": [
+      "Pikirkan Inline Caching (IC) dan Hidden Classes."
+    ],
+    "keyPoints": [
+      "V8 mengandalkan Inline Caching dan Hidden Classes untuk meng-cache offset memori properti secara langsung.",
+      "Pada call-site monomorphic, JIT compiler dapat mengkompilasi akses properti menjadi pembacaan offset tetap tanpa lookup dictionary."
+    ],
+    "explanation": "Menjaga bentuk objek tetap konsisten di hot path mencegah deoptimization pada Tiered JIT.",
+    "tags": ["jit", "v8", "inline-caching"]
+  },
+  {
+    "id": "cr-02-gc-q2",
+    "track": "compiler-runtime",
+    "docId": "compiler-runtime-02-bytecode-vm-jit-dan-garbage-collection",
+    "sectionAnchor": "2-garbage-collection-gc",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa *Garbage Collector* modern (seperti JVM G1/ZGC, V8, .NET) membagi *heap* menjadi **Young Generation** dan **Old Generation**?",
+    "options": [
+      "Karena CPU hanya bisa mengakses dua blok memori sekaligus.",
+      "Berdasarkan Generational Hypothesis bahwa mayoritas objek mati muda (berumur sangat pendek), sehingga Young Gen bisa dibersihkan sangat cepat tanpa memindai seluruh heap.",
+      "Untuk mencegah siklus referensi pada Reference Counting.",
+      "Agar ukuran binary program menjadi lebih kecil."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Pikirkan umur objek sementara selama memproses 1 HTTP request."
+    ],
+    "keyPoints": [
+      "Generational Hypothesis menyatakan sebagian besar alokasi hanya hidup sesaat.",
+      "Minor GC pada Young Generation berlangsung sangat cepat karena hanya menyalin sedikit objek yang masih hidup."
+    ],
+    "explanation": "Pemisahan generasi menekan frekuensi pemindaian Old Generation yang besar dan meminimalkan GC pause.",
+    "tags": ["garbage-collection", "runtime"]
+  },
+  {
+    "id": "cr-03-types-q1",
+    "track": "compiler-runtime",
+    "docId": "compiler-runtime-03-type-systems-inference-dan-generics",
+    "sectionAnchor": "2-implementasi-generics-monomorphization-vs-type-erasure",
+    "type": "compare",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "compareSides": ["Monomorphization (Rust/C++)", "Type Erasure (Java/TS)"],
+    "prompt": "Bandingkan implementasi *Generics* menggunakan **Monomorphization** vs **Type Erasure** dari sisi ukuran binary dan kecepatan runtime.",
+    "hints": [
+      "Apakah compiler membuat salinan fungsi terpisah per tipe konkret?"
+    ],
+    "keyPoints": [
+      "Monomorphization menghasilkan kode mesin terpisah per tipe konkret sehingga runtime sangat cepat (tanpa boxing), namun ukuran binary membesar dan compile lebih lama.",
+      "Type Erasure menghapus informasi tipe generik saat compile/runtime sehingga binary kecil dan compile cepat, tetapi dapat menimbulkan overhead boxing/indirection."
+    ],
+    "explanation": "Setiap bahasa memilih posisi berbeda pada spektrum compile-time/binary-size vs runtime speed.",
+    "tags": ["generics", "type-system"]
+  }
+]

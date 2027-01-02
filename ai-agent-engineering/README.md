@@ -28,6 +28,8 @@ AI & Agent Engineering membedah **cara membangun, mengevaluasi, mengamankan, dan
 | 06 | [Guardrails, Safety & Hallucination Mitigation](06-guardrails-safety-dan-hallucination-mitigation.md) | *Direct & indirect prompt injection*, *PII redaction*, *schema validation*, *grounding*, *least-privilege tools* | Melindungi data sensitif, memblokir eksekusi *tool* berbahaya, dan memverifikasi sitasi faktual |
 | 07 | [Production AI: Latency, Cost & Observability](07-production-ai-latency-cost-observability.md) | *TTFT vs TPOT*, *streaming UX*, *semantic & prompt caching*, *model routing*, *OpenTelemetry LLM tracing* | Memangkas biaya token 50–80%, menjaga latensi persepsi tetap cepat, dan melacak *trace* eksekusi agen |
 | 08 | [Evaluation-Driven Agent Skills & Judgment Architecture](08-evaluation-driven-agent-skills-dan-judgment-architecture.md) | *Judgment-level skills*, `/design-principles`, `/project-goals`, `/empirical-research`, *EDD maturity curve* | Menghilangkan *rework* agen, mengganti klaim subjektif "done" dengan bukti empiris, dan memisahkan arsitektur deterministik vs *agent loop* |
+| 09 | [Fine-Tuning (SFT, LoRA & DPO) vs Prompting & RAG](09-fine-tuning-lora-vs-prompting-dan-rag.md) | *Decision matrix*, *LoRA/QLoRA*, *Multi-LoRA serving*, *DPO alignment* | Memilih antara *prompting*, RAG, atau *fine-tuning* serta memangkas biaya *few-shot* berulang |
+| 10 | [Sandboxed Code Execution & Multimodal Agents](10-sandboxed-code-execution-dan-multimodal-agents.md) | *WASM*, *gVisor*, *Firecracker MicroVM*, *Vision/OCR routing*, *Realtime Voice* | Mengeksekusi kode dari LLM dengan aman dan menjaga latensi *pipeline* multimodal tetap rendah |
 
 ## Prinsip Utama Track Ini
 

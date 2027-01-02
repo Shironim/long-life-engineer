@@ -1,0 +1,138 @@
+[
+  {
+    "id": "math-01-mod-q1",
+    "track": "math",
+    "docId": "math-01-modular-arithmetic",
+    "sectionAnchor": "01-aritmetika-modulo-wrap-around",
+    "type": "debug",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "codeSnippet": "const buf = [10, 20, 30, 40, 50];\nconst cur = 0;\nconst prev = buf[(cur - 1) % buf.length]; // undefined! (-1 % 5 === -1)",
+    "prompt": "Di JavaScript/TypeScript, Anda menulis `const idx = (cur - 1) % n` untuk *circular buffer* berukuran `n = 5`. Saat `cur = 0`, hasilnya `-1` dan mengakses array menghasilkan `undefined`. Bagaimana rumus modulo aman untuk indeks negatif?",
+    "hints": [
+      "Tambahkan `n` sebelum operasi modulo kedua."
+    ],
+    "keyPoints": [
+      "Operator `%` di JS/C/Go adalah remainder (mengikuti tanda dividen), bukan mathematical modulo.",
+      "Rumus aman: `((x % n) + n) % n` sehingga hasil selalu berada di rentang `[0, n - 1]`."
+    ],
+    "explanation": "Untuk `cur = 0`, `((-1 % 5) + 5) % 5` menghasilkan `4`, tepat memutar balik ke elemen terakhir buffer.",
+    "tags": ["math", "modulo", "circular-buffer"]
+  },
+  {
+    "id": "math-03-birthday-q1",
+    "track": "math",
+    "docId": "math-03-combinatorics-permutations",
+    "sectionAnchor": "03-kombinatorik-permutasi-birthday-paradox",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa memakai ID acak 32-bit (~4,3 miliar kemungkinan) untuk *short URL* berisiko mengalami tabrakan (*collision*) jauh sebelum 4 miliar URL dibuat?",
+    "options": [
+      "Karena CPU hanya bisa menghasilkan bilangan genap secara acak.",
+      "Karena menurut Birthday Paradox, peluang tabrakan 50% sudah tercapai di sekitar akar kuadrat ruang kemungkinan (~65.536 item untuk 32-bit).",
+      "Karena modulo 32-bit selalu menghasilkan nol.",
+      "Karena hash SHA-256 hanya memakai 16 bit."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Ingat aturan aproksimasi $\\sqrt{N}$ pada Birthday Paradox."
+    ],
+    "keyPoints": [
+      "Birthday Paradox menyatakan tabrakan muncul pada $O(\\sqrt{2^b})$ item untuk ruang $b$-bit.",
+      "Untuk $b = 32$ bit, $\\sqrt{2^{32}} = 2^{16} = 65.536$ item—sudah cukup memicu peluang tabrakan tinggi."
+    ],
+    "explanation": "Gunakan minimal 64–128 bit entropi (atau UUIDv4/ULID) jika ingin menghindari tabrakan acak di skala jutaan/miliaran entitas.",
+    "tags": ["combinatorics", "birthday-paradox", "id-generation"]
+  },
+  {
+    "id": "math-05-cosine-q1",
+    "track": "math",
+    "docId": "math-05-linear-algebra-vectors",
+    "sectionAnchor": "05-aljabar-linear-vektor-cosine-similarity",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Apa keunggulan **Cosine Similarity** dibanding *Euclidean Distance (L2)* saat membandingkan kemiripan dua vektor *embedding* teks dengan panjang dokumen yang berbeda?",
+    "options": [
+      "Cosine Similarity selalu bernilai bilangan bulat positif.",
+      "Cosine Similarity mengukur sudut (arah) antar vektor sehingga tidak sensitif terhadap magnitudo/panjang vektor.",
+      "Cosine Similarity tidak memerlukan operasi perkalian.",
+      "Cosine Similarity hanya bekerja pada vektor 2 dimensi."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Pikirkan perbedaan antara arah vektor dan panjang (norm) vektor."
+    ],
+    "keyPoints": [
+      "Cosine similarity menormalisasi dot product dengan panjang masing-masing vektor ($\\frac{A \\cdot B}{\\|A\\|\\|B\\|}$).",
+      "Jika vektor sudah L2-normalized, Cosine Similarity ekuivalen dengan Dot Product dan urutannya sama dengan L2."
+    ],
+    "explanation": "Mengukur sudut membuat dua teks dengan topik sama tetap dianggap mirip meski panjang frekuensinya berbeda.",
+    "tags": ["linear-algebra", "cosine-similarity", "embeddings"]
+  },
+  {
+    "id": "math-07-ieee754-q1",
+    "track": "math",
+    "docId": "math-07-floating-point-precision",
+    "sectionAnchor": "07-aritmetika-floating-point-uang-ieee-754",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa `0.1 + 0.2 === 0.3` bernilai `false` di JavaScript/Python (`float64`), dan bagaimana cara standar menyimpan nilai uang di sistem pembayaran?",
+    "hints": [
+      "Pikirkan representasi biner pecahan 1/10 dalam IEEE 754 dan integer minor units."
+    ],
+    "keyPoints": [
+      "Bilangan `0.1` dan `0.2` adalah pecahan berulang tak hingga dalam basis 2 (IEEE 754), sehingga ada error pembulatan kecil (~`0.30000000000000004`).",
+      "Standar sistem pembayaran: simpan uang dalam integer *minor units* (mis. sen atau rupiah bulat, `BIGINT`) atau tipe `Decimal` presisi tetap."
+    ],
+    "explanation": "Integer minor units menjamin penjumlahan dan pengurangan ledger 100% eksak tanpa drift pembulatan.",
+    "tags": ["floating-point", "ieee754", "fintech"]
+  },
+  {
+    "id": "math-09-jaccard-q1",
+    "track": "math",
+    "docId": "math-09-set-theory-boolean-algebra",
+    "sectionAnchor": "09-teori-himpunan-hukum-de-morgan-jaccard-similarity",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Menurut Hukum De Morgan, ekspresi `!(isAdmin || isModerator)` ekuivalen dengan:",
+    "options": [
+      "`!isAdmin || !isModerator`",
+      "`!isAdmin && !isModerator`",
+      "`isAdmin && !isModerator`",
+      "`isAdmin || !isModerator`"
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Negasi dari OR adalah AND dari masing-masing negasi."
+    ],
+    "keyPoints": [
+      "Hukum De Morgan: `!(A || B) === (!A && !B)` dan `!(A && B) === (!A || !B)`.",
+      "Membalik operator logika dengan benar mencegah bug otorisasi saat menyederhanakan kondisi negasi."
+    ],
+    "explanation": "Kesalahan membalik operator `||` dan `&&` saat menyederhanakan kondisi negasi sering memicu bug otorisasi.",
+    "tags": ["boolean-algebra", "de-morgan"]
+  },
+  {
+    "id": "math-12-entropy-q1",
+    "track": "math",
+    "docId": "math-12-information-theory-entropy-hashing",
+    "sectionAnchor": "12-teori-informasi-entropi-shannon-checksum",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Apa perbedaan tujuan antara **CRC32 Checksum** dan **Cryptographic Hash (SHA-256)**?",
+    "hints": [
+      "Bandingkan deteksi error transmisi acak vs ketahanan terhadap penyerang aktif."
+    ],
+    "keyPoints": [
+      "CRC32 sangat cepat untuk mendeteksi korupsi bit acak (jaringan/disk), tetapi mudah dipalsukan secara sengaja (*non-cryptographic*).",
+      "SHA-256 memiliki *collision resistance* dan *preimage resistance* untuk verifikasi integritas keamanan dan tanda tangan digital."
+    ],
+    "explanation": "Jangan pernah memakai CRC32 atau MD5 untuk validasi keamanan/integritas file dari pihak luar.",
+    "tags": ["information-theory", "checksum", "hashing"]
+  }
+]

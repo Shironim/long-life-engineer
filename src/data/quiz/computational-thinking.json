@@ -1,0 +1,140 @@
+[
+  {
+    "id": "ct-01-fondasi-q1",
+    "track": "computational-thinking",
+    "docId": "computational-thinking-01-fondasi-computational-thinking",
+    "sectionAnchor": "01-fondasi-computational-thinking",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "curated",
+    "prompt": "Sebutkan empat pilar utama **Computational Thinking** dan jelaskan peran masing-masing saat memecah masalah rekayasa perangkat lunak yang kompleks.",
+    "hints": [
+      "Decomposition, Pattern Recognition, Abstraction, Algorithmic Thinking."
+    ],
+    "keyPoints": [
+      "Decomposition: memecah masalah besar menjadi sub-masalah kecil yang independen.",
+      "Pattern Recognition: mengenali kesamaan struktur/pola agar solusi bisa dipakai ulang.",
+      "Abstraction: menyaring detail tidak relevan dan hanya mempertahankan esensi penting.",
+      "Algorithmic Thinking: menyusun langkah deterministik dan terurut untuk menyelesaikan masalah."
+    ],
+    "explanation": "Keempat pilar bekerja berurutan dari memahami masalah yang kabur hingga merancang solusi terstruktur yang dapat diimplementasikan.",
+    "tags": ["computational-thinking", "fondasi"]
+  },
+  {
+    "id": "ct-02-decomp-q1",
+    "track": "computational-thinking",
+    "docId": "computational-thinking-02-decomposition",
+    "sectionAnchor": "02-decomposition-dekomposisi",
+    "type": "mcq",
+    "difficulty": 1,
+    "sourceOrigin": "curated",
+    "prompt": "Apa ciri utama *decomposition* yang baik dalam merancang modul perangkat lunak?",
+    "options": [
+      "Memecah kode menjadi sebanyak mungkin file berukuran 5 baris.",
+      "Setiap sub-bagian memiliki tanggung jawab tunggal yang jelas, batas antarmuka tegas, dan ketergantungan minimal antar bagian.",
+      "Menggabungkan logika database, validasi HTTP, dan format PDF dalam satu fungsi.",
+      "Menghindari pembuatan fungsi pembantu agar semua kode terlihat di satu layar."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Ingat konsep high cohesion dan low coupling."
+    ],
+    "keyPoints": [
+      "Dekomposisi yang baik menyeimbangkan kohesi tinggi (satu tanggung jawab jelas) dan kopling rendah (batas antarmuka bersih).",
+      "Memecah terlalu kecil tanpa batas jelas menciptakan indirection hell, sedangkan fungsi raksasa sulit diuji."
+    ],
+    "explanation": "Memecah terlalu kecil tanpa batas yang jelas justru menciptakan indirection hell, sedangkan fungsi raksasa sulit diuji dan diubah.",
+    "tags": ["decomposition", "modularity"]
+  },
+  {
+    "id": "ct-03-pattern-q1",
+    "track": "computational-thinking",
+    "docId": "computational-thinking-03-pattern-recognition",
+    "sectionAnchor": "03-pattern-recognition-pengenalan-pola",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Anda melihat tiga fitur berbeda: antrean cetak dokumen, penjadwalan eksekusi tugas berdasarkan dependensi paket, dan urutan mata kuliah dengan prasyarat. Pola algoritma apa yang menyatukan ketiganya?",
+    "options": [
+      "Binary Search pada array terurut.",
+      "Directed Acyclic Graph (DAG) dan Topological Sort.",
+      "Sliding Window dengan ukuran tetap.",
+      "Bloom Filter untuk estimasi keanggotaan."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Ketiganya melibatkan entitas dengan relasi prasyarat/ketergantungan berarah."
+    ],
+    "keyPoints": [
+      "Semua masalah prasyarat/dependensi berarah tanpa siklus dapat dimodelkan sebagai DAG dan diselesaikan dengan Topological Sort.",
+      "Topological sort juga mendeteksi siklus (circular dependency) jika graf tidak valid."
+    ],
+    "explanation": "Pattern recognition memungkinkan Anda menggunakan kembali solusi DAG/Topological Sort untuk berbagai domain berbeda.",
+    "tags": ["pattern-recognition", "dag"]
+  },
+  {
+    "id": "ct-04-abstraction-q1",
+    "track": "computational-thinking",
+    "docId": "computational-thinking-04-abstraction",
+    "sectionAnchor": "04-abstraction-abstraksi",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Apa yang dimaksud dengan **Leaky Abstraction**, dan berikan satu contoh nyatanya di sistem produksi?",
+    "hints": [
+      "Pikirkan saat detail implementasi di bawah abstraksi tiba-tiba memengaruhi pemanggil di atasnya."
+    ],
+    "keyPoints": [
+      "Leaky abstraction terjadi ketika detail internal yang seharusnya disembunyikan bocor ke pengguna abstraksi.",
+      "Contoh: ORM menyembunyikan SQL, tetapi memicu masalah N+1 query di produksi; atau RPC terlihat seperti pemanggilan fungsi lokal padahal bisa timeout/gagal jaringan."
+    ],
+    "explanation": "Memahami lapisan di bawah abstraksi tetap penting agar Anda tidak terjebak masalah performa atau kegagalan jaringan.",
+    "tags": ["abstraction", "leaky-abstraction"]
+  },
+  {
+    "id": "ct-05-algo-q1",
+    "track": "computational-thinking",
+    "docId": "computational-thinking-05-algorithmic-thinking",
+    "sectionAnchor": "05-algorithmic-thinking-berpikir-algoritmik",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa menentukan **invarian** (kondisi yang selalu benar di setiap iterasi) penting sebelum menulis loop atau rekursi?",
+    "options": [
+      "Agar compiler otomatis mengubah kode menjadi paralel.",
+      "Untuk membuktikan kebenaran algoritma serta mencegah bug off-by-one dan infinite loop pada edge cases.",
+      "Untuk menghilangkan kebutuhan menulis unit test.",
+      "Agar kompleksitas ruang selalu menjadi O(1)."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Contoh klasik: invarian `[lo, hi)` pada Binary Search."
+    ],
+    "keyPoints": [
+      "Invarian yang jelas menjamin kondisi awal, transisi loop, dan kondisi terminasi konsisten sehingga bebas bug batas (off-by-one).",
+      "Invarian memudahkan pembuktian kebenaran pada edge cases seperti array kosong atau 1 elemen."
+    ],
+    "explanation": "Dengan menjaga invarian secara disiplin, logika loop menjadi mudah diverifikasi bahkan pada input kosong atau 1 elemen.",
+    "tags": ["algorithmic-thinking", "invariant"]
+  },
+  {
+    "id": "ct-06-eval-q1",
+    "track": "computational-thinking",
+    "docId": "computational-thinking-06-evaluation-debugging-generalization",
+    "sectionAnchor": "06-evaluation-debugging-generalization",
+    "type": "debug",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "codeSnippet": "git bisect start\ngit bisect bad HEAD\ngit bisect good v1.4.0\n# 1024 commit di antara v1.4.0 dan HEAD",
+    "prompt": "Saat melakukan *debugging* bug intermiten di produksi, mengapa teknik **Binary Search Debugging (git bisect / isolasi setengah)** jauh lebih efektif daripada menebak-nebak baris kode secara acak?",
+    "hints": [
+      "Bandingkan pencarian linear $O(N)$ vs pencarian biner $O(\\log N)$ pada riwayat commit atau pipeline data."
+    ],
+    "keyPoints": [
+      "Membagi ruang pencarian (riwayat commit atau tahapan pipeline) menjadi dua memangkas ruang investigasi secara logaritmik.",
+      "Setiap langkah mengonfirmasi secara empiris di setengah bagian mana bug pertama kali muncul."
+    ],
+    "explanation": "Pada 1.000 commit, `git bisect` menemukan commit penyebab hanya dalam ~10 langkah verifikasi.",
+    "tags": ["debugging", "evaluation", "git-bisect"]
+  }
+]

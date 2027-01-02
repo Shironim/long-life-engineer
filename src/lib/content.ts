@@ -17,6 +17,11 @@ export type Section =
   | 'DevOps, Cloud & SRE'
   | 'Security Engineering'
   | 'AI & Agent Engineering'
+  | 'Inference Engineering'
+  | 'Compiler & Runtime'
+  | 'Mobile Engineering'
+  | 'Product Engineering'
+  | 'DX & Monorepo Tooling'
   | 'Study Case'
   | 'Interview SWE'
   | 'Glossary'
@@ -66,6 +71,11 @@ const lazyLessonLoaders = import.meta.glob<string>(
     '../../devops-cloud-sre/**/*.md',
     '../../security-engineering/**/*.md',
     '../../ai-agent-engineering/**/*.md',
+    '../../inference-engineering/**/*.md',
+    '../../compiler-runtime/**/*.md',
+    '../../mobile-engineering/**/*.md',
+    '../../product-engineering/**/*.md',
+    '../../dx-monorepo-tooling/**/*.md',
     '../../study-case/**/*.md',
     '../../interview-swe/**/*.md',
     '../../prompt-library/**/*.md',
@@ -97,6 +107,11 @@ function sectionFor(path: string): Section {
   if (path.startsWith('devops-cloud-sre/')) return 'DevOps, Cloud & SRE'
   if (path.startsWith('security-engineering/')) return 'Security Engineering'
   if (path.startsWith('ai-agent-engineering/')) return 'AI & Agent Engineering'
+  if (path.startsWith('inference-engineering/')) return 'Inference Engineering'
+  if (path.startsWith('compiler-runtime/')) return 'Compiler & Runtime'
+  if (path.startsWith('mobile-engineering/')) return 'Mobile Engineering'
+  if (path.startsWith('product-engineering/')) return 'Product Engineering'
+  if (path.startsWith('dx-monorepo-tooling/')) return 'DX & Monorepo Tooling'
   if (path.startsWith('interview-swe/')) return 'Interview SWE'
   if (path.startsWith('glossary/')) return 'Glossary'
   if (path.startsWith('prompt-library/')) return 'Prompt Library'
@@ -150,6 +165,11 @@ const sectionOrder: Section[] = [
   'DevOps, Cloud & SRE',
   'Security Engineering',
   'AI & Agent Engineering',
+  'Inference Engineering',
+  'Compiler & Runtime',
+  'Mobile Engineering',
+  'Product Engineering',
+  'DX & Monorepo Tooling',
   'Study Case',
   'Interview SWE',
   'Glossary',

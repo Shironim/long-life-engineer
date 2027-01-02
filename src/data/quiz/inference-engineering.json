@@ -1,0 +1,169 @@
+[
+  {
+    "id": "inf-01-roofline-q1",
+    "track": "inference-engineering",
+    "docId": "inference-engineering-01-gpu-architecture-memory-bandwidth-dan-roofline",
+    "sectionAnchor": "3-mengapa-prefill-compute-bound-sedangkan-decode-memory-bound",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa fase *decode* LLM pada `batch_size = 1` bersifat *memory-bandwidth-bound* di GPU modern seperti NVIDIA H100?",
+    "options": [
+      "Karena Tensor Cores tidak mendukung perkalian matriks pada fase decode.",
+      "Karena menghasilkan 1 token memaksa GPU membaca seluruh bobot model dari HBM dengan arithmetic intensity ~1 FLOP/Byte, jauh di bawah ridge point GPU.",
+      "Karena tokenizer BPE berjalan lambat di CPU saat decode.",
+      "Karena on-chip SRAM berkapasitas lebih besar dari HBM."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Bandingkan jumlah byte bobot yang dibaca dari HBM per token dengan jumlah FLOPs yang dilakukan."
+    ],
+    "keyPoints": [
+      "Pada decode B=1, seluruh bobot model dibaca dari HBM hanya untuk 1 token (~1 FLOP/Byte).",
+      "Ridge point H100 sekitar ~295 FLOPs/Byte, sehingga Tensor Cores menganggur menunggu HBM.",
+      "Solusi utamanya adalah menaikkan batch size (continuous batching) atau mengecilkan bobot (quantization)."
+    ],
+    "explanation": "Arithmetic intensity decode B=1 hanya ~1 FLOP/Byte. Menaikkan batch size memungkinkan satu pembacaan bobot dari HBM melayani puluhan hingga ratusan token sekaligus.",
+    "tags": ["gpu", "roofline", "memory-bound", "decode"]
+  },
+  {
+    "id": "inf-02-kvcache-q1",
+    "track": "inference-engineering",
+    "docId": "inference-engineering-02-kv-cache-paged-attention-dan-prefix-caching",
+    "sectionAnchor": "2-masalah-fragmentasi-klasik-vs-pagedattention",
+    "type": "compare",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "compareSides": ["Alokasi Kontigu (max_seq_len)", "PagedAttention (Block Table)"],
+    "prompt": "Bandingkan alokasi KV-Cache kontigu klasik dengan **PagedAttention**. Masalah memori apa yang dihilangkan PagedAttention?",
+    "hints": [
+      "Pikirkan virtual memory pada OS dan reservasi `max_seq_len`."
+    ],
+    "keyPoints": [
+      "Alokasi kontigu mencadangkan `max_seq_len` sejak awal, memicu internal fragmentation, external fragmentation, dan reserved waste.",
+      "PagedAttention memecah KV-cache menjadi blok fisik kecil non-kontigu yang dipetakan lewat Block Table, menekan fragmentasi hingga <4%.",
+      "Mendukung Copy-on-Write untuk berbagi blok fisik antar kandidat beam search atau parallel sampling."
+    ],
+    "explanation": "Dengan alokasi blok on-demand non-kontigu, VRAM tidak lagi terbuang untuk token masa depan yang belum tentu dihasilkan.",
+    "tags": ["kv-cache", "paged-attention", "vram"]
+  },
+  {
+    "id": "inf-03-batching-q1",
+    "track": "inference-engineering",
+    "docId": "inference-engineering-03-continuous-batching-scheduling-dan-disaggregated-serving",
+    "sectionAnchor": "2-prefilldecode-interference-chunked-prefill",
+    "type": "debug",
+    "difficulty": 3,
+    "sourceOrigin": "curated",
+    "codeSnippet": "# Konfigurasi vLLM tanpa chunked prefill\npython -m vllm.entrypoints.openai.api_server \\\n  --model meta-llama/Llama-3-70B-Instruct \\\n  --max-num-seqs 64\n# Gejala: ITL 32 user aktif melonjak dari 18ms -> 800ms saat ada prompt 16K token",
+    "prompt": "Server vLLM dengan continuous batching melayani 32 user dengan ITL normal ~18 ms. Namun setiap kali ada user mengirim dokumen 16.000 token, ke-32 user lain mengalami freeze ~800 ms. Apa penyebab dan dua mitigasi arsitekturalnya?",
+    "hints": [
+      "Perhatikan apa yang terjadi saat 1 request besar menjalankan prefill penuh dalam satu iterasi."
+    ],
+    "keyPoints": [
+      "Penyebabnya adalah Prefill–Decode Interference: prefill 16K token memonopoli GPU selama ~800 ms dalam satu iterasi.",
+      "Mitigasi 1: Aktifkan Chunked Prefill agar prompt panjang dipotong ke chunk kecil (mis. 512 token) dan digabung ke iterasi decode.",
+      "Mitigasi 2: Gunakan Prefill–Decode (PD) Disaggregation untuk memisahkan kolam GPU prefill dan decode."
+    ],
+    "explanation": "Chunked prefill membatasi anggaran token per iterasi (`max_num_batched_tokens`), sedangkan PD disaggregation mengisolasi beban compute-bound dan bandwidth-bound secara fisik.",
+    "tags": ["continuous-batching", "chunked-prefill", "disaggregated-serving", "itl"]
+  },
+  {
+    "id": "inf-04-quant-q1",
+    "track": "inference-engineering",
+    "docId": "inference-engineering-04-quantization-pruning-dan-speculative-decoding",
+    "sectionAnchor": "3-speculative-decoding-memecah-batas-1-token-per-step",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa **Speculative Decoding** dikategorikan sebagai *lossless acceleration*?",
+    "options": [
+      "Karena draft model selalu memiliki akurasi 100% sama dengan target model.",
+      "Karena melalui langkah verifikasi paralel dan rejection sampling, distribusi probabilitas output akhir secara matematis identik dengan target model.",
+      "Karena bobot target model dikuantisasi menjadi FP8 tanpa kehilangan presisi.",
+      "Karena KV-cache dikompresi ke CPU RAM tanpa overhead PCIe."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Ingat mekanisme draft-then-verify dengan rejection sampling."
+    ],
+    "keyPoints": [
+      "Draft model hanya mengusulkan kandidat token; target model memverifikasi secara paralel dalam 1 forward pass.",
+      "Rejection sampling memastikan setiap token yang diterima mengikuti distribusi target model secara eksak."
+    ],
+    "explanation": "Tidak seperti quantization yang sedikit mengubah bobot, speculative decoding menjaga distribusi probabilitas target model tetap 100% utuh.",
+    "tags": ["speculative-decoding", "latency", "decode"]
+  },
+  {
+    "id": "inf-05-parallel-q1",
+    "track": "inference-engineering",
+    "docId": "inference-engineering-05-parallelism-tensor-pipeline-expert-dan-moe-serving",
+    "sectionAnchor": "1-empat-dimensi-paralelisme-di-inferensi",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Anda menjalankan model 8B FP8 (8 GB) pada node 8x H100 (80 GB per GPU) dan menargetkan *throughput* maksimal. Strategi paralelisme mana yang paling tepat?",
+    "options": [
+      "Tensor Parallelism TP=8 di seluruh 8 GPU.",
+      "Pipeline Parallelism PP=8.",
+      "Data Parallelism (DP=8 replika independen, TP=1 per GPU).",
+      "Expert Parallelism EP=8."
+    ],
+    "correctIndex": 2,
+    "hints": [
+      "Model 8 GB muat dengan sangat lega di 1 GPU 80 GB."
+    ],
+    "keyPoints": [
+      "Jika model muat di 1 GPU dan TP=1 sudah memenuhi SLA TPOT, Data Parallelism memberikan zero communication overhead.",
+      "TP=8 pada model 8B akan membuang waktu pada 2x All-Reduce per layer di setiap token."
+    ],
+    "explanation": "Over-sharding dengan TP=8 pada model kecil membuat latensi sinkronisasi All-Reduce lebih besar daripada penghematan waktu baca bobot.",
+    "tags": ["parallelism", "tensor-parallelism", "data-parallelism"]
+  },
+  {
+    "id": "inf-06-kernels-q1",
+    "track": "inference-engineering",
+    "docId": "inference-engineering-06-inference-kernels-cuda-graphs-flash-attention",
+    "sectionAnchor": "3-cuda-graphs-menghilangkan-cpu-launch-overhead",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Pada profil Nsight Systems fase *decode* model 8B dengan batch kecil, terlihat banyak celah kosong (*idle gaps*) di GPU antara eksekusi kernel. Apa penyebabnya dan bagaimana **CUDA Graphs** mengatasinya?",
+    "hints": [
+      "Bandingkan waktu eksekusi kernel GPU (~5-10 us) dengan waktu CPU Python meluncurkan kernel (~20 us)."
+    ],
+    "keyPoints": [
+      "Penyebabnya adalah CPU kernel launch overhead yang lebih lama daripada durasi eksekusi kernel GPU.",
+      "CUDA Graphs merekam seluruh urutan kernel 1 iterasi decode saat warmup lalu me-replay semuanya dengan 1 instruksi `cudaGraphLaunch()`.",
+      "Trade-off: membutuhkan bentuk tensor/batch size statis (padding) dan memori buffer ekstra."
+    ],
+    "explanation": "CUDA Graphs menghilangkan CPU launch bottleneck pada fase decode yang terdiri dari ratusan kernel kecil.",
+    "tags": ["cuda-graphs", "kernels", "profiling"]
+  },
+  {
+    "id": "inf-07-finops-q1",
+    "track": "inference-engineering",
+    "docId": "inference-engineering-07-serving-engines-routing-autoscaling-dan-gpu-finops",
+    "sectionAnchor": "2-kv-cache-aware-load-aware-routing",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa *Round-Robin load balancing* sering memperburuk TTFT pada klaster vLLM/SGLang yang melayani aplikasi *AI Agent* multi-turn?",
+    "options": [
+      "Karena Round-Robin tidak mendukung protokol HTTP/2.",
+      "Karena setiap turn dikirim ke replika berbeda sehingga Prefix/Radix Cache tidak pernah kena (cache miss) dan prefill dihitung ulang dari nol.",
+      "Karena Round-Robin selalu mengaktifkan speculative decoding.",
+      "Karena Round-Robin membatasi ukuran output menjadi 100 token."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Ingat di mana KV-cache prefix disimpan (lokal di VRAM masing-masing replika)."
+    ],
+    "keyPoints": [
+      "Prefix cache tersimpan lokal di VRAM masing-masing replika.",
+      "Gunakan Consistent Hashing berbasis prefix/session dengan bounded load (KV-cache-aware routing) agar request dengan prefix sama mendarat di replika yang sama."
+    ],
+    "explanation": "Mengirim prefix yang sama ke replika yang konsisten memaksimalkan Prefix Cache Hit Rate dan memangkas TTFT 60-80%.",
+    "tags": ["routing", "prefix-caching", "finops", "ttft"]
+  }
+]

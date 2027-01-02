@@ -1,0 +1,139 @@
+[
+  {
+    "id": "sc-01-whatsapp-q1",
+    "track": "study-case",
+    "docId": "study-case-01-whatsapp-realtime-messaging",
+    "sectionAnchor": "01-studi-kasus-whatsapp-real-time-messaging-skala-miliaran-user",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Bagaimana arsitektur aplikasi chat seperti WhatsApp menangani pengiriman pesan saat penerima sedang **offline**, tanpa menyimpan seluruh riwayat pesan selamanya di server pusat?",
+    "hints": [
+      "Pikirkan Store-and-Forward Queue dan ACK dari perangkat penerima."
+    ],
+    "keyPoints": [
+      "Pesan disimpan sementara di antrean/storage offline (Store-and-Forward) terenkripsi E2EE.",
+      "Begitu penerima kembali online dan mengirim ACK penerimaan, pesan dihapus dari antrean server."
+    ],
+    "explanation": "Model store-and-forward dengan hapus setelah ACK menjaga jejak storage server tetap kecil meski melayani miliaran pengguna.",
+    "tags": ["whatsapp", "messaging", "queue"]
+  },
+  {
+    "id": "sc-04-uber-q1",
+    "track": "study-case",
+    "docId": "study-case-04-uber-gojek-geospatial-dispatch",
+    "sectionAnchor": "04-studi-kasus-uber-gojek-geospatial-tracking-real-time-dispatch",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa sistem seperti Uber/Gojek mengindeks posisi driver menggunakan **grid heksagonal (H3)** atau *geohash* alih-alih menghitung jarak Haversine ke semua driver di database SQL setiap ada pesanan?",
+    "options": [
+      "Karena rumus Haversine tidak bekerja di belahan bumi selatan.",
+      "Karena grid spasial mengubah pencarian tetangga terdekat menjadi lookup index sel (O(1)/prefix) yang sangat cepat pada skala ratusan ribu GPS ping/detik.",
+      "Karena H3 otomatis memprediksi kemacetan lalu lintas.",
+      "Karena database SQL tidak mendukung tipe data angka desimal."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Bandingkan full table scan Haversine vs lookup sel tetangga."
+    ],
+    "keyPoints": [
+      "Indeks sel H3/Geohash mempersempit kandidat driver hanya ke sel saat ini dan ring sel tetangganya sebelum perhitungan jarak/ETA akurat dilakukan.",
+      "Heksagon H3 memiliki jarak pusat seragam ke 6 tetangganya dibanding grid kotak biasa."
+    ],
+    "explanation": "Heksagon H3 juga memiliki jarak pusat yang seragam ke seluruh 6 tetangganya dibanding kotak grid biasa.",
+    "tags": ["geospatial", "h3", "uber"]
+  },
+  {
+    "id": "sc-05-stripe-q1",
+    "track": "study-case",
+    "docId": "study-case-05-stripe-payment-gateway-ledger",
+    "sectionAnchor": "05-studi-kasus-stripe-payment-gateway-double-entry-ledger",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Dalam sistem *payment ledger* seperti Stripe, mengapa kita tidak boleh sekadar melakukan `UPDATE accounts SET balance = balance - 100` tanpa tabel jurnal?",
+    "options": [
+      "Karena SQL tidak mendukung operasi pengurangan.",
+      "Karena double-entry ledger append-only memberi jejak audit yang tidak bisa dimanipulasi, memudahkan rekonsiliasi, dan menjamin total debit = kredit.",
+      "Karena tabel jurnal selalu lebih hemat RAM daripada satu kolom saldo.",
+      "Karena Redis tidak mendukung transaksi."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Pikirkan auditabilitas dan deteksi selisih pembukuan."
+    ],
+    "keyPoints": [
+      "Double-entry ledger mencatat setiap mutasi sebagai pasangan entri debit & kredit yang immutable (append-only).",
+      "Setiap rupiah yang keluar dari satu akun harus tercatat masuk ke akun lawan sehingga ketidakkonsistenan langsung terdeteksi."
+    ],
+    "explanation": "Audit trail yang immutable adalah syarat mutlak sistem finansial untuk rekonsiliasi dan investigasi sengketa.",
+    "tags": ["stripe", "ledger", "fintech"]
+  },
+  {
+    "id": "sc-09-flashsale-q1",
+    "track": "study-case",
+    "docId": "study-case-09-ecommerce-flash-sale-high-contention",
+    "sectionAnchor": "2-arsitektur-solusi-berlapis",
+    "type": "debug",
+    "difficulty": 3,
+    "sourceOrigin": "curated",
+    "codeSnippet": "BEGIN;\nSELECT stock FROM products WHERE id = 123 FOR UPDATE;\nUPDATE products SET stock = stock - 1 WHERE id = 123 AND stock > 0;\nCOMMIT;\n-- 500.000 RPS pada 1 baris id = 123 -> lock contention & DB timeout",
+    "prompt": "Pada arsitektur *flash sale* 500.000 RPS, tim Anda langsung mengarahkan seluruh request checkout ke PostgreSQL dengan transaksi `SELECT ... FOR UPDATE`. Saat event dimulai, seluruh API timeout. Bagaimana arsitektur berlapis memperbaikinya?",
+    "hints": [
+      "Pindahkan hot-key decrement ke memori atomik dan gunakan antrean untuk settlement."
+    ],
+    "keyPoints": [
+      "Saring lonjakan di edge + Virtual Waiting Room.",
+      "Gunakan Redis Atomic Lua script (atau sharded stock keys) untuk cek user dedup + DECR atomik tanpa row lock SQL.",
+      "Kirim pemenang ke Kafka/SQS untuk diproses Order & Payment Worker ke PostgreSQL secara terkendali."
+    ],
+    "explanation": "Memisahkan jalur penolakan cepat (fast-fail) dari jalur transaksi ACID menjaga database tetap sehat.",
+    "tags": ["flash-sale", "high-contention", "redis"]
+  },
+  {
+    "id": "sc-10-github-q1",
+    "track": "study-case",
+    "docId": "study-case-10-github-git-storage-dan-ci-runner-isolation",
+    "sectionAnchor": "2-isolasi-cicd-runner-untrusted-code-execution",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa platform CI/CD modern lebih memilih **ephemeral microVM (seperti Firecracker)** dibanding container Docker bersama untuk menjalankan *build* dari *pull request* publik?",
+    "options": [
+      "Karena Firecracker tidak membutuhkan CPU.",
+      "Karena microVM memberi isolasi kernel tersendiri per job dan dihancurkan setelah selesai, mencegah container escape dan kebocoran state/secrets antar PR.",
+      "Karena Docker tidak bisa menjalankan Node.js.",
+      "Karena microVM membuat ukuran repo Git mengecil 90%."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Ingat bahwa container standar berbagi kernel OS host yang sama."
+    ],
+    "keyPoints": [
+      "Kode PR eksternal adalah untrusted code; berbagi kernel host membuka risiko privilege escalation.",
+      "Ephemeral microVM menggabungkan isolasi level VM dengan waktu boot cepat (~125 ms)."
+    ],
+    "explanation": "Isolasi kernel per job dan pemusnahan VM setelah selesai adalah standar keamanan untuk eksekusi kode tidak tepercaya.",
+    "tags": ["github", "ci-cd", "firecracker", "security"]
+  },
+  {
+    "id": "sc-11-llm-q1",
+    "track": "study-case",
+    "docId": "study-case-11-llm-inference-platform-streaming-scale",
+    "sectionAnchor": "2-keputusan-desain-kunci",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Pada platform LLM *streaming* (SSE), mengapa *gateway* harus segera mengirim sinyal `abort` ke *inference engine* ketika klien menutup koneksi?",
+    "hints": [
+      "Pikirkan apa yang terjadi di GPU jika proses decode tetap berjalan hingga `max_tokens`."
+    ],
+    "keyPoints": [
+      "Jika tidak dibatalkan, GPU terus membuang bandwidth HBM dan slot KV-cache untuk menghasilkan ratusan token yang tidak akan pernah dibaca klien.",
+      "Membatalkan segera membebaskan slot continuous batching dan VRAM untuk pengguna lain."
+    ],
+    "explanation": "Propagasi cancellation dari klien hingga worker GPU adalah optimasi Goodput dan biaya yang krusial.",
+    "tags": ["llm-platform", "streaming", "finops"]
+  }
+]

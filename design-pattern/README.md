@@ -29,3 +29,6 @@ Design Pattern adalah **solusi arsitektural tingkat kode** yang sudah teruji unt
 | 06 | [Strategy](06-strategy.md) | Behavioral | Menukar aturan bisnis/algoritma secara dinamis tanpa `if/switch` panjang |
 | 07 | [Observer / Event-Driven](07-observer-pubsub.md) | Behavioral | Memisahkan pemicu kejadian dari banyak reaksi (*decoupling*) |
 | 08 | [State Pattern & State Machine](08-state.md) | Behavioral | Mengatur transisi status yang sah (*Order, Payment, Job*) |
+| 10 | [Resilience Patterns: Circuit Breaker, Retry & Bulkhead](10-resilience-patterns-circuit-breaker-retry-bulkhead.md) | Reliability / Behavioral | Mencegah *cascading failure* saat dependensi eksternal lambat/gagal |
+| 11 | [Chain of Responsibility, Middleware & Specification](11-chain-of-responsibility-middleware-dan-specification.md) | Behavioral | Menyusun pipeline HTTP/RPC & aturan bisnis *composable* |
+| 12 | [Repository, Unit of Work & Anti-Patterns](12-repository-unit-of-work-dan-anti-patterns.md) | Persistence / Hygiene | Menjaga batas domain vs DB & menghindari *over-abstraction* |

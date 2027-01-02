@@ -1,0 +1,141 @@
+[
+  {
+    "id": "int-02-coding-q1",
+    "track": "interview-swe",
+    "docId": "interview-swe-02-coding-interview-dan-work-trial",
+    "sectionAnchor": "02-coding-interview-live-coding-work-trial",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "curated",
+    "prompt": "Sebutkan urutan protokol **Live Coding 5 langkah** agar pewawancara mudah mengikuti jalan pikiran Anda sebelum Anda mulai mengetik kode.",
+    "hints": [
+      "Jangan langsung coding di menit pertama."
+    ],
+    "keyPoints": [
+      "1. Klarifikasi soal, batasan input, dan edge cases.",
+      "2. Jelaskan pendekatan brute-force dulu beserta kompleksitasnya.",
+      "3. Optimalkan pola & sepakati kompleksitas target dengan pewawancara.",
+      "4. Tulis kode yang bersih dan modular.",
+      "5. Lakukan dry-run (trace manual) dengan contoh normal + edge cases."
+    ],
+    "explanation": "Menjelaskan pendekatan dan kompleksitas sebelum mengetik mencegah Anda membuang 20 menit mengimplementasikan solusi yang salah arah.",
+    "tags": ["live-coding", "interview"]
+  },
+  {
+    "id": "int-03-sysdesign-q1",
+    "track": "interview-swe",
+    "docId": "interview-swe-03-system-design-interview-playbook",
+    "sectionAnchor": "03-system-design-interview-playbook",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Apa kesalahan paling umum kandidat saat sesi *System Design Interview* berdurasi 45 menit?",
+    "options": [
+      "Menanyakan requirement fungsional dan non-fungsional di 5 menit pertama.",
+      "Langsung menggambar arsitektur kompleks (Kafka, Cassandra, Kubernetes) di menit ke-2 tanpa mengklarifikasi skala, SLA, atau bottleneck utama.",
+      "Menjelaskan trade-off antara SQL dan NoSQL untuk kasus tersebut.",
+      "Memantau sisa waktu untuk menyisakan 10 menit pendalaman komponen kritis."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "System design menilai kemampuan memilih desain sesuai batasan, bukan menjejelkan buzzword."
+    ],
+    "keyPoints": [
+      "Selalu mulai dari klarifikasi scope, skala (QPS/storage), dan SLA sebelum memilih teknologi.",
+      "Sisakan waktu untuk membahas bottleneck utama dan trade-off desain."
+    ],
+    "explanation": "Arsitektur terbaik adalah yang paling sederhana namun tetap memenuhi batasan skala dan reliabilitas soal.",
+    "tags": ["system-design", "interview"]
+  },
+  {
+    "id": "int-04-debug-q1",
+    "track": "interview-swe",
+    "docId": "interview-swe-04-debugging-code-review-dan-reliability",
+    "sectionAnchor": "04-debugging-code-review-production-reliability-interview",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Dalam sesi *Code Review Interview* terhadap kode yang dihasilkan AI atau kandidat lain, urutan prioritas pemeriksaan mana yang paling bernilai tinggi?",
+    "options": [
+      "Gaya penamaan variabel dan jumlah spasi terlebih dahulu.",
+      "Kebenaran logika/edge case, keamanan (authz/injection), reliabilitas (race condition/timeout/idempotency), baru gaya kode.",
+      "Mengubah seluruh fungsi menjadi satu baris menggunakan ternary.",
+      "Menambahkan komentar di setiap baris kode."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Bedakan isu correctness/security/reliability dari nitpick kosmetik."
+    ],
+    "keyPoints": [
+      "Prioritaskan bug kebenaran bisnis, celah keamanan, kebocoran resource/timeout, dan concurrency bug sebelum membahas formatting.",
+      "Linter/formatter sudah mengurus gaya kode; nilai reviewer ada pada penalaran risiko produksi."
+    ],
+    "explanation": "Formatter/linter otomatis sudah menangani gaya kode; nilai manusia ada pada penalaran risiko produksi.",
+    "tags": ["code-review", "debugging"]
+  },
+  {
+    "id": "int-05-star-q1",
+    "track": "interview-swe",
+    "docId": "interview-swe-05-behavioral-star-dan-komunikasi",
+    "sectionAnchor": "05-behavioral-interview-star-komunikasi-teknis",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "curated",
+    "prompt": "Apa arti akronim **STAR** dalam *Behavioral Interview*, dan bagian mana yang paling sering terlalu singkat dijelaskan kandidat?",
+    "hints": [
+      "Situation, Task, Action, Result."
+    ],
+    "keyPoints": [
+      "STAR = Situation, Task, Action, Result.",
+      "Kandidat sering terlalu lama di Situation dan terlalu singkat di Action pribadi (apa yang *Anda* putuskan/kerjakan, bukan 'kami') serta Result terukur (metrik latensi, biaya, atau keandalan)."
+    ],
+    "explanation": "Pewawancara menilai kepemilikan individu dan dampak nyata dari keputusan teknis Anda.",
+    "tags": ["behavioral", "star"]
+  },
+  {
+    "id": "int-06-postmortem-q1",
+    "track": "interview-swe",
+    "docId": "interview-swe-06-take-home-assignment-dan-architecture-review",
+    "sectionAnchor": "2-sesi-post-mortem-incident-review-simulation",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Saat simulasi insiden produksi di wawancara (*'Error rate naik ke 30% setelah deploy jam 14:00'*), tindakan pertama mana yang paling tepat?",
+    "options": [
+      "Membuka debugger di lokal dan membaca 50 file kode untuk mencari akar masalah sebelum mengambil tindakan.",
+      "Mitigasi dampak lebih dulu (rollback deploy atau matikan feature flag terkait), baru lakukan investigasi akar masalah.",
+      "Menghapus log error agar dashboard terlihat hijau.",
+      "Menyalahkan developer yang melakukan merge PR."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Ingat urutan TRIAGE → MITIGATE → ROOT CAUSE → PREVENT."
+    ],
+    "keyPoints": [
+      "Mitigate first: pulihkan layanan pengguna secepatnya lewat rollback/feature-flag sebelum mendalami root cause.",
+      "Setelah stabil, lakukan RCA (5 Whys) dan tambahkan guardrail teknis agar tidak terulang."
+    ],
+    "explanation": "Dalam insiden produksi, memulihkan SLA pengguna selalu menjadi prioritas nomor satu.",
+    "tags": ["post-mortem", "incident-response"]
+  },
+  {
+    "id": "int-07-leveling-q1",
+    "track": "interview-swe",
+    "docId": "interview-swe-07-career-leveling-dan-negotiation",
+    "sectionAnchor": "1-matriks-ekspektasi-lintas-level",
+    "type": "compare",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "compareSides": ["Mid-Level Engineer", "Senior Engineer"],
+    "prompt": "Apa perbedaan sinyal paling jelas antara jawaban kandidat **Mid-Level** dan **Senior Engineer** pada soal desain sistem atau proyek masa lalu?",
+    "hints": [
+      "Lihat bagaimana mereka menangani ambiguitas, trade-off, dan dampak ke tim."
+    ],
+    "keyPoints": [
+      "Mid-level fokus mengeksekusi solusi yang sudah terdefinisi dengan baik dan mengikuti best practice tim.",
+      "Senior mampu mengklarifikasi requirement yang kabur, membandingkan trade-off biaya/reliabilitas/time-to-market, dan mengangkat kualitas tim lewat mentoring/RFC."
+    ],
+    "explanation": "Leveling bukan hanya soal seberapa cepat menulis kode, melainkan seberapa besar ambiguitas dan risiko yang dapat Anda kelola.",
+    "tags": ["career-leveling", "senior"]
+  }
+]

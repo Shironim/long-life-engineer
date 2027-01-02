@@ -64,5 +64,65 @@
     "label": "AI & Agent Engineering",
     "description": "LLM Internals, Prompt Caching, Hybrid RAG, Bounded Agents, LLM Eval/RAGAS, Guardrails, Production AI, dan Evaluation-Driven Agent Skills.",
     "file": "ai-agent-engineering.json"
+  },
+  {
+    "id": "inference-engineering",
+    "label": "Inference Engineering",
+    "description": "GPU Roofline, KV-Cache & PagedAttention, Continuous Batching, Quantization & Speculative Decoding, Parallelism, CUDA Graphs, dan GPU FinOps.",
+    "file": "inference-engineering.json"
+  },
+  {
+    "id": "computational-thinking",
+    "label": "Computational Thinking",
+    "description": "Decomposition, Pattern Recognition, Abstraction, Algorithmic Thinking, Invarian, dan Evaluasi/Debugging.",
+    "file": "computational-thinking.json"
+  },
+  {
+    "id": "math",
+    "label": "Math for SWE",
+    "description": "Modulo aman, Birthday Paradox, Cosine Similarity, IEEE 754 Floating-Point, Hukum De Morgan, dan Entropi/Checksum.",
+    "file": "math.json"
+  },
+  {
+    "id": "design-pattern",
+    "label": "Design Pattern",
+    "description": "SOLID & Composition, Singleton vs DI, Strategy, State Machine, Resilience Patterns, dan Anti-Patterns.",
+    "file": "design-pattern.json"
+  },
+  {
+    "id": "study-case",
+    "label": "Study Case",
+    "description": "Skenario trade-off arsitektur skala industri: WhatsApp, Uber/Gojek, Stripe, Flash Sale, GitHub CI, dan LLM Inference Platform.",
+    "file": "study-case.json"
+  },
+  {
+    "id": "interview-swe",
+    "label": "Interview SWE",
+    "description": "Protokol Live Coding, System Design Playbook, Code Review, STAR Behavioral, Post-Mortem, dan Career Leveling.",
+    "file": "interview-swe.json"
+  },
+  {
+    "id": "compiler-runtime",
+    "label": "Compiler & Runtime",
+    "description": "Lexer, Parser & AST, Bytecode VM vs Tiered JIT, Garbage Collection, dan Type Systems/Generics.",
+    "file": "compiler-runtime.json"
+  },
+  {
+    "id": "mobile-engineering",
+    "label": "Mobile Engineering",
+    "description": "Rendering 60/120 FPS, Offline-First SQLite/Outbox, Push Notifications, dan Backward-Compatible Mobile Release.",
+    "file": "mobile-engineering.json"
+  },
+  {
+    "id": "product-engineering",
+    "label": "Product Engineering",
+    "description": "Feature Flags & Deterministic Bucketing, A/B Testing (SRM & Peeking), dan Product Telemetry.",
+    "file": "product-engineering.json"
+  },
+  {
+    "id": "dx-monorepo-tooling",
+    "label": "DX & Monorepo Tooling",
+    "description": "Content-Addressed Remote Build Caching, AST Codemods, Architectural Linting, dan Merge Queue.",
+    "file": "dx-monorepo-tooling.json"
   }
 ]

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "dp-00-solid-q1",
+    "track": "design-pattern",
+    "docId": "design-pattern-00-oop-solid-principles",
+    "sectionAnchor": "00-prinsip-dasar-desain-kode-composition-solid",
+    "type": "recall",
+    "difficulty": 1,
+    "sourceOrigin": "curated",
+    "prompt": "Mengapa prinsip **Composition over Inheritance** lebih disukai saat membangun komponen perangkat lunak yang sering berevolusi?",
+    "hints": [
+      "Pikirkan masalah hierarki class yang dalam dan rigiditas pewarisan."
+    ],
+    "keyPoints": [
+      "Inheritance menciptakan kopling ketat ke superclass; perubahan di parent bisa merusak subclass tanpa diduga (fragile base class).",
+      "Composition menyusun perilaku dari komponen kecil independen yang dapat ditukar saat runtime dan mudah di-mock dalam unit test."
+    ],
+    "explanation": "Dengan composition, Anda menggabungkan kapabilitas sesuai kebutuhan tanpa terjebak pohon pewarisan yang kaku.",
+    "tags": ["solid", "composition"]
+  },
+  {
+    "id": "dp-03-di-q1",
+    "track": "design-pattern",
+    "docId": "design-pattern-03-singleton-dependency-injection",
+    "sectionAnchor": "03-singleton-vs-dependency-injection",
+    "type": "compare",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "compareSides": ["Global Singleton", "Dependency Injection (DI)"],
+    "prompt": "Bandingkan **Global Singleton** dengan **Dependency Injection (DI)** saat berbagi `DatabasePool` atau `Logger` di aplikasi.",
+    "hints": [
+      "Pikirkan kemudahan menulis unit test paralel dan kejelasan dependensi modul."
+    ],
+    "keyPoints": [
+      "Global Singleton menyembunyikan dependensi dan menyulitkan isolasi unit test karena state global berbagi antar test.",
+      "Dependency Injection membuat dependensi eksplisit di constructor/parameter sehingga mudah diganti dengan fake/stub saat testing, sambil tetap berbagi 1 instance di production composition root."
+    ],
+    "explanation": "Anda tetap bisa memiliki 1 instance pool di produksi lewat DI container/composition root tanpa mengorbankan testability.",
+    "tags": ["singleton", "dependency-injection", "testing"]
+  },
+  {
+    "id": "dp-06-strategy-q1",
+    "track": "design-pattern",
+    "docId": "design-pattern-06-strategy",
+    "sectionAnchor": "06-strategy-pattern",
+    "type": "mcq",
+    "difficulty": 1,
+    "sourceOrigin": "curated",
+    "prompt": "Kapan **Strategy Pattern** lebih tepat digunakan dibandingkan blok `switch/case` biasa?",
+    "options": [
+      "Ketika hanya ada dua kondisi boolean sederhana yang tidak pernah berubah.",
+      "Ketika terdapat beberapa varian algoritma/aturan bisnis kompleks (mis. perhitungan ongkir atau diskon) yang perlu ditambah atau diuji secara independen.",
+      "Ketika Anda ingin memastikan hanya ada satu objek di seluruh aplikasi.",
+      "Ketika Anda ingin membungkus legacy API tanpa mengubah logika bisnis."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Ingat Open/Closed Principle."
+    ],
+    "keyPoints": [
+      "Strategy memisahkan tiap varian algoritma ke unit independen di balik satu kontrak antarmuka.",
+      "Mendukung Open/Closed Principle sehingga menambah strategi baru tidak mengubah kode switch lama."
+    ],
+    "explanation": "Menambah strategi baru tidak lagi memaksa Anda mengedit fungsi switch raksasa yang rawan regresi.",
+    "tags": ["strategy", "behavioral"]
+  },
+  {
+    "id": "dp-08-state-q1",
+    "track": "design-pattern",
+    "docId": "design-pattern-08-state",
+    "sectionAnchor": "08-state-pattern-state-machine",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Apa manfaat utama memodelkan siklus hidup `Order` (`PENDING` → `PAID` → `SHIPPED`) sebagai **Explicit State Machine**?",
+    "options": [
+      "Menghilangkan kebutuhan menyimpan status order di database.",
+      "Mencegah transisi ilegal (mis. `CANCELLED` langsung menjadi `SHIPPED`) dan membuat aturan transisi mudah diaudit di satu tempat.",
+      "Membuat query SQL otomatis berjalan 10x lebih cepat.",
+      "Menggantikan kebutuhan Idempotency Key pada pembayaran."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Pikirkan race condition saat dua webhook atau aksi user datang bersamaan."
+    ],
+    "keyPoints": [
+      "State machine eksplisit mendefinisikan daftar transisi yang sah dan menolak transisi ilegal secara deterministik.",
+      "Aturan siklus hidup entitas terkumpul di satu tempat sehingga mudah diaudit."
+    ],
+    "explanation": "Banyak bug finansial terjadi karena status bisa ditimpa sembarangan tanpa validasi transisi state sebelumnya.",
+    "tags": ["state-machine", "reliability"]
+  },
+  {
+    "id": "dp-10-resilience-q1",
+    "track": "design-pattern",
+    "docId": "design-pattern-10-resilience-patterns-circuit-breaker-retry-bulkhead",
+    "sectionAnchor": "1-tiga-pola-ketahanan-utama",
+    "type": "mcq",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Dalam pola **Circuit Breaker**, apa fungsi dari state `HALF_OPEN`?",
+    "options": [
+      "Menolak seluruh request selamanya sampai server di-restart manual.",
+      "Mengizinkan sejumlah kecil *probe request* lewat setelah masa cooldown habis untuk menguji apakah dependensi sudah pulih sebelum menutup sirkuit kembali.",
+      "Menggandakan jumlah retry paralel ke dependensi yang gagal.",
+      "Menyimpan respons error di Redis selama 24 jam."
+    ],
+    "correctIndex": 1,
+    "hints": [
+      "Bagaimana Circuit Breaker tahu kapan harus berpindah kembali dari OPEN ke CLOSED?"
+    ],
+    "keyPoints": [
+      "HALF_OPEN adalah fase pengujian terkontrol setelah cooldown: jika probe sukses, sirkuit kembali CLOSED; jika gagal, langsung kembali OPEN.",
+      "Mencegah thundering herd menghantam layanan yang baru mulai pulih."
+    ],
+    "explanation": "Tanpa HALF_OPEN, sirkuit yang OPEN akan membuka kembali 100% trafik sekaligus dan langsung menjatuhkan layanan yang baru pulih.",
+    "tags": ["circuit-breaker", "resilience"]
+  },
+  {
+    "id": "dp-12-antipattern-q1",
+    "track": "design-pattern",
+    "docId": "design-pattern-12-repository-unit-of-work-dan-anti-patterns",
+    "sectionAnchor": "2-katalog-anti-patterns-yang-sering-ditemui",
+    "type": "recall",
+    "difficulty": 2,
+    "sourceOrigin": "curated",
+    "prompt": "Jelaskan apa yang dimaksud dengan **Premature Abstraction** dan bagaimana aturan **Rule of Three** membantu menghindarinya.",
+    "hints": [
+      "Kapan sebaiknya Anda mengekstrak interface/abstraksi umum?"
+    ],
+    "keyPoints": [
+      "Premature abstraction adalah membuat lapisan interface/factory rumit saat baru ada satu implementasi, yang menambah kompleksitas tanpa nilai nyata.",
+      "Rule of Three menyarankan menunggu hingga pola berulang di 2–3 kasus nyata sebelum diabstraksikan agar bentuk abstraksinya akurat."
+    ],
+    "explanation": "Duplikasi kecil jauh lebih murah diperbaiki daripada abstraksi yang salah kaprah.",
+    "tags": ["anti-patterns", "abstraction"]
+  }
+]
