@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, shallowRef, watch } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
-import { BookOpenText, Brain, Menu, Moon, Search, Sun } from 'lucide-vue-next'
+import { BookOpenText, Brain, Code2, Layers, Menu, Moon, Search, Sun } from 'lucide-vue-next'
 import SearchPalette from '@/components/SearchPalette.vue'
 import SidebarNav from '@/components/SidebarNav.vue'
 import { Badge } from '@/components/ui/badge'
@@ -125,6 +125,30 @@ onMounted(() => {
           </RouterLink>
         </Button>
 
+        <Button
+          as-child
+          :variant="route.path === '/flashcard' ? 'secondary' : 'outline'"
+          size="sm"
+          class="hidden min-h-8 px-3 md:inline-flex"
+        >
+          <RouterLink to="/flashcard">
+            <Layers data-icon="inline-start" aria-hidden="true" />
+            <span>Flashcard</span>
+          </RouterLink>
+        </Button>
+
+        <Button
+          as-child
+          :variant="route.path === '/latihan' ? 'secondary' : 'outline'"
+          size="sm"
+          class="hidden min-h-8 px-3 md:inline-flex"
+        >
+          <RouterLink to="/latihan">
+            <Code2 data-icon="inline-start" aria-hidden="true" />
+            <span>Latihan</span>
+          </RouterLink>
+        </Button>
+
         <span class="hidden text-sm text-muted-foreground sm:inline">
           {{ documents.length }} materi
         </span>
@@ -150,6 +174,20 @@ onMounted(() => {
             >Pilih materi fundamental Software Engineering untuk dibaca.</SheetDescription
           >
         </SheetHeader>
+        <div class="flex gap-2 border-b border-border p-3 md:hidden">
+          <Button as-child variant="outline" size="sm" class="flex-1" @click="menuOpen = false">
+            <RouterLink to="/flashcard">
+              <Layers data-icon="inline-start" aria-hidden="true" />
+              Flashcard
+            </RouterLink>
+          </Button>
+          <Button as-child variant="outline" size="sm" class="flex-1" @click="menuOpen = false">
+            <RouterLink to="/latihan">
+              <Code2 data-icon="inline-start" aria-hidden="true" />
+              Latihan Kode
+            </RouterLink>
+          </Button>
+        </div>
         <SidebarNav @navigate="menuOpen = false" />
       </SheetContent>
     </Sheet>

@@ -11,6 +11,8 @@ export const router = createRouter({
     { path: '/', component: HomeView },
     { path: '/materi/:id', component: ReaderView },
     { path: '/kuis', component: () => import('./views/QuizHubView.vue') },
+    { path: '/flashcard', component: () => import('./views/FlashcardView.vue') },
+    { path: '/latihan', component: () => import('./views/PracticeHubView.vue') },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
   scrollBehavior(to, from, saved) {
@@ -24,6 +26,14 @@ export const router = createRouter({
 router.afterEach((to) => {
   if (to.path === '/kuis') {
     document.title = 'Kuis Active Recall — Ruang Belajar'
+    return
+  }
+  if (to.path === '/flashcard') {
+    document.title = 'Flashcard Istilah — Ruang Belajar'
+    return
+  }
+  if (to.path === '/latihan') {
+    document.title = 'Latihan Kode — Ruang Belajar'
     return
   }
   if (to.path.startsWith('/materi/')) {
